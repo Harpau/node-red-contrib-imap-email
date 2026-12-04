@@ -109,7 +109,7 @@ Der Standard-Workflow prueft:
 - `npm run pack:check`
 - isolierte Node-RED-Integration aus einem frisch gepackten Tarball im
   eigenen Job `integration` gegen die gepinnten Versionen der 4.x- und
-  5.x-Linie (derzeit `4.1.17` und `5.0.9`; Pins manuell anheben)
+  5.x-Linie (derzeit `4.1.18` und `5.0.10`; Pins manuell anheben)
 
 CI darf keine Veroeffentlichungsschritte enthalten. Aktuelle GitHub-Laeufe
 werden erst nach freigegebenem Push als Nachweis verwendet; alte PR-Laeufe

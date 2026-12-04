@@ -59,8 +59,8 @@ jobs:
         # Pinned current releases of the supported 4.x line and the 5.x line.
         # Dependabot does not update these pins; bump them manually.
         node-red-version:
-          - 4.1.17
-          - 5.0.9
+          - 4.1.18
+          - 5.0.10
 
     steps:
       - name: Check out repository

@@ -143,7 +143,7 @@ synthetischen IMAP-Server auf Loopback und temporaeren Ports verwenden.
 Mindestens die unterstuetzte Node-RED-4.x-Linie, die aktuelle 5.x-Linie und
 die vorgesehene Zielinstallation pruefen. Die GitHub-CI fuehrt die
 Integrationssuite im Job `integration` gegen die gepinnten Versionen
-Node-RED `4.1.17` und `5.0.9` aus; Dependabot aktualisiert diese Pins nicht,
+Node-RED `4.1.18` und `5.0.10` aus; Dependabot aktualisiert diese Pins nicht,
 sie werden manuell angehoben. Synthetische Credentials ebenfalls ueber den
 Node-RED-Credential-Pfad einsetzen.
 
@@ -154,13 +154,13 @@ macOS/Linux, aus dem Repository mit einer passenden Node.js-Version starten:
 ```bash
 imap_test_dir="$(mktemp -d)"
 npm pack --pack-destination "$imap_test_dir"
-npm install --prefix "$imap_test_dir" --engine-strict --no-audit --no-fund node-red@4.1.17 "$imap_test_dir"/compeso-node-red-contrib-imap-email-*.tgz
+npm install --prefix "$imap_test_dir" --engine-strict --no-audit --no-fund node-red@4.1.18 "$imap_test_dir"/compeso-node-red-contrib-imap-email-*.tgz
 NODE_RED_TEST_DIR="$imap_test_dir" npm run test:integration
 ```
 
 `NODE_RED_TEST_DIR` zeigt auf das Installationsverzeichnis, das beide Pakete
 unter `node_modules` enthaelt. Die Suite verwaltet ihre isolierten User-Verzeichnisse
-fuer Testflows separat. Fuer die 5.x-Linie im Beispiel `node-red@5.0.9`
+fuer Testflows separat. Fuer die 5.x-Linie im Beispiel `node-red@5.0.10`
 einsetzen. Fuer die reproduzierbare Einrichtung die verwendete
 Node-RED-Version festhalten; reale Credentials werden nicht benoetigt.
 
