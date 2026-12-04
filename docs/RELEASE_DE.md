@@ -86,7 +86,7 @@ plausibler Paketinhalt. Das Paket enthaelt `nodes/`, `lib/`, `examples/`,
 
 Zusaetzlich in sauberer Testumgebung:
 
-- `npm ci` und Tests auf Node.js 22.x und 24.x.
+- `npm ci` und Tests auf Node.js 22.x, 24.x und 26.x.
 - Unter genau Node.js 22.0.0: `npm ci --engine-strict` und Tests.
   Warnungen oder ein Lauf nur auf aktuellem 22.x belegen das Minimum nicht.
 - Echte Bibliotheksvertraege mit lokalem synthetischem IMAP pruefen:

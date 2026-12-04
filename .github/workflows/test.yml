@@ -7,6 +7,13 @@ on:
     tags:
       - "v*"
   pull_request:
+  schedule:
+    # Weekly on Mondays at 04:23 UTC, on main. Without a push this still
+    # reports new production advisories and upstream releases that break the
+    # fresh install in the integration job. GitHub disables scheduled
+    # workflows in public repositories after 60 days without repository
+    # activity; re-enable the workflow under Actions in that case.
+    - cron: "23 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +32,7 @@ jobs:
           - 22.0.0
           - 22.x
           - 24.x
+          - 26.x
 
     steps:
       - name: Check out repository
