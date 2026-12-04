@@ -102,7 +102,7 @@ Templates sollen weiterhin klar sagen:
 
 Der Standard-Workflow prueft:
 
-- Node.js 22.0.0, aktuelles 22.x und 24.x
+- Node.js 22.0.0, aktuelles 22.x, 24.x und 26.x
 - `npm ci --engine-strict --no-audit --no-fund`
 - `npm audit --omit=dev`
 - `npm test`
@@ -110,6 +110,14 @@ Der Standard-Workflow prueft:
 - isolierte Node-RED-Integration aus einem frisch gepackten Tarball im
   eigenen Job `integration` gegen die gepinnten Versionen der 4.x- und
   5.x-Linie (derzeit `4.1.18` und `5.0.10`; Pins manuell anheben)
+
+Der Workflow laeuft bei Push auf `main`, bei Tags `v*`, bei Pull Requests, auf
+manuellen Start und zusaetzlich woechentlich zeitgesteuert auf `main` (montags
+04:23 UTC). Der Wochenlauf meldet neue Advisories im Produktions-Audit und
+Upstream-Versionen, die die frische Installation im Job `integration` brechen,
+auch ohne Push. GitHub deaktiviert zeitgesteuerte Workflows in oeffentlichen
+Repositories nach 60 Tagen ohne Repository-Aktivitaet; der Workflow wird dann
+unter Actions wieder aktiviert.
 
 CI darf keine Veroeffentlichungsschritte enthalten. Aktuelle GitHub-Laeufe
 werden erst nach freigegebenem Push als Nachweis verwendet; alte PR-Laeufe
