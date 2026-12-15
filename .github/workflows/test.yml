@@ -93,3 +93,29 @@ jobs:
         env:
           NODE_RED_TEST_DIR: ${{ runner.temp }}/imap-email-integration
         run: npm run test:integration
+
+  required:
+    # The one check that branch protection on main requires. The matrix job
+    # names above carry version numbers and change whenever a pin is bumped;
+    # this name must stay stable. Renaming it blocks every pull request until
+    # the branch protection is updated to the new name.
+    name: Required checks
+    # Run even when a needed job failed or was cancelled: a skipped job would
+    # count as a passing required check.
+    if: always()
+    needs:
+      - test
+      - integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Require every job to succeed
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+          INTEGRATION_RESULT: ${{ needs.integration.result }}
+        run: |
+          echo "test: $TEST_RESULT"
+          echo "integration: $INTEGRATION_RESULT"
+          test "$TEST_RESULT" = "success"
+          test "$INTEGRATION_RESULT" = "success"

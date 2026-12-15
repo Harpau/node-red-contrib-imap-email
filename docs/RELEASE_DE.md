@@ -226,6 +226,9 @@ offene Release-Voraussetzung stehen.
 4. Release-Commit mit sauberem Working-Tree vorbereiten und unabhaengig pruefen.
 5. Nach gesonderter Push-Freigabe aktuelle GitHub-Actions-Laeufe auf dem finalen
    Stand abwarten. Alte PR-Laeufe und lokale Tests ersetzen diesen Nachweis nicht.
+   `main` ist geschuetzt: Der Release-Commit gelangt ueber einen Pull Request
+   mit gruenem Check `Required checks` nach `main`, direkte Pushes werden
+   abgelehnt. Tags sind davon nicht betroffen.
 6. Konkreten Stand, Version, Tarball und Nachweise mit der menschlichen
    Veroeffentlichungsfreigabe abgleichen; eine bestehende ausdrueckliche
    Freigabe fuer diesen Umfang beruecksichtigen. npm-Zugang fuer `@compeso`, erforderliche

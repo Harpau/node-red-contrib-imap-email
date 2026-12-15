@@ -25,6 +25,14 @@ codex/*   Codex-Arbeitszweige
 topic/*   manuelle Features oder Bugfixes
 ```
 
+`main` ist auf GitHub geschuetzt. Aenderungen gelangen nur ueber einen Pull
+Request nach `main`, und der Check `Required checks` muss gruen sein; eine
+Freigabe durch eine zweite Person ist nicht verlangt. Die Regel gilt auch fuer
+Administratoren, Force-Pushes und das Loeschen des Branches sind gesperrt.
+Tags sind nicht betroffen. Im Notfall laesst sich der Schutz in den
+Repository-Einstellungen voruebergehend abschalten; das danach wieder
+einschalten.
+
 ## 3. Semver-Leitlinie
 
 Historische Entwicklung bis `1.0.0`:
@@ -110,6 +118,13 @@ Der Standard-Workflow prueft:
 - isolierte Node-RED-Integration aus einem frisch gepackten Tarball im
   eigenen Job `integration` gegen die gepinnten Versionen der 4.x- und
   5.x-Linie (derzeit `4.1.18` und `5.0.10`; Pins manuell anheben)
+
+Der Job `required` mit dem Check-Namen `Required checks` ist nur gruen, wenn
+die Jobs `test` und `integration` vollstaendig erfolgreich waren. Der
+Branch-Schutz von `main` verlangt genau diesen einen Check, weil die Namen der
+Matrix-Jobs Versionsnummern tragen und sich bei jeder Pin-Anhebung aendern.
+Den Namen nicht aendern, ohne den Branch-Schutz anzupassen, und neue Jobs in
+`needs` des Jobs `required` aufnehmen.
 
 Der Workflow laeuft bei Push auf `main`, bei Tags `v*`, bei Pull Requests, auf
 manuellen Start und zusaetzlich woechentlich zeitgesteuert auf `main` (montags
