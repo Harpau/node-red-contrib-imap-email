@@ -284,4 +284,16 @@ test("github maintainer files describe the current imap email package", () => {
   assert.match(workflow, /npm test/, "CI must run the unit tests");
   assert.match(workflow, /npm run pack:check/, "CI must run the package content check");
   assert.doesNotMatch(workflow, /npm publish/, "CI must not publish the package");
+
+  const requiredJob = workflow.split(/^  required:\n/m)[1];
+  assert.ok(requiredJob, "CI must keep the aggregate job that branch protection requires");
+  assert.match(requiredJob, /^    name: Required checks$/m, "branch protection on main requires this exact check name");
+  assert.match(requiredJob, /^    if: always\(\)$/m, "the aggregate job must run when a needed job failed, a skipped job would pass");
+  assert.match(requiredJob, /^    needs:\n      - test\n      - integration$/m, "the aggregate job must depend on every CI job");
+  assert.match(requiredJob, /test "\$TEST_RESULT" = "success"/, "the aggregate job must fail unless the test job succeeded");
+  assert.match(requiredJob, /test "\$INTEGRATION_RESULT" = "success"/, "the aggregate job must fail unless the integration job succeeded");
+
+  const jobsSection = workflow.split(/^jobs:\n/m)[1];
+  const jobNames = [...jobsSection.matchAll(/^  ([a-z][a-z0-9_-]*):$/gm)].map((match) => match[1]);
+  assert.deepEqual(jobNames, ["test", "integration", "required"], "a new CI job must also be added to the aggregate job's needs");
 });
