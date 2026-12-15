@@ -119,6 +119,20 @@ auch ohne Push. GitHub deaktiviert zeitgesteuerte Workflows in oeffentlichen
 Repositories nach 60 Tagen ohne Repository-Aktivitaet; der Workflow wird dann
 unter Actions wieder aktiviert.
 
+Dependabot schlaegt woechentlich Versions-Updates fuer GitHub Actions und die
+npm-Produktionsabhaengigkeiten vor. Fuer npm gilt eine Wartezeit von sieben
+Tagen nach Veroeffentlichung einer Version (`cooldown`), damit schnelle
+Folgeversionen zuerst zur Ruhe kommen. Minor- und Patch-Versionen von ImapFlow
+kommen als eigener Pull Request ausserhalb der Gruppe `npm-production`:
+Verbraucher installieren ohnehin die neueste ImapFlow-Version innerhalb des
+Bereichs aus `package.json`, das Lockfile bestimmt nur die CI-Installation,
+und erst der Pull Request fuehrt die Bibliotheksvertragstests gegen die neue
+Version aus. Solche Updates vor dem Merge weiterhin manuell pruefen,
+einschliesslich Protokollkompatibilitaet; eine gruene CI ersetzt keine
+Provider-Abnahme. Major-Versionen von ImapFlow bleiben ignoriert, weil sie
+einen neuen Bereich in `package.json` und ein Release erfordern.
+Security-Updates sind von Wartezeit und Ignore-Regel nicht betroffen.
+
 CI darf keine Veroeffentlichungsschritte enthalten. Aktuelle GitHub-Laeufe
 werden erst nach freigegebenem Push als Nachweis verwendet; alte PR-Laeufe
 und lokale Ausfuehrung der Kommandos werden getrennt ausgewiesen.

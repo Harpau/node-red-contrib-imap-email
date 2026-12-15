@@ -15,17 +15,27 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Wait a week after a release before proposing it, so that quick follow-up
+    # releases settle first. Cooldown delays version updates only; Dependabot
+    # security updates are not delayed.
+    cooldown:
+      default-days: 7
     # Runtime ranges have reviewed minimums; package-lock.json pins CI installs.
-    # Review IMAP-facing version updates manually, including protocol
-    # compatibility. Only version updates are ignored here: Dependabot
-    # security updates for imapflow are still created once security updates
-    # are enabled in the repository settings.
+    # Consumers install the newest imapflow within the package.json range, so
+    # minor and patch updates are proposed: the pull request runs the library
+    # contract tests against the new version. Review IMAP-facing updates
+    # manually, including protocol compatibility, before merging. A major
+    # update needs a new package.json range and a release and stays ignored.
+    # Only version updates are ignored here; Dependabot security updates for
+    # imapflow are still created.
     ignore:
       - dependency-name: "imapflow"
         update-types:
           - "version-update:semver-major"
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
+    # imapflow is excluded from the group and gets its own pull request, so a
+    # failing imapflow update does not block the other production updates.
     groups:
       npm-production:
         dependency-type: "production"
+        exclude-patterns:
+          - "imapflow"
