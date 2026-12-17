@@ -14,9 +14,9 @@ published `1.1.0` declares `^2.0.5`, which still allows `2.0.5` to `2.0.7`.
 Version `1.1.1` raises the declared range to `^2.9.1`, so a fresh install
 always receives the upstream check; the
 package-level protection below is kept unchanged as defense in depth. The
-repository lockfile pinned ImapFlow `2.9.1` from 2026-10-25 and pins `2.12.2`
-since 2026-12-04; the direct-library contract test confirms the upstream check
-with that version.
+repository lockfile pinned ImapFlow `2.9.1` from 2026-10-25 and `2.12.2` from
+2026-12-04 and pins `2.15.0` since 2026-12-15; the direct-library contract test
+confirms the upstream check with that version.
 
 ### Package protection since 1.1.0
 
