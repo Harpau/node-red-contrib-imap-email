@@ -244,9 +244,14 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
 - Dem Nutzer Version, SHA-256 und den Weg nennen: Menü, „Palette verwalten“,
   Reiter „Installieren“, Knopf „Upload Modul tgz-Datei“, danach Node-RED neu
   starten.
-- Node-RED lehnt den Upload ab, wenn dieselbe Version bereits installiert ist
-  („Module already loaded“). Ein geändertes Testpaket mit unveränderter
-  Versionsnummer deshalb vorher mit dem Nutzer klären.
+- Node-RED lehnt den Upload ab, wenn dieselbe Versionsnummer bereits
+  installiert ist („Module already loaded“). Ein korrigiertes Testpaket für
+  eine schon ausgelieferte Testversion bekommt deshalb eine Vorab-Nummer:
+  `<version>-rc.2`, weitere Runden `rc.3` und so weiter. Das Release behält
+  seine Nummer. Das Testpaket aus dem exportierten Commit bauen
+  (`git archive`), nur dort die Versionsnummer setzen und prüfen, dass es sich
+  vom Release-Stand allein in `package.json` unterscheidet; `package.json` im
+  Repository nicht ändern.
 
 ## Arbeitsweise für Codex
 
