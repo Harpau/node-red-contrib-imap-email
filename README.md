@@ -246,6 +246,10 @@ and again while the message is downloaded. `0` means unlimited and is not
 recommended. Flows saved with `0` keep that value; new nodes, and flows that
 store no value, use 50 MB.
 
+Nodes saved by an earlier version do not store `Parse time ms` and
+`Parse memory MB`. They stay valid and use the defaults; the edit dialog shows
+them. A numeric setting that is stored blank also uses its default.
+
 Each message is parsed in a separate worker thread, never in the Node-RED
 thread. `Parse time ms` counts from the end of the download and from the
 moment the parser thread is ready, whichever is later, so neither a slow

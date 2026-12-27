@@ -221,6 +221,7 @@ Tests müssen insbesondere abdecken:
 - Parser-Worker: Zeit-, Heap- und Startgrenze, Frist erst nach Download-Ende und Bereitmeldung, kein Laden von Mailparser im Node-RED-Thread
 - Standardgrenze für die Nachrichtengröße und Fehlerausgabe mit ACK-Token bei überschrittenen Grenzen
 - STARTTLS-Pflicht für Accounts ohne TLS und die Option Unencrypted
+- Upgrade bestehender Flows: Nodes, die eine frühere Version gespeichert hat, bleiben im Editor gültig; neue Einstellungen akzeptieren fehlende und leere Werte und verwenden dann ihren Standardwert
 
 Bei Änderungen an Startprüfung, IMAP-Bibliotheksverträgen oder Lifecycle zusätzlich
 die isolierte Node-RED-Integration mit frisch gepacktem Modul ausführen:

@@ -200,6 +200,11 @@ einsetzen. Fuer die reproduzierbare Einrichtung die verwendete
 Node-RED-Version festhalten; reale Credentials werden nicht benoetigt.
 
 - Drei Typen laden und deaktivierten Beispiel-Flow importieren.
+- Upgrade pruefen: Einen Flow, den die zuletzt veroeffentlichte Version
+  gespeichert hat, im Editor der neuen Version oeffnen. Bestehende Nodes muessen
+  ohne Aenderung gueltig sein; neu hinzugekommene Einstellungen zeigen im
+  Dialog ihren Standardwert, und die Laufzeit verwendet ihn. Node-RED ergaenzt
+  fehlende Eigenschaften bestehender Nodes nicht selbst.
 - Erststart und vollstaendiger Deploy ohne Inject: ein echter Status-Node sieht
   `checking connection` und Ergebnis; es entstehen keine Probe-Output-/Stats-Nachrichten.
 - Beide Modi `Modified Nodes` und `Modified Flows`: Credential-only-Wechsel

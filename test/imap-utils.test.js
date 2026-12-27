@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { parseBoolean, headersToObject } = require("../lib/imap-utils");
+const { parseBoolean, parseNumber, parseInteger, headersToObject } = require("../lib/imap-utils");
 
 test("parseBoolean trims and normalizes string values", () => {
   assert.equal(parseBoolean(" false ", true), false);
@@ -53,4 +53,21 @@ test("headersToObject neutralizes prototype pollution header names", () => {
   assert.equal(headers["x-imap-email-header-constructor"], "evil-constructor");
   assert.equal(headers["x-imap-email-header-Prototype"], "evil-prototype");
   assert.equal(headers["x-imap-email-header-__proto__-2"], "existing");
+});
+
+test("parseNumber uses the fallback for a missing or blank value", () => {
+  for (const value of [undefined, null, "", " ", "\t"]) {
+    assert.equal(parseNumber(value, 30000, 1000, 600000), 30000, `value ${JSON.stringify(value)}`);
+  }
+  assert.equal(parseNumber("soon", 30000, 1000, 600000), 30000);
+  assert.equal(parseInteger("", 256, 64, 4096), 256);
+});
+
+test("parseNumber keeps explicit numbers, including zero, within the limits", () => {
+  assert.equal(parseNumber("0", 52428800, 0, Number.MAX_SAFE_INTEGER), 0);
+  assert.equal(parseNumber(0, 52428800, 0, Number.MAX_SAFE_INTEGER), 0);
+  assert.equal(parseNumber(" 5000 ", 30000, 1000, 600000), 5000);
+  assert.equal(parseNumber("10", 30000, 1000, 600000), 1000);
+  assert.equal(parseNumber("9999999", 30000, 1000, 600000), 600000);
+  assert.equal(parseInteger("12.7", 50, 1, 5000), 12);
 });

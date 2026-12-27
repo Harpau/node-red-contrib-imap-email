@@ -44,6 +44,10 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   of 30 seconds; a thread that does not start is reported with
   `IMAP_EMAIL_PARSE_FAILED`. Output messages are unchanged.
 - Stats on output 3 additionally report `parseTimeoutMs` and `parseMemoryMb`.
+- A numeric setting that is stored blank now uses its default. It used to be
+  read as `0` and raised to the lowest allowed value, or meant "unlimited" for
+  `Max bytes`. Nodes saved by an earlier version stay valid in the editor
+  without `Parse time ms` and `Parse memory MB` and use their defaults.
 - Update the runtime dependency requirement for Mailparser to `^3.15.11`,
   the first release without the affected packages. ImapFlow `^2.9.1`,
   Node.js `>=22.0.0` and Node-RED `>=4.0.0` are retained.
