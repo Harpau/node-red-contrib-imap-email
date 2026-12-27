@@ -1,0 +1,184 @@
+# Lokale Abnahme: vorbereiteter Release-Stand 1.1.2
+
+Stand: 27. Dezember 2026. Paket:
+`@compeso/node-red-contrib-imap-email@1.1.2`, vorbereitet auf dem Branch
+`claude/release-1.1.2`. Dies ist ein vorbereiteter Stand ohne Veröffentlichung
+oder Git-Tag. Eine lesende npm-Abfrage am Prüftag ergab ausschließlich die
+veröffentlichten Versionen `1.0.0`, `1.0.1`, `1.1.0` und `1.1.1` mit Dist-Tag
+`latest` auf `1.1.1`; `1.1.2` war unbenutzt.
+
+Anders als der Kandidat `1.1.1` trägt dieser Stand bereits das Changelog-Datum
+27.12.2026 und keine Kandidatenhinweise in den ausgelieferten Dateien. Das ist
+eine Entscheidung des Maintainers vom 27.12.2026. Wird an einem anderen Tag
+veröffentlicht, sind das Datum in `CHANGELOG.md` und die Überschrift in
+`docs/RELEASE_DE.md` anzupassen; beides ändert den Tarball und seine Prüfsumme.
+
+## Anlass
+
+- Eine lesende Revision vom 22. Dezember 2026 fand in Version `1.1.1`: Eine
+  einzelne eingehende Nachricht konnte `imap email in` dauerhaft anhalten, weil
+  ihr Parsen nicht endete, oder die Node-RED-Laufzeit blockieren, weil ihr
+  Parsen sehr viel Rechenzeit und Speicher brauchte. Die Nachrichtengröße war
+  standardmäßig unbegrenzt. Ein Account ohne TLS lief stillschweigend
+  unverschlüsselt weiter und sendete die Zugangsdaten im Klartext, wenn der
+  Server kein `STARTTLS` anbot.
+- Zwischen dem 21. und dem 24. Dezember 2026 erschienen Advisories der Stufe
+  „high“ für domutils `<= 4.0.2` (GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w,
+  GHSA-f3vc-4w2g-4762, GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp,
+  GHSA-67qx-9g9r-35qr), transitiv über Mailparser, html-to-text und
+  htmlparser2. Das Repository-Lockfile löste Mailparser `3.15.4` mit domutils
+  `3.2.2` auf; `npm audit --omit=dev` und damit der CI-Schritt schlugen fehl.
+
+## Änderungen und zugehörige Commits
+
+Alle Commits kamen mit PR #25 als Merge-Commit `8a3ff14` nach `main`.
+
+| Commit | Inhalt |
+| --- | --- |
+| `c460b04` | Parsen in einem Worker-Thread mit Zeit- und Heap-Grenze (`Parse time ms`, `Parse memory MB`); `Max bytes` standardmäßig 50 MB für neue Nodes; `STARTTLS`-Pflicht ohne TLS mit der neuen Account-Option `Unencrypted`; Status `invalid account` statt unbehandelter Ausnahme bei falschem Config-Node |
+| `03a4a61` | Lockfile: Mailparser 3.15.15, Nodemailer 11.4.1, linkify-it 6.1.2; html-to-text, htmlparser2, domutils und elf weitere Pakete entfallen |
+| `e8c916e` | Laufzeitanforderung Mailparser `^3.15.11`; Metadaten-Test und Changelog angepasst |
+| `5876284` | Nur Test: Zeitfenster eines Integrationsszenarios an den Start des Parser-Threads angepasst |
+| `ed5d816` | Parser-Frist beginnt erst nach Download-Ende und Bereitmeldung des Workers; eigene feste Startgrenze von 30 Sekunden |
+
+Der Commit, der dieses Protokoll einführt, erhöht Paket und Lockfile auf
+`1.1.2`, setzt das Changelog-Datum und aktualisiert `docs/RELEASE_DE.md`,
+`AGENTS.md` sowie die Maintainer-Dokumente.
+
+Gegenüber dem Release-Tag `v1.1.1` unterscheiden sich im ausgelieferten Paket:
+
+- Runtime: `nodes/imap-email-in.js`, `nodes/imap-email-account.js`,
+  `nodes/imap-email-ack.js`, `lib/imap-connection-check.js`; neu
+  `lib/mail-parse.js`, `lib/mail-parse-worker.js`, `lib/mail-parser-host.js`.
+- Editor und Hilfe: `nodes/imap-email-in.html`, `nodes/imap-email-account.html`.
+- Beispiel: `examples/basic-at-least-once-flow.json` (drei Standardwerte).
+- Dokumentation: `README.md`, `CHANGELOG.md`, `docs/RELEASE_DE.md`,
+  `docs/design-decisions-imap-email.md`, `docs/KNOWN_ISSUES.md`.
+- `package.json`: Version und Mailparser-Bereich.
+
+Keine neuen produktiven Abhängigkeiten; die direkten Abhängigkeiten bleiben
+ImapFlow und Mailparser. Keine Anhebung der Mindestversionen Node.js 22.0.0 /
+Node-RED 4.0.0. Node-Typen, ACK-Token-Format und IMAP-Operationen sind
+unverändert.
+
+## Entscheidungen zur Prüfung durch den Maintainer
+
+1. Versionsnummer: `1.1.2` ist als Sicherheits-Patch gewählt. Der Stand enthält
+   drei neue Einstellungen, einen geänderten Standardwert und eine bewusste
+   Verhaltensänderung. Nach der Regel in
+   [LANGFRISTIGE_PFLEGE_EMPFEHLUNG_DE.md](LANGFRISTIGE_PFLEGE_EMPFEHLUNG_DE.md)
+   wäre `1.2.0` die Alternative; Paket, Lockfile, Changelog und Dokumente wären
+   dann anzupassen.
+2. Die `STARTTLS`-Pflicht gilt auch für bestehende Accounts. Ein Account ohne
+   TLS an einem Server ohne `STARTTLS` verbindet sich nach dem Update erst
+   wieder, wenn `Unencrypted` gesetzt ist.
+3. Ein gespeichertes `Max bytes = 0` bleibt unbegrenzt. Bestehende Flows mit
+   diesem Wert sind erst nach manueller Änderung begrenzt.
+4. Die Startgrenze des Parser-Threads ist fest 30 Sekunden und nicht
+   einstellbar. Ein Thread, der nicht startet, wird mit
+   `IMAP_EMAIL_PARSE_FAILED` gemeldet, nicht mit `IMAP_EMAIL_PARSE_TIMEOUT`.
+5. Die Mailparser-Untergrenze `^3.15.11` schließt die betroffene
+   domutils-Kette auch für Verbraucher mit eigenem Lockfile aus.
+
+## Automatische Prüfung des Stands
+
+Umgebung: Node.js 26.12.1, npm 11.20.0, macOS. Kein lokaler Versionsmanager;
+Node.js 22.0.0, 22.x und 24.x wurden lokal nicht ausgeführt.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm ci --engine-strict --no-audit --no-fund` aus dem Repository-Lockfile | Erfolgreich |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm test` (Unit-, Metadaten-, Beispiel- und echte Bibliotheksvertragstests mit lokalem synthetischem IMAP, synthetischen MIME-Nachrichten und echtem Parser-Worker) | 303/303 Tests bestanden, keine übersprungenen |
+| `npm run pack:check` | 27 Dateien, keine Tests, Testschlüssel oder Entwicklungsdateien |
+| `git diff --check` | Sauber |
+| Frischer Tarball als Verbraucher ohne Repository-Lockfile mit `--engine-strict`, Paket allein | Erfolgreich; Auflösung ImapFlow 2.15.2, Mailparser 3.15.15, Nodemailer 11.4.1, ip-address 10.7.8, socks 2.8.11 |
+| `npm audit --omit=dev` dieser Verbraucher-Installation | 0 Schwachstellen |
+| Dateivergleich Tarball / Arbeitskopie / isolierte Installationen | Alle 27 ausgelieferten Dateien identisch |
+| Isolierte Node-RED-4.1.18-Integration mit diesem Tarball (`npm run test:integration`) | 20/20 Tests bestanden, keine übersprungenen |
+| Isolierte Node-RED-5.0.10-Integration mit diesem Tarball | 20/20 Tests bestanden, keine übersprungenen |
+| Isolierte Node-RED-4.1.18-Integration mit der niedrigsten erlaubten Mailparser-Version (3.15.11, Nodemailer 11.1.0) | 20/20 Tests bestanden, keine übersprungenen |
+
+Ergänzend am 27.12.2026 vor der Versionsanhebung mit demselben Runtime-Stand:
+Parser-Tests dreimal und Integration zweimal unter künstlicher CPU-Last (ein
+Lastprozess je Kern), jeweils ohne Fehler; Textausgabe von Mailparser 3.15.4
+und 3.15.15 für drei Beispielnachrichten (nur HTML, `multipart/alternative`,
+nur Text) identisch.
+
+Die GitHub-CI hat den Runtime-Stand mit PR #25 geprüft: Lauf
+[52145064468](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52145064468)
+auf `ed5d816` und der Main-Lauf
+[52145718029](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52145718029)
+auf dem Merge-Commit `8a3ff14`, beide erfolgreich auf Node.js 22.0.0, 22.x,
+24.x und 26.x einschließlich Produktions-Audit und Paketprüfung sowie in der
+isolierten Integration gegen Node-RED 4.1.18 und 5.0.10. Zwei frühere Läufe
+desselben PR schlugen fehl und sind behoben: Lauf 52139197698 am
+Produktions-Audit (behoben mit `03a4a61`) und Lauf 52140341831 an einem
+Zeitfenster der Integration gegen Node-RED 4.1.18 (behoben mit `5876284`).
+Der CI-Lauf für den Stand dieses Protokolls steht bis zum Push aus.
+
+## Geprüfter Tarball
+
+Datei: `compeso-node-red-contrib-imap-email-1.1.2.tgz`, erzeugt mit
+`npm pack --pack-destination` außerhalb des Repositorys aus diesem Stand. Die
+Datei ist durch `*.tgz` in `.gitignore` absichtlich nicht versioniert.
+
+SHA-256:
+`add83a911c83bada2e03b8e7f724fdce5fd5012811ad2acc03e85183225eab54`
+
+27 Dateien, 76,5 kB komprimiert (76 530 Bytes), 285,1 kB entpackt. Der Tarball
+enthält weder `.github/` noch `AGENTS.md`; dieses Protokoll und die
+Maintainer-Dokumente ändern seine Prüfsumme nicht. Diesen konkreten Tarball
+für den Provider-Test verwenden. Spätere Änderungen am Paketinhalt erzeugen
+einen anderen Stand.
+
+## Technische Wirkung
+
+- `imap email in` parst Nachrichten nicht mehr im Node-RED-Thread. Der Worker
+  hat eine Frist (Standard 30 s, ab Download-Ende und Bereitmeldung) und eine
+  Heap-Grenze (Standard 256 MB). Bei Überschreitung wird er beendet; die
+  Nachricht geht mit `IMAP_EMAIL_PARSE_TIMEOUT`, `IMAP_EMAIL_PARSE_MEMORY` oder
+  `IMAP_EMAIL_PARSE_FAILED` und ACK-Token auf Ausgang 2, der Abruf läuft mit
+  der nächsten Nachricht weiter.
+- Der Worker startet beim ersten Abruf eines Nodes und nach 30 Sekunden ohne
+  Arbeit erneut. Das kostet einmalig einige hundert Millisekunden und zählt
+  nicht gegen die Frist.
+- Neue Input-Nodes und Flows ohne gespeicherten Wert begrenzen Nachrichten auf
+  50 MB (`IMAP_EMAIL_MESSAGE_TOO_LARGE`).
+- Ohne TLS-Haken muss die Verbindung per `STARTTLS` aufgewertet werden, sonst
+  scheitert sie vor der Anmeldung mit einem TLS-Fehler.
+- Frische Installationen erhalten Mailparser `>= 3.15.11` ohne html-to-text,
+  htmlparser2 und domutils als eigene Pakete.
+- Beide auslösenden Nachrichtenformen verhalten sich mit Mailparser 3.15.15
+  unverändert (geprüft am 27.12.2026). Der Worker grenzt sie ein, behebt sie
+  aber nicht; die Grenzen bleiben nötig.
+
+## Nicht geprüft
+
+- Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
+- Ein echter Provider. Alle Tests laufen gegen den synthetischen IMAP-Server.
+- Langsame Hardware. Die Startzeit des Parser-Threads und die Reserve der
+  Startgrenze wurden dort nicht gemessen.
+- Verhalten unter Speicherdruck des gesamten Systems; geprüft ist die
+  Heap-Grenze des Workers.
+
+## Offene Release-Voraussetzungen
+
+1. Push, Pull Request und erfolgreiche GitHub-Actions-Läufe für diesen Stand
+   auf PR und `main`.
+2. Provider-Abnahme mit dem oben identifizierten Tarball nach Abschnitt 5 der
+   [Release-Checkliste](../../docs/RELEASE_DE.md). Wegen der geänderten Runtime
+   mindestens: Account mit TLS, Abruf einer HTML-Nachricht und einer Nachricht
+   mit Anhang, ACK `flag`, `copy`, `move`, `delete`; falls genutzt, ein Account
+   ohne TLS gegen einen Server mit `STARTTLS`.
+3. Gesonderte menschliche Freigaben für Tag `v1.1.2`, GitHub-Release,
+   npm-Veröffentlichung und Katalog-Refresh.
+4. Nach der Veröffentlichung: Registry-Installation prüfen, zentralen
+   Release-Nachweis `RELEASE_1_1_2_DE.md` anlegen und die Dokumente auf den
+   abgeschlossenen Release aktualisieren.
+5. Entscheidung des Maintainers, ob das Parser-Verhalten an Mailparser
+   gemeldet und ob für Version `1.1.1` ein Sicherheitshinweis veröffentlicht
+   wird.
+
+Die Freigaben für die Releases `1.1.0` und `1.1.1` gelten nicht für diesen
+Stand.

@@ -45,6 +45,31 @@ wurde aktualisiert und zeigt `1.1.1`. Die ausdrueckliche menschliche
 Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser Checkliste im
 Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
+## Release 1.1.2 am 27. Dezember 2026
+
+Sicherheits- und Wartungsrelease: Nachrichten werden in einem Worker-Thread
+mit Zeit- und Heap-Grenze geparst, neue Input-Nodes begrenzen die
+Nachrichtengroesse standardmaessig auf 50 MB, ein Account ohne TLS verlangt
+`STARTTLS`, und die Laufzeitanforderung an Mailparser steigt wegen der
+Advisories in domutils auf `^3.15.11`. Neu sind die Einstellungen
+`Parse time ms`, `Parse memory MB` und `Unencrypted`. ImapFlow `^2.9.1` und die
+Mindestversionen Node.js `>=22.0.0` / Node-RED `>=4.0.0` sind gegenueber
+`1.1.1` unveraendert.
+
+Verhaltensaenderung fuer Bestandsnutzer: Ein Account ohne TLS an einem Server
+ohne `STARTTLS` verbindet sich erst wieder, wenn `Unencrypted` gesetzt ist.
+
+Die lokale Abnahme, der gepruefte Tarball mit Pruefsumme, die GitHub-CI sowie
+der Stand von Provider-Abnahme und Veroeffentlichungsschritten sind im
+Quellrepository dokumentiert:
+
+- `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
+
+Tag, npm-Veroeffentlichung und Katalog-Refresh erfolgen nur nach gesonderter
+menschlicher Freigabe; ein Changelog-Datum allein bestaetigt keine
+erfolgreiche npm-Veroeffentlichung. Die Freigaben der Releases `1.1.0` und
+`1.1.1` gelten dafuer nicht.
+
 ## 1. Stand und Voraussetzungen
 
 - Version in Paket, Lockfile, Changelog und Dokumentation konsistent halten.
@@ -222,8 +247,9 @@ Zeitpunkt, gepruefte Szenarien, Ergebnis und offene Punkte. Historischer Nachwei
 Strato und IONOS wurden am 2026-06-17 manuell erfolgreich getestet.
 Dieser alte Test bestaetigt keine spaeteren Aenderungen. Die Provider-Abnahme
 des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
-dokumentiert. Fehlt die externe Testumgebung, bleibt der Provider-Test als
-offene Release-Voraussetzung stehen.
+dokumentiert. Fuer `1.1.2` steht der Stand der Provider-Abnahme im
+RC-Pruefprotokoll 1.1.2. Fehlt die externe Testumgebung, bleibt der
+Provider-Test als offene Release-Voraussetzung stehen.
 
 ## 6. Release vorbereiten und gesondert freigeben
 

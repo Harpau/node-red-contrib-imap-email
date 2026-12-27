@@ -23,6 +23,7 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/VALIDATION_PROVIDER_1_1_0_DE.md`
 - `.github/maintainer/VALIDATION_1_1_1_RC_DE.md`
 - `.github/maintainer/RELEASE_1_1_1_DE.md`
+- `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -49,6 +50,19 @@ zeigt nach dem Refresh `1.1.1`. Der
 CI-Laeufe und Provider-Abnahme. Paketnummer, Changelog-Datum und historische
 Tests allein sind kein Veroeffentlichungsnachweis.
 
+Stand 27.12.2026: **Version `1.1.2` ist fuer die Veroeffentlichung
+vorbereitet, aber nicht getaggt und nicht veroeffentlicht**; npm `latest`
+bleibt `1.1.1`. Enthalten sind das Mail-Parsing in einem Worker-Thread mit
+Zeit-, Heap- und Startgrenze, die Standardgrenze von 50 MB fuer die
+Nachrichtengroesse neuer Input-Nodes, die STARTTLS-Pflicht fuer Accounts ohne
+TLS mit der neuen Option `Unencrypted` und die Laufzeitanforderung Mailparser
+`^3.15.11` wegen der Advisories in domutils (PR #25). Paket, Lockfile und
+Changelog tragen `1.1.2` mit Datum 27.12.2026. Lokale Nachweise, der gepruefte
+Tarball und die offenen Voraussetzungen stehen im
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Provider-Abnahme, Tag,
+npm-Veroeffentlichung und Katalog-Refresh sind eigene, noch nicht erteilte
+Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
+
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und
@@ -63,7 +77,9 @@ Vor Beginn des neuen Auftrags:
    und Runtime, aber aelterer Dokumentation. Nicht ungeprueft den finalen
    Registry-Tarball als dort installiert annehmen.
 4. Den neuen Nutzerauftrag bestimmen. Die Releases `1.1.0` und `1.1.1`
-   brauchen keine weiteren Schritte.
+   brauchen keine weiteren Schritte. Fuer `1.1.2` vor jedem Release-Schritt
+   pruefen, ob Tag `v1.1.2` und die npm-Version bereits existieren; die offenen
+   Voraussetzungen stehen im RC-Pruefprotokoll 1.1.2.
    Die dazu erteilten Freigaben gelten nicht pauschal fuer spaetere Releases;
    vorhandene ausdrueckliche Freigaben im jeweiligen Chat beruecksichtigen.
 

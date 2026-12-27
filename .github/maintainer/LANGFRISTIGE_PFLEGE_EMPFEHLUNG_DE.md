@@ -67,6 +67,15 @@ Node-RED-Katalog zeigt `1.1.1`. Nachweise:
 [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md). Die Freigaben gelten
 nicht fuer spaetere Veroeffentlichungen.
 
+Stand 27.12.2026: Version `1.1.2` (Parser-Worker mit Grenzen, Standardgrenze
+fuer die Nachrichtengroesse, STARTTLS-Pflicht ohne TLS, Mailparser `^3.15.11`
+wegen Advisories in domutils) ist fuer die Veroeffentlichung vorbereitet und
+im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) dokumentiert. Sie ist
+als Sicherheits-Patch nummeriert, obwohl sie neue Einstellungen und eine
+bewusste Verhaltensaenderung enthaelt; die Einordnung ist dort als
+Entscheidung des Maintainers vermerkt. Provider-Abnahme, Tag,
+npm-Veroeffentlichung und Katalog-Refresh sind eigene Schritte.
+
 ## 4. Pull-Request-Pruefung
 
 Jeder PR sollte beantworten:

@@ -11,6 +11,16 @@ CI-Laeufe und Provider-Abnahme. Release `1.1.0` vom 16.09.2026 ist im
 [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert. Die jeweiligen
 Freigaben gelten ausschliesslich fuer den jeweiligen Release.
 
+Stand 27.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.1.1`. Mit
+PR #25 kamen das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und
+Startgrenze, die Standardgrenze von 50 MB fuer die Nachrichtengroesse, die
+STARTTLS-Pflicht fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser
+`^3.15.11` nach `main`. Paket, Lockfile und Changelog tragen `1.1.2` mit Datum
+27.12.2026. Lokale Nachweise, der gepruefte Tarball und die offenen
+Voraussetzungen stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
+Provider-Abnahme, Tag, npm-Veroeffentlichung und Katalog-Refresh sind offen.
+
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -42,6 +52,7 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
+Vorbereitet:   1.1.2, unveroeffentlicht (Nachweise: VALIDATION_1_1_2_RC_DE.md)
 Release:       1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
 Vorherige:     1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)
 ```
@@ -212,6 +223,12 @@ Laufzeitanforderungen auf ImapFlow `^2.9.1` und Mailparser `^3.12.4` an,
 aendert keine Runtime-Logik und keine Mindestversionen; Nachweise stehen im
 [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md) und im
 [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md).
+Die vorbereitete, unveroeffentlichte Version `1.1.2` aendert die Runtime:
+Nachrichten werden in einem Worker-Thread mit Zeit-, Heap- und Startgrenze
+geparst, neue Input-Nodes begrenzen die Nachrichtengroesse auf 50 MB, Accounts
+ohne TLS verlangen STARTTLS, und Mailparser wird ab `^3.15.11` verlangt. Die
+Mindestversionen bleiben. Nachweise und offene Voraussetzungen stehen im
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,
