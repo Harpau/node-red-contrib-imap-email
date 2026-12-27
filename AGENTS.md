@@ -228,6 +228,32 @@ die isolierte Node-RED-Integration mit frisch gepacktem Modul ausführen:
 `NODE_RED_TEST_DIR=/path/to/isolated-install npm run test:integration`.
 Einrichtung und vollständige Abnahmematrix stehen in `docs/RELEASE_DE.md`.
 
+## Testpakete für den Nutzer
+
+Zum Testen neuer Versionen dem Nutzer immer ein lokales Paket bereitstellen,
+das er über den Node-RED-Paletten-Manager installieren kann. Keinen
+npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
+
+- Mit `npm pack --pack-destination <Verzeichnis außerhalb des Repositorys>`
+  packen und die Datei als `compeso-node-red-contrib-imap-email-<version>.tgz`
+  im Wurzelverzeichnis des Repositorys ablegen. `*.tgz` steht in `.gitignore`;
+  die Datei wird nicht versioniert.
+- Dort bereits liegende Tarballs nicht überschreiben, verschieben oder löschen.
+  Sie sind Prüfnachweise, und die Node-RED-Installation des Nutzers kann per
+  Pfad auf sie verweisen. Ein einfaches `npm pack` im Wurzelverzeichnis
+  überschreibt die Datei der aktuellen Paketversion.
+- Dem Nutzer Version, SHA-256 und den Weg nennen: Menü, „Palette verwalten“,
+  Reiter „Installieren“, Knopf „Upload Modul tgz-Datei“, danach Node-RED neu
+  starten.
+- Node-RED lehnt den Upload ab, wenn dieselbe Versionsnummer bereits
+  installiert ist („Module already loaded“). Ein korrigiertes Testpaket für
+  eine schon ausgelieferte Testversion bekommt deshalb eine Vorab-Nummer:
+  `<version>-rc.2`, weitere Runden `rc.3` und so weiter. Das Release behält
+  seine Nummer. Das Testpaket aus dem exportierten Commit bauen
+  (`git archive`), nur dort die Versionsnummer setzen und prüfen, dass es sich
+  vom Release-Stand allein in `package.json` unterscheidet; `package.json` im
+  Repository nicht ändern.
+
 ## Arbeitsweise für Codex
 
 - Zuerst analysieren.
