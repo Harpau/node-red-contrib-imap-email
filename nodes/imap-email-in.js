@@ -1,7 +1,5 @@
 "use strict";
 
-const { Transform } = require("node:stream");
-const { MailParser } = require("mailparser");
 const { buildAckToken } = require("../lib/ack-token");
 const registry = require("../lib/runtime-registry");
 const { chunkUids, compressUids } = require("../lib/uid-range");
@@ -24,281 +22,28 @@ const {
 const diagnostics = require("../lib/diagnostics");
 const { createConnectionStatus } = require("../lib/imap-connection-check");
 const { deleteUidRange } = require("../lib/imap-delete");
+const {
+  DEFAULT_PARSE_TIMEOUT_MS,
+  DEFAULT_PARSE_MEMORY_MB,
+  buildTooLargeError,
+  isTooLargeError,
+  createMailParserHost
+} = require("../lib/mail-parser-host");
 
 const DEFAULT_DOWNLOAD_CHUNK_SIZE = 64 * 1024;
-const TOO_LARGE_CODE = "IMAP_EMAIL_MESSAGE_TOO_LARGE";
+// Applies to new nodes and to flows that do not store the setting. A stored
+// 0 keeps meaning "unlimited".
+const DEFAULT_MAX_MESSAGE_BYTES = 50 * 1024 * 1024;
 const DEFAULT_SCAN_TIME_LIMIT_MS = 10000;
 const DEFAULT_CLOSE_TIMEOUT_MS = 10000;
 
-function buildTooLargeError(limit) {
-  const err = new Error(`IMAP message exceeds maxMessageBytes (${limit})`);
-  err.code = TOO_LARGE_CODE;
-  return err;
-}
+// Node-RED calls this with RED only. The second argument lets tests replace
+// the parser host.
+module.exports = function registerImapEmailIn(RED, internals = {}) {
+  const createParserHost = typeof internals.createMailParserHost === "function"
+    ? internals.createMailParserHost
+    : createMailParserHost;
 
-function isTooLargeError(err) {
-  return err && err.code === TOO_LARGE_CODE;
-}
-
-function createCountingStream(limit, collectRaw) {
-  let bytes = 0;
-  const chunks = [];
-
-  const stream = new Transform({
-    transform(chunk, encoding, callback) {
-      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding);
-      bytes += buffer.length;
-
-      if (collectRaw) {
-        chunks.push(buffer);
-      }
-
-      if (limit > 0 && bytes > limit) {
-        callback(buildTooLargeError(limit));
-        return;
-      }
-
-      callback(null, buffer);
-    }
-  });
-
-  stream.getRaw = function getRaw() {
-    return collectRaw ? Buffer.concat(chunks, bytes) : undefined;
-  };
-
-  return stream;
-}
-
-function headersToMailFields(mail) {
-  [
-    "subject",
-    "references",
-    "date",
-    "to",
-    "from",
-    "cc",
-    "bcc",
-    "message-id",
-    "in-reply-to",
-    "reply-to"
-  ].forEach((key) => {
-    if (mail.headers && mail.headers.has(key)) {
-      mail[key.replace(/-([a-z])/g, (match, chr) => chr.toUpperCase())] = mail.headers.get(key);
-    }
-  });
-}
-
-function drainAttachment(data, includeAttachments, done, trackStream, untrackStream) {
-  let settled = false;
-  const content = data.content;
-
-  if (typeof trackStream === "function") {
-    trackStream(content);
-  }
-
-  function finish(err, release) {
-    if (settled) {
-      return;
-    }
-    settled = true;
-
-    if (typeof untrackStream === "function") {
-      untrackStream(content);
-    }
-
-    if (release && typeof data.release === "function") {
-      data.release();
-    }
-
-    done(err);
-  }
-
-  if (includeAttachments) {
-    const chunks = [];
-    let chunkLength = 0;
-
-    content.on("readable", () => {
-      let chunk;
-      while ((chunk = content.read()) !== null) {
-        chunks.push(chunk);
-        chunkLength += chunk.length;
-      }
-    });
-
-    content.once("end", () => {
-      data.content = Buffer.concat(chunks, chunkLength);
-      finish(null, true);
-    });
-  } else {
-    content.on("readable", () => {
-      while (content.read() !== null) {
-        // Drain the stream so MailParser can continue without buffering it.
-      }
-    });
-
-    content.once("end", () => {
-      finish(null, true);
-    });
-  }
-
-  content.once("error", (err) => finish(err, false));
-}
-
-function parseMailStream(source, options = {}) {
-  return new Promise((resolve, reject) => {
-    const includeAttachments = !!options.includeAttachments;
-    const emitRaw = !!options.emitRaw;
-    const maxMessageBytes = Math.max(0, Number(options.maxMessageBytes) || 0);
-    const mail = includeAttachments ? { attachments: [] } : {};
-    const counter = createCountingStream(maxMessageBytes, emitRaw);
-    const parser = new MailParser({
-      skipImageLinks: !includeAttachments,
-      skipTextToHtml: true
-    });
-    const trackStream = typeof options.onStream === "function" ? options.onStream : null;
-    const untrackStream = typeof options.onDone === "function" ? options.onDone : null;
-    let settled = false;
-    let reading = false;
-
-    function track(stream) {
-      if (trackStream && stream) {
-        trackStream(stream);
-      }
-    }
-
-    function untrack(stream) {
-      if (untrackStream && stream) {
-        untrackStream(stream);
-      }
-    }
-
-    function unpipeQuietly(from, to) {
-      try {
-        if (from && typeof from.unpipe === "function") {
-          from.unpipe(to);
-        }
-      } catch (ignored) {
-        // ignore
-      }
-    }
-
-    function destroyQuietly(stream, err) {
-      try {
-        if (stream && typeof stream.destroy === "function" && !stream.destroyed) {
-          stream.destroy(err);
-        }
-      } catch (ignored) {
-        // ignore
-      }
-    }
-
-    function finish(err, value) {
-      if (settled) {
-        return;
-      }
-      settled = true;
-
-      untrack(source);
-      untrack(counter);
-      untrack(parser);
-
-      if (err) {
-        unpipeQuietly(source, counter);
-        unpipeQuietly(counter, parser);
-        destroyQuietly(source, err);
-        destroyQuietly(counter, err);
-        destroyQuietly(parser, err);
-        reject(err);
-      } else {
-        resolve(value);
-      }
-    }
-
-    function readNext() {
-      reading = true;
-
-      let data;
-      while ((data = parser.read()) !== null) {
-        if (data.type === "text") {
-          for (const key of Object.keys(data)) {
-            if (["text", "html"].includes(key)) {
-              mail[key] = data[key];
-            }
-          }
-          continue;
-        }
-
-        if (data.type === "attachment") {
-          if (includeAttachments) {
-            mail.attachments.push(data);
-          }
-          drainAttachment(data, includeAttachments, (err) => {
-            if (err) {
-              finish(err);
-              return;
-            }
-            readNext();
-          }, track, untrack);
-          return;
-        }
-      }
-
-      reading = false;
-    }
-
-    parser.on("headers", (headers) => {
-      mail.headers = headers;
-      mail.headerLines = parser.headerLines;
-    });
-
-    parser.on("readable", () => {
-      if (!reading) {
-        readNext();
-      }
-    });
-
-    parser.on("error", finish);
-    counter.on("error", finish);
-    source.on("error", finish);
-
-    parser.once("end", () => {
-      headersToMailFields(mail);
-
-      function finishParsed(html) {
-        if (html) {
-          mail.html = html;
-        }
-        if (emitRaw) {
-          mail.raw = counter.getRaw();
-        }
-        finish(null, mail);
-      }
-
-      if (includeAttachments && typeof parser.updateImageLinks === "function") {
-        parser.updateImageLinks(
-          (attachment, done) => done(false, `data:${attachment.contentType};base64,${attachment.content.toString("base64")}`),
-          (err, html) => {
-            if (err) {
-              finish(err);
-              return;
-            }
-            finishParsed(html);
-          }
-        );
-        return;
-      }
-
-      finishParsed();
-    });
-
-    track(source);
-    track(counter);
-    track(parser);
-    source.pipe(counter).pipe(parser);
-  });
-}
-
-module.exports = function registerImapEmailIn(RED) {
   function ImapEmailInNode(config) {
     RED.nodes.createNode(this, config);
 
@@ -325,7 +70,9 @@ module.exports = function registerImapEmailIn(RED) {
     };
     node.expungeDeletedFront = parseBoolean(config.expungeDeletedFront, true);
     node.expungeDeletedFrontLimit = parseInteger(config.expungeDeletedFrontLimit, 200, 0, 10000);
-    node.maxMessageBytes = parseInteger(config.maxMessageBytes, 0, 0, Number.MAX_SAFE_INTEGER);
+    node.maxMessageBytes = parseInteger(config.maxMessageBytes, DEFAULT_MAX_MESSAGE_BYTES, 0, Number.MAX_SAFE_INTEGER);
+    node.parseTimeoutMs = parseInteger(config.parseTimeoutMs, DEFAULT_PARSE_TIMEOUT_MS, 1000, 10 * 60 * 1000);
+    node.parseMemoryMb = parseInteger(config.parseMemoryMb, DEFAULT_PARSE_MEMORY_MB, 64, 4096);
     node.downloadChunkSize = parseInteger(config.downloadChunkSize, DEFAULT_DOWNLOAD_CHUNK_SIZE, 1024, 16 * 1024 * 1024);
     node.includeAttachments = parseBoolean(config.includeAttachments, false);
     node.emitRaw = parseBoolean(config.emitRaw, false);
@@ -350,6 +97,18 @@ module.exports = function registerImapEmailIn(RED) {
       node.error("Missing imap email account configuration");
       return;
     }
+
+    if (typeof node.account.createClient !== "function" || typeof node.account.getUsername !== "function") {
+      connectionStatus.set({ fill: "red", shape: "ring", text: "invalid account" });
+      node.error("Configured account is not an imap email account");
+      return;
+    }
+
+    // Parses message content in a worker thread; see lib/mail-parser-host.js.
+    const mailParser = createParserHost({
+      timeoutMs: node.parseTimeoutMs,
+      memoryMb: node.parseMemoryMb
+    });
 
     node.queueKey = registry.makeQueueKey({
       accountId: node.account.id,
@@ -412,6 +171,8 @@ module.exports = function registerImapEmailIn(RED) {
         tooLarge: 0,
         connectionErrors: 0,
         maxMessageBytes: node.maxMessageBytes,
+        parseTimeoutMs: node.parseTimeoutMs,
+        parseMemoryMb: node.parseMemoryMb,
         downloadChunkSize: node.downloadChunkSize,
         skipped: false,
         reason: undefined,
@@ -511,6 +272,7 @@ module.exports = function registerImapEmailIn(RED) {
       const err = getCloseAbortError();
       closeActiveClients();
       destroyActiveStreams(err);
+      mailParser.abort(err);
     }
 
     function finishCloseNow() {
@@ -1400,7 +1162,7 @@ module.exports = function registerImapEmailIn(RED) {
 
           try {
             started = Date.now();
-            const parsed = await parseMailStream(download.content, {
+            const parsed = await mailParser.parse(download.content, {
               includeAttachments: node.includeAttachments,
               emitRaw: node.emitRaw,
               maxMessageBytes: node.maxMessageBytes,

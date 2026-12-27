@@ -47,6 +47,9 @@ function createInputNode(config = {}, options = {}) {
     getUsername() {
       return "user@example.test";
     },
+    createClient() {
+      throw new Error("createClient is not expected in this test");
+    },
     ...options.account
   };
   const RED = {
@@ -71,7 +74,7 @@ function createInputNode(config = {}, options = {}) {
     }
   };
 
-  registerImapEmailIn(RED);
+  registerImapEmailIn(RED, options.internals);
   assert.equal(typeof InputCtor, "function");
   return new InputCtor({ account: "account-1", ...config });
 }
@@ -97,7 +100,7 @@ function createConnectionError(message, code) {
   return err;
 }
 
-function createCursorTestNode(config = {}, mailboxes = [{ exists: 1200, uidValidity: "uidv-1" }]) {
+function createCursorTestNode(config = {}, mailboxes = [{ exists: 1200, uidValidity: "uidv-1" }], internals = undefined) {
   const statuses = [];
   const warnings = [];
   const errors = [];
@@ -257,7 +260,7 @@ function createCursorTestNode(config = {}, mailboxes = [{ exists: 1200, uidValid
     includeAttachments: false,
     emitRaw: false,
     ...config
-  }, { account, statuses, warnings, errors, handlers });
+  }, { account, statuses, warnings, errors, handlers, internals });
   registry.clearQueue(node.queueKey);
 
   return {
@@ -379,8 +382,10 @@ test("imap email in selection defaults match the design decision", () => {
   assert.equal(findHtmlDefault(html, "scanStrategy"), null);
   assert.equal(findSelectBlock(html, "scanStrategy"), null);
   assert.equal(findHtmlDefault(html, "scanTimeLimitMs"), "10000");
-  assert.equal(findHtmlDefault(html, "maxMessageBytes"), "0");
+  assert.equal(findHtmlDefault(html, "maxMessageBytes"), "52428800");
   assert.equal(findHtmlDefault(html, "downloadChunkSize"), "65536");
+  assert.equal(findHtmlDefault(html, "parseTimeoutMs"), "30000");
+  assert.equal(findHtmlDefault(html, "parseMemoryMb"), "256");
 
   const node = createInputNode();
   assert.deepEqual(node.selection, {
@@ -391,8 +396,12 @@ test("imap email in selection defaults match the design decision", () => {
   });
   assert.equal(Object.prototype.hasOwnProperty.call(node, "scanStrategy"), false);
   assert.equal(node.scanTimeLimitMs, 10000);
-  assert.equal(node.maxMessageBytes, 0);
+  assert.equal(node.maxMessageBytes, 52428800);
   assert.equal(node.downloadChunkSize, 65536);
+  assert.equal(node.parseTimeoutMs, 30000);
+  assert.equal(node.parseMemoryMb, 256);
+  // A stored 0 stays "unlimited" for flows that chose it explicitly.
+  assert.equal(createInputNode({ maxMessageBytes: "0" }).maxMessageBytes, 0);
 });
 
 test("deprecated scanStrategy config values are ignored", () => {
@@ -420,7 +429,9 @@ test("imap email in normalizes numeric limits to integers", () => {
     maxUidPerCommand: "5.9",
     expungeDeletedFrontLimit: "6.9",
     maxMessageBytes: "123.9",
-    downloadChunkSize: "999"
+    downloadChunkSize: "999",
+    parseTimeoutMs: "10",
+    parseMemoryMb: "99999.9"
   });
 
   assert.equal(node.batchSize, 2);
@@ -431,6 +442,8 @@ test("imap email in normalizes numeric limits to integers", () => {
   assert.equal(node.expungeDeletedFrontLimit, 6);
   assert.equal(node.maxMessageBytes, 123);
   assert.equal(node.downloadChunkSize, 1024);
+  assert.equal(node.parseTimeoutMs, 1000);
+  assert.equal(node.parseMemoryMb, 4096);
 });
 
 test("internal flag selection helpers map UI values to IMAP flags", () => {
@@ -481,8 +494,10 @@ test("example flow serializes imap email in selection fields", () => {
     assert.equal(inputNode[field], expected, `example flow must serialize ${field}`);
   }
 
-  assert.equal(inputNode.maxMessageBytes, "0");
+  assert.equal(inputNode.maxMessageBytes, "52428800");
   assert.equal(inputNode.downloadChunkSize, "65536");
+  assert.equal(inputNode.parseTimeoutMs, "30000");
+  assert.equal(inputNode.parseMemoryMb, "256");
   assert.equal(inputNode.scanTimeLimitMs, "10000");
 
   assert.equal(
@@ -3300,4 +3315,235 @@ test("imap email in flag filters must not require unbounded mailbox scans", () =
   assert.equal(/\bsearch\s*\(/i.test(source), false, "flag filtering must not introduce IMAP SEARCH");
   assert.equal(source.includes("1:*"), false, "flag filtering must not fetch the whole mailbox");
   assert.equal(source.includes("maxWindowsPerCycle"), false, "cursor scan must not add a second scan limit");
+});
+
+function parseLimitError(code) {
+  const err = new Error(`Mail parsing exceeded a limit (${code})`);
+  err.code = code;
+  return err;
+}
+
+// Stands in for lib/mail-parser-host.js: drains the download like the real
+// host and then answers as scripted per message subject.
+function scriptedParserHost(script, calls = []) {
+  return () => {
+    let abortRunning = null;
+    return {
+      parse(source, options) {
+        return new Promise((resolve, reject) => {
+          const chunks = [];
+          abortRunning = reject;
+          source.on("error", reject);
+          source.on("data", (chunk) => chunks.push(Buffer.from(chunk)));
+          source.on("end", () => {
+            const raw = Buffer.concat(chunks).toString();
+            const subject = (raw.match(/^Subject: (.*)$/m) || [])[1] || "";
+            calls.push({ subject, options });
+            script(subject, { resolve, reject });
+          });
+        });
+      },
+      abort(err) {
+        calls.push({ abort: err });
+        if (abortRunning) {
+          abortRunning(err);
+        }
+      }
+    };
+  };
+}
+
+test("imap email in reports a message that exceeds a parse limit and continues with the next one", async () => {
+  const calls = [];
+  const { node } = createCursorTestNode({
+    frontWindowSize: 3,
+    batchSize: 3,
+    parseTimeoutMs: 2000,
+    parseMemoryMb: 128
+  }, [
+    {
+      exists: 3,
+      uidValidity: "uidv-parse-limit",
+      front: [
+        { uid: 1, flags: [], size: 80 },
+        { uid: 2, flags: [], size: 80 },
+        { uid: 3, flags: [], size: 80 }
+      ],
+      messages: [
+        createMessage(1, "Too slow"),
+        createMessage(2, "Too greedy"),
+        createMessage(3, "Fine")
+      ]
+    }
+  ], {
+    createMailParserHost: (config) => {
+      calls.push({ config });
+      return scriptedParserHost((subject, { resolve, reject }) => {
+        if (subject === "Too slow") {
+          reject(parseLimitError("IMAP_EMAIL_PARSE_TIMEOUT"));
+        } else if (subject === "Too greedy") {
+          reject(parseLimitError("IMAP_EMAIL_PARSE_MEMORY"));
+        } else {
+          resolve({ subject, text: "Body", headers: new Map() });
+        }
+      }, calls)();
+    }
+  });
+  const outputs = [];
+
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+
+  assert.deepEqual(calls[0], { config: { timeoutMs: 2000, memoryMb: 128 } });
+  assert.equal(node.running, false);
+
+  const errorOutputs = outputs.filter((output) => output && output[1]).map((output) => output[1]);
+  assert.deepEqual(errorOutputs.map((msg) => msg.error.code), ["IMAP_EMAIL_PARSE_TIMEOUT", "IMAP_EMAIL_PARSE_MEMORY"]);
+  assert.deepEqual(errorOutputs.map((msg) => msg.imap.uid), [1, 2]);
+  for (const msg of errorOutputs) {
+    assert.equal(msg.imap.ackToken.version, 2, "a message over a parse limit must stay acknowledgeable");
+  }
+
+  const mails = outputs.filter((output) => output && output[0]).map((output) => output[0]);
+  assert.deepEqual(mails.map((msg) => msg.imap.uid), [3]);
+  assert.equal(mails[0].topic, "Fine");
+
+  assert.equal(registry.countAllInflight(node.queueKey), 3);
+  const stats = collectStats(outputs)[0];
+  assert.equal(stats.ok, true);
+  assert.equal(stats.parseErrors, 2);
+  assert.equal(stats.tooLarge, 0);
+  assert.equal(stats.emitted, 1);
+  assert.equal(stats.connectionErrors, 0);
+  assert.equal(stats.parseTimeoutMs, 2000);
+  assert.equal(stats.parseMemoryMb, 128);
+});
+
+test("imap email in close aborts a parser that does not finish", async () => {
+  const calls = [];
+  let parsing;
+  const parsingStarted = new Promise((resolve) => {
+    parsing = resolve;
+  });
+  const { node, handlers, closedClients } = createCursorTestNode({
+    frontWindowSize: 1,
+    batchSize: 1,
+    closeTimeoutMs: 1000
+  }, [
+    {
+      exists: 1,
+      uidValidity: "uidv-close-stuck-parser",
+      front: [{ uid: 41, flags: [], size: 80 }],
+      messages: [createMessage(41, "Stuck")]
+    }
+  ], {
+    createMailParserHost: scriptedParserHost(() => parsing(), calls)
+  });
+  const outputs = [];
+  const runPromise = node.runFetchCycle({}, (output) => outputs.push(output));
+  await parsingStarted;
+
+  let closeDoneCount = 0;
+  const started = Date.now();
+  await Promise.all([runPromise, new Promise((resolve) => {
+    handlers.close(false, () => {
+      closeDoneCount += 1;
+      resolve();
+    });
+  })]);
+
+  assert.ok(Date.now() - started < 900, "close must not wait for the close deadline");
+  assert.equal(closeDoneCount, 1);
+  const aborts = calls.filter((call) => call.abort);
+  assert.ok(aborts.length >= 1);
+  assert.equal(aborts[0].abort.code, "IMAP_EMAIL_IN_CLOSE");
+  assert.deepEqual(closedClients, ["uidv-close-stuck-parser"]);
+  assert.equal(outputs.length, 0);
+  assert.equal(node.running, false);
+  assert.equal(registry.countAllInflight(node.queueKey), 0);
+});
+
+test("imap email in is not stalled by a message whose parsing never ends", async () => {
+  // Runs the real parser worker. An upstream parser release may make this
+  // message parse; then it is simply delivered. What must hold either way is
+  // that the cycle ends and the following message is delivered.
+  const neverEnding = [
+    "From: sender@example.test",
+    "Subject: Never ending",
+    "MIME-Version: 1.0",
+    'Content-Type: multipart/mixed; boundary="b"',
+    "",
+    "--b",
+    "Content-Type: message/rfc822",
+    "Content-Disposition: inline",
+    "",
+    "--b--",
+    ""
+  ].join("\r\n");
+  const { node } = createCursorTestNode({
+    frontWindowSize: 2,
+    batchSize: 2,
+    // Also covers the cold start of the worker that parses the next message.
+    parseTimeoutMs: 3000
+  }, [
+    {
+      exists: 2,
+      uidValidity: "uidv-never-ending",
+      front: [
+        { uid: 1, flags: [], size: Buffer.byteLength(neverEnding) },
+        { uid: 2, flags: [], size: 80 }
+      ],
+      messages: [
+        {
+          uid: 1,
+          flags: [],
+          envelope: { subject: "Never ending" },
+          internalDate: new Date("2026-01-01T00:00:00Z"),
+          size: Buffer.byteLength(neverEnding),
+          source: neverEnding
+        },
+        createMessage(2, "After")
+      ]
+    }
+  ]);
+  const outputs = [];
+  const started = Date.now();
+
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+
+  assert.ok(Date.now() - started < 20000);
+  assert.equal(node.running, false);
+
+  const mails = outputs.filter((output) => output && output[0]).map((output) => output[0]);
+  const errorOutputs = outputs.filter((output) => output && output[1]).map((output) => output[1]);
+  assert.equal(mails.some((msg) => msg.imap.uid === 2 && msg.topic === "After"), true);
+  if (errorOutputs.length > 0) {
+    assert.equal(errorOutputs.length, 1);
+    assert.equal(errorOutputs[0].error.code, "IMAP_EMAIL_PARSE_TIMEOUT");
+    assert.equal(errorOutputs[0].imap.uid, 1);
+    assert.equal(errorOutputs[0].imap.ackToken.version, 2);
+  } else {
+    assert.equal(mails.some((msg) => msg.imap.uid === 1), true);
+  }
+
+  // A second trigger is served instead of being skipped as "already running".
+  const second = [];
+  await node.runFetchCycle({}, (output) => second.push(output));
+  assert.equal(collectStats(second)[0].skipped, false);
+});
+
+test("imap email in rejects a config node that is not an imap email account", () => {
+  const statuses = [];
+  const errors = [];
+  const handlers = {};
+  const node = createInputNode({}, {
+    statuses,
+    errors,
+    handlers,
+    account: { getUsername: undefined, createClient: undefined, requestConnectionCheck: undefined }
+  });
+
+  assert.deepEqual(statuses, [{ fill: "red", shape: "ring", text: "invalid account" }]);
+  assert.deepEqual(errors, ["Configured account is not an imap email account"]);
+  assert.equal(handlers.input, undefined);
+  assert.equal(node.queueKey, undefined);
 });

@@ -2479,3 +2479,49 @@ test("ack close deadline aborts active clients and does not escalate transient a
   assert.match(itemOutputs[0][1].imapAck.error, /node close/);
   assert.equal(registry.isActiveInflight(key, "uidv-1", 1, 10000, 2000), true);
 });
+
+test("imap email ack rejects a config node that is not an imap email account", async () => {
+  let AckCtor;
+  const statuses = [];
+  const errors = [];
+  const handlers = {};
+  const unexpected = [];
+  const record = (err) => unexpected.push(err);
+  const RED = {
+    nodes: {
+      createNode(node) {
+        node.id = "ack-node-foreign-account";
+        node.status = (status) => statuses.push(status);
+        node.warn = () => {};
+        node.error = (err) => errors.push(err);
+        node.send = () => {};
+        node.on = (event, handler) => {
+          handlers[event] = handler;
+        };
+      },
+      // A config node of another type: it has an id but none of the account methods.
+      getNode: () => ({ id: "foreign-config", type: "mqtt-broker" }),
+      registerType(type, ctor) {
+        if (type === "imap-email ack") {
+          AckCtor = ctor;
+        }
+      }
+    }
+  };
+
+  registerImapEmailAck(RED);
+  process.prependListener("uncaughtException", record);
+  try {
+    new AckCtor({ account: "foreign-config" });
+    // The startup check used to run from setImmediate, outside the constructor.
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+  } finally {
+    process.removeListener("uncaughtException", record);
+  }
+
+  assert.deepEqual(unexpected, []);
+  assert.deepEqual(statuses, [{ fill: "red", shape: "ring", text: "invalid account" }]);
+  assert.deepEqual(errors, ["Configured account is not an imap email account"]);
+  assert.equal(handlers.input, undefined);
+});

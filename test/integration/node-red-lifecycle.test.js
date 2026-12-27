@@ -67,7 +67,7 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     // Loopback replaces even the inactive placeholder endpoint: a regression can
     // never turn this example-import test into an external network attempt.
     for (const node of example.filter(node => node.type === "imap-email account")) {
-      Object.assign(node, { host: server.host, port: server.port, secure: false,
+      Object.assign(node, { host: server.host, port: server.port, secure: false, allowUnencrypted: true,
         credentials: { username: "fixture-user", password: "fixture-password" } });
     }
     const mark = harness.mark();
@@ -222,6 +222,32 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     await harness.deploy(flows, "nodes");
     await harness.waitStatus(mark, "input-main", "TLS certificate error");
     assertStatusSequence(harness, mark, "input-main", "TLS certificate error", "red");
+  });
+
+  await scenario("an account without TLS sends no credentials unless unencrypted connections are allowed", {}, async server => {
+    // The fixture speaks cleartext IMAP without STARTTLS.
+    let flows = change(baseFlow(server), "account-main", { allowUnencrypted: false });
+    let mark = harness.mark();
+    await harness.deploy(flows);
+    await harness.waitStatus(mark, "input-main", "TLS connection error");
+    await settled(server);
+    assertStatusSequence(harness, mark, "input-main", "TLS connection error", "red");
+    assert.equal(server.authAttempts.length, 0, "credentials must not cross an unencrypted connection");
+
+    const workMark = harness.mark();
+    harness.node("input-main").receive({ payload: "synthetic trigger" });
+    await waitFor(() => harness.collectedSince(workMark, "error").length === 1, "fetch error without STARTTLS");
+    await settled(server);
+    assert.equal(harness.collectedSince(workMark, "output").length, 0);
+    assert.equal(server.authAttempts.length, 0, "a fetch must apply the same transport policy");
+
+    mark = harness.mark();
+    flows = change(withoutCredentials(flows), "account-main", { allowUnencrypted: true });
+    await harness.deploy(flows, "nodes");
+    await harness.waitStatus(mark, "input-main", "connected");
+    await settled(server);
+    assert.equal(server.authAttempts.length, 1);
+    assert.equal(server.authAttempts[0].accepted, true);
   });
 
   await scenario("disabled nodes, disabled flows and unused accounts open zero connections", {}, async server => {

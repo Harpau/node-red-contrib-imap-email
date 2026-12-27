@@ -13,6 +13,7 @@ module.exports = function registerImapEmailAccount(RED) {
     this.host = String(config.host || "").trim();
     this.port = parseNumber(config.port, 993, 1, 65535);
     this.secure = parseBoolean(config.secure, true);
+    this.allowUnencrypted = parseBoolean(config.allowUnencrypted, false);
     this.tlsRejectUnauthorized = parseBoolean(config.tlsRejectUnauthorized, true);
     this.connectionTimeout = parseNumber(config.connectionTimeout, 30000, 1000, 300000);
     this.greetingTimeout = parseNumber(config.greetingTimeout, 30000, 1000, 300000);
@@ -51,10 +52,18 @@ module.exports = function registerImapEmailAccount(RED) {
       throw Object.assign(new Error("IMAP password/access token is missing in imap email account credentials"), { code: "IMAP_EMAIL_MISSING_CREDENTIALS" });
     }
 
+    const secure = options.secure !== undefined ? options.secure : this.secure;
+
     const client = new ImapFlow({
       host,
       port: options.port || this.port,
-      secure: options.secure !== undefined ? options.secure : this.secure,
+      secure,
+      // Without implicit TLS the connection starts in cleartext. ImapFlow would
+      // otherwise continue unencrypted when the server offers no STARTTLS, which
+      // a network attacker can force by removing the capability, and the
+      // credentials would follow in cleartext. Require the upgrade unless the
+      // account explicitly allows an unencrypted connection.
+      ...(!secure && !this.allowUnencrypted ? { doSTARTTLS: true } : {}),
       auth,
       logger: false,
       ...(options.verifyOnly === true ? { verifyOnly: true, includeMailboxes: false } : {}),

@@ -142,7 +142,8 @@ function statusCollector(z = "flow-main", suffix = "") {
 function account(server, overrides = {}) {
   return {
     id: "account-main", type: "imap-email account", name: "synthetic fixture",
-    host: server.host, port: server.port, secure: false, tlsRejectUnauthorized: true,
+    // The loopback fixture speaks cleartext IMAP without STARTTLS.
+    host: server.host, port: server.port, secure: false, allowUnencrypted: true, tlsRejectUnauthorized: true,
     connectionTimeout: 2000, greetingTimeout: 2000, socketTimeout: 2000,
     credentials: { username: "fixture-user", password: "fixture-password" },
     ...overrides

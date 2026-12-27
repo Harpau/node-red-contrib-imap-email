@@ -54,6 +54,12 @@ mail content anonymously.
 - Credentials are stored in the Node-RED credential store. Passwords, tokens,
   raw mails and attachments are never logged.
 - IMAP access is bounded: no mailbox-wide `SEARCH` or `FETCH 1:*`.
+- Message content is parsed in a separate worker thread with a time limit and
+  a heap limit, and new nodes limit the message size. A message that exceeds a
+  limit is reported on output 2 and does not stall the node or block the
+  Node-RED runtime.
+- Without implicit TLS the account requires `STARTTLS` before it sends
+  credentials. An unencrypted connection needs an explicit account option.
 - ACK actions fail closed. `delete` requires `UIDPLUS` and a confirmed
   bounded removal; `move` requires the native `MOVE` capability.
 

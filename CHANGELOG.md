@@ -2,6 +2,45 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## Unreleased
+
+### Security
+
+- Parse message content in a separate worker thread with a time limit
+  (`Parse time ms`, default 30 seconds, counted from the end of the download)
+  and a heap limit (`Parse memory MB`, default 256). A message whose parsing
+  does not finish, or takes very long or very much memory, no longer stalls
+  `imap email in` or blocks the Node-RED runtime. It is reported on output 2
+  with `IMAP_EMAIL_PARSE_TIMEOUT`, `IMAP_EMAIL_PARSE_MEMORY` or
+  `IMAP_EMAIL_PARSE_FAILED` and an ACK token, and the fetch cycle continues
+  with the next message.
+- Limit the message size by default. New `imap email in` nodes, and flows that
+  store no `Max bytes` value, use 50 MB instead of unlimited. Larger messages
+  are reported on output 2 with `IMAP_EMAIL_MESSAGE_TOO_LARGE` and an ACK
+  token. Flows saved with `Max bytes = 0` keep "unlimited"; set a limit there.
+- Require `STARTTLS` when `TLS` is disabled in the account. The connection
+  used to continue unencrypted, and send the credentials in cleartext, when
+  the server offered no `STARTTLS`; a network attacker can force that by
+  hiding the capability. Such a connection now fails with a TLS error.
+
+### Changed
+
+- **Action needed for unencrypted connections:** an account saved with `TLS`
+  disabled that relied on a server without `STARTTLS` no longer connects.
+  Enable the new account option `Unencrypted` to keep such a connection, and
+  only for a trusted local connection. Accounts with `TLS` enabled, and
+  accounts whose server offers `STARTTLS`, are not affected.
+- `imap email in` no longer loads Mailparser in the Node-RED thread. The
+  parser thread is started on demand, reused, and stopped after 30 seconds
+  without work or when the node closes. Output messages are unchanged.
+- Stats on output 3 additionally report `parseTimeoutMs` and `parseMemoryMb`.
+
+### Fixed
+
+- A config node of another type selected as account no longer ends the
+  Node-RED process when `imap email ack` starts. Both nodes report
+  `invalid account` instead.
+
 ## 1.1.1 - 2026-10-25
 
 ### Security

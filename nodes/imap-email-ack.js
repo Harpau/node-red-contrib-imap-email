@@ -77,6 +77,12 @@ module.exports = function registerImapEmailAck(RED) {
       return;
     }
 
+    if (typeof node.account.createClient !== "function" || typeof node.account.getUsername !== "function") {
+      connectionStatus.set({ fill: "red", shape: "ring", text: "invalid account" });
+      node.error("Configured account is not an imap email account");
+      return;
+    }
+
     if (node.actionMode !== "message") {
       try {
         const actionConfig = { action: node.actionMode };

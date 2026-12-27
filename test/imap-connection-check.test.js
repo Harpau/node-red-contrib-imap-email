@@ -662,3 +662,13 @@ test("business work can recover after a failed deploy check without another subs
   assert.equal(h.callbacks.length, 1);
   h.status.close();
 });
+
+test("node connection status ignores a config node that cannot check a connection", (t) => {
+  const h = statusHarness(t);
+  for (const account of [null, undefined, {}, { requestConnectionCheck: "not a function" }]) {
+    assert.doesNotThrow(() => h.status.start(account));
+  }
+  assert.equal(h.scheduler.pending, 0, "nothing may be scheduled that would throw outside the constructor");
+  assert.deepEqual(h.statuses, []);
+  h.status.close();
+});
