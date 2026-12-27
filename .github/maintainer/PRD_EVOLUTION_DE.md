@@ -9,6 +9,11 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 16.09.2026 ist im [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert.
 Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 
+Stand 27.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Lokale
+Nachweise stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md);
+Provider-Abnahme und Veroeffentlichungsfreigabe sind offen.
+
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -135,6 +140,23 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
 - Am 25.10.2026 als `1.1.1` veroeffentlicht, Katalog aktualisiert. Nachweise
   im [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md) und im
   [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md).
+
+### Vorbereitete Version 1.1.2 (unveroeffentlicht)
+
+- Nachrichteninhalt wird in einem Worker-Thread geparst, nicht mehr im
+  Node-RED-Thread. Zeitgrenze (`Parse time ms`), Heap-Grenze
+  (`Parse memory MB`) und eine feste Startgrenze beenden den Worker; die
+  Nachricht geht mit ACK-Token auf den Fehlerausgang, der Abruf laeuft weiter.
+- `Max bytes` ist fuer neue Input-Nodes standardmaessig 50 MB; ein gespeichertes
+  `0` bleibt unbegrenzt.
+- Ein Account ohne TLS verlangt STARTTLS. Die neue Option `Unencrypted` erlaubt
+  eine unverschluesselte Verbindung ausdruecklich. Das ist eine bewusste
+  Verhaltensaenderung fuer bestehende Accounts ohne TLS und ohne STARTTLS.
+- Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils;
+  ImapFlow `^2.9.1` und die Mindestversionen bleiben.
+- Paket und Lockfile tragen `1.1.2`, das Changelog das Datum 27.12.2026; nicht
+  getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
+  [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 

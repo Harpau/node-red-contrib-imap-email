@@ -6,6 +6,18 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
+Stand 27.12.2026: Version `1.1.2` ist für die Veröffentlichung vorbereitet,
+aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.1.1`.
+Inhalt: Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze,
+Standardgrenze 50 MB für die Nachrichtengröße neuer Input-Nodes,
+STARTTLS-Pflicht für Accounts ohne TLS mit der neuen Option `Unencrypted` und
+Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils.
+Paket, Lockfile und CHANGELOG tragen `1.1.2` mit Datum 27.12.2026. Lokale
+Nachweise, Tarball-Prüfsumme und offene Voraussetzungen stehen im
+[RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md).
+Provider-Abnahme, Tag, npm-Veröffentlichung und Katalog-Refresh brauchen
+eigene Freigaben; die Freigaben für 1.1.0 und 1.1.1 gelten nicht für 1.1.2.
+
 Stand 25.10.2026: Version `1.1.1` ist auf npm als `latest` veröffentlicht,
 Tag `v1.1.1` und GitHub-Release sind öffentlich, die Installation aus der
 Registry ist geprüft. Inhalt: Laufzeitanforderungen ImapFlow `^2.9.1` und
@@ -20,6 +32,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md): lokale
+  Nachweise des vorbereiteten Stands 1.1.2, geprüfter Tarball und offene
+  Release-Voraussetzungen.
 - [Release-Nachweis 1.1.1](.github/maintainer/RELEASE_1_1_1_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation und Katalog-Refresh.
@@ -65,6 +80,7 @@ Sichtbarer Name:
 Zweck:
 - gemeinsame IMAP-Kontokonfiguration
 - Host, Port, TLS, Zertifikatsprüfung, Benutzername, Passwort
+- ohne TLS ist STARTTLS Pflicht; eine unverschlüsselte Verbindung nur mit der ausdrücklichen Option Unencrypted
 - optionaler statischer OAuth2-Access-Token; automatische Beschaffung und Erneuerung sind nicht implementiert
 - gemeinsame kurzlebige Startprüfung für aktive Input-/ACK-Nodes; höchstens 30 Sekunden, keine dauerhafte Verbindung und keine Mailbox-/ACK-Rechteprüfung
 
@@ -98,6 +114,13 @@ Konfigurationskonzepte:
 - Attachments optional
 - Raw source optional
 - Diagnostics off/stats/debug
+- Max bytes (Standard 50 MB für neue Nodes, 0 = unbegrenzt)
+- Parse time ms und Parse memory MB (Grenzen des Parser-Workers)
+
+Nachrichteninhalt ist ungeprüfte Fremdeingabe. Das Parsen läuft in einem
+Worker-Thread mit Zeit-, Heap- und Startgrenze und darf nicht in den
+Node-RED-Thread zurückverlegt werden. Eine Nachricht, die eine Grenze
+überschreitet, geht mit ACK-Token auf den Fehlerausgang; der Abruf läuft weiter.
 
 ### imap-email ack
 
@@ -146,6 +169,7 @@ Konfigurierbare Flags:
 - Version 0.2.0 dokumentiert die Pre-1.0-Kompatibilitätsumstellung auf Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Versionen 1.0.0, 1.0.1, 1.1.0 und 1.1.1 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
+- Version 1.1.2 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Laufzeitanforderung Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Provider-Abnahme, Tag, npm-Veröffentlichung und Katalog-Refresh brauchen eigene Freigaben.
 
 ## package.json-Regeln
 
@@ -194,6 +218,9 @@ Tests müssen insbesondere abdecken:
 - Fehlerpfade ohne echte IMAP-Zugangsdaten
 - Startprüfung einschließlich geteilter Probe, Timeout, Close/Redeploy und Statuspriorität
 - bestätigte begrenzte Löschung für ACK und Input-Fensterbereinigung; keine mailboxweite Suche und kein Erfolg bei unbestätigter Entfernung
+- Parser-Worker: Zeit-, Heap- und Startgrenze, Frist erst nach Download-Ende und Bereitmeldung, kein Laden von Mailparser im Node-RED-Thread
+- Standardgrenze für die Nachrichtengröße und Fehlerausgabe mit ACK-Token bei überschrittenen Grenzen
+- STARTTLS-Pflicht für Accounts ohne TLS und die Option Unencrypted
 
 Bei Änderungen an Startprüfung, IMAP-Bibliotheksverträgen oder Lifecycle zusätzlich
 die isolierte Node-RED-Integration mit frisch gepacktem Modul ausführen:
@@ -214,4 +241,4 @@ Einrichtung und vollständige Abnahmematrix stehen in `docs/RELEASE_DE.md`.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0 und 1.1.1 erlauben keine weiteren Veröffentlichungen.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0 und 1.1.1 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.1.2.
