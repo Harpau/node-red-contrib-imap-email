@@ -221,7 +221,7 @@
     <dt>Chunk bytes <span class="property-type">number</span></dt>
     <dd>IMAP download chunk size for streamed message downloads.</dd>
     <dt>Parse time ms <span class="property-type">number</span></dt>
-    <dd>Time limit for parsing one message, counted from the end of its download. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message.</dd>
+    <dd>Time limit for parsing one message, counted from the end of its download and from the moment the parser thread is ready, whichever is later. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message. Starting the parser thread does not count; it has its own fixed limit of 30 seconds and is reported with <code>IMAP_EMAIL_PARSE_FAILED</code>.</dd>
     <dt>Parse memory MB <span class="property-type">number</span></dt>
     <dd>Heap limit of the parser thread in megabytes. Default <code>256</code>, allowed <code>64</code> to <code>4096</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_MEMORY"</code> and an ACK token. The limit covers parsed text and HTML; attachment bytes are bounded by Max bytes.</dd>
     <dt>Attachments <span class="property-type">boolean</span></dt>

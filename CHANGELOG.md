@@ -7,8 +7,9 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
 ### Security
 
 - Parse message content in a separate worker thread with a time limit
-  (`Parse time ms`, default 30 seconds, counted from the end of the download)
-  and a heap limit (`Parse memory MB`, default 256). A message whose parsing
+  (`Parse time ms`, default 30 seconds, counted from the end of the download
+  and from the moment the parser thread is ready, whichever is later) and a
+  heap limit (`Parse memory MB`, default 256). A message whose parsing
   does not finish, or takes very long or very much memory, no longer stalls
   `imap email in` or blocks the Node-RED runtime. It is reported on output 2
   with `IMAP_EMAIL_PARSE_TIMEOUT`, `IMAP_EMAIL_PARSE_MEMORY` or
@@ -39,7 +40,9 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   accounts whose server offers `STARTTLS`, are not affected.
 - `imap email in` no longer loads Mailparser in the Node-RED thread. The
   parser thread is started on demand, reused, and stopped after 30 seconds
-  without work or when the node closes. Output messages are unchanged.
+  without work or when the node closes. Starting it has its own fixed limit
+  of 30 seconds; a thread that does not start is reported with
+  `IMAP_EMAIL_PARSE_FAILED`. Output messages are unchanged.
 - Stats on output 3 additionally report `parseTimeoutMs` and `parseMemoryMb`.
 - Update the runtime dependency requirement for Mailparser to `^3.15.11`,
   the first release without the affected packages. ImapFlow `^2.9.1`,

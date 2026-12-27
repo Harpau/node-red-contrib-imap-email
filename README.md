@@ -247,14 +247,17 @@ recommended. Flows saved with `0` keep that value; new nodes, and flows that
 store no value, use 50 MB.
 
 Each message is parsed in a separate worker thread, never in the Node-RED
-thread. `Parse time ms` counts from the end of the download, so a slow
-connection does not use up the limit. `Parse memory MB` limits the heap of the
-parser thread, which covers parsed text and HTML; attachment bytes are bounded
-by `Max bytes`. When a limit is exceeded the thread is stopped and the fetch
-cycle continues with the next message. The thread is started on demand, reused
-within and between fetch cycles, and stopped after 30 seconds without work or
-when the node closes. If the parser thread stops unexpectedly, the message is
-reported with `IMAP_EMAIL_PARSE_FAILED`.
+thread. `Parse time ms` counts from the end of the download and from the
+moment the parser thread is ready, whichever is later, so neither a slow
+connection nor a slow machine uses up the limit. `Parse memory MB` limits the
+heap of the parser thread, which covers parsed text and HTML; attachment bytes
+are bounded by `Max bytes`. When a limit is exceeded the thread is stopped and
+the fetch cycle continues with the next message. The thread is started on
+demand, reused within and between fetch cycles, and stopped after 30 seconds
+without work or when the node closes. Starting it takes a few hundred
+milliseconds, more on a slow machine, and has its own fixed limit of 30
+seconds. If the parser thread does not start within that limit, or stops
+unexpectedly, the message is reported with `IMAP_EMAIL_PARSE_FAILED`.
 
 ## Delivery Semantics
 

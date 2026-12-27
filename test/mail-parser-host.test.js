@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
-const { EventEmitter } = require("node:events");
+const { EventEmitter, once } = require("node:events");
 const path = require("node:path");
 const { PassThrough, Readable } = require("node:stream");
 const test = require("node:test");
@@ -16,6 +16,8 @@ const {
   isTooLargeError,
   createMailParserHost
 } = require("../lib/mail-parser-host");
+
+const WORKER_FILE = path.join(__dirname, "..", "lib", "mail-parse-worker.js");
 
 const PLAIN = [
   "Subject: Plain fixture",
@@ -98,6 +100,8 @@ function watchEventLoop() {
     longest = Math.max(longest, now - last - 10);
     last = now;
   }, 10);
+  // A failing assertion must not leave a timer that keeps the test process alive.
+  timer.unref();
   return () => {
     clearInterval(timer);
     return longest;
@@ -260,19 +264,46 @@ test("an expensive message cannot block the thread that owns the parser host", a
   assert.equal(next.subject, "Plain fixture");
 });
 
-function scriptedWorker(onEnd) {
+// Stands in for the parser thread. Like the real one it reports "ready" once
+// it has started and works on queued messages only from then on. readyAfterMs
+// delays that report; null means the worker never becomes ready.
+function scriptedWorker(onEnd, { readyAfterMs = 0 } = {}) {
   const worker = new EventEmitter();
+  let ready = false;
+  let queuedEnd = null;
+  let startTimer = null;
+  const answer = (message) => {
+    if (onEnd) {
+      setImmediate(() => onEnd(worker, message));
+    }
+  };
   worker.terminated = 0;
   worker.postMessage = (message) => {
-    if (message.type === "end" && onEnd) {
-      setImmediate(() => onEnd(worker, message));
+    if (message.type !== "end") {
+      return;
+    }
+    if (ready) {
+      answer(message);
+    } else {
+      queuedEnd = message;
     }
   };
   worker.terminate = () => {
     worker.terminated += 1;
+    clearTimeout(startTimer);
     return Promise.resolve(0);
   };
   worker.unref = () => {};
+  if (readyAfterMs !== null) {
+    startTimer = setTimeout(() => {
+      ready = true;
+      worker.emit("message", { type: "ready" });
+      if (queuedEnd) {
+        answer(queuedEnd);
+        queuedEnd = null;
+      }
+    }, readyAfterMs);
+  }
   return worker;
 }
 
@@ -305,7 +336,8 @@ test("parser host terminates a worker that never answers", async (t) => {
 test("parser host terminates a worker that is busy and keeps this thread responsive", async (t) => {
   const spinning = [
     "const { parentPort } = require('node:worker_threads');",
-    "parentPort.on('message', (message) => { if (message.type === 'end') { for (;;) {} } });"
+    "parentPort.on('message', (message) => { if (message.type === 'end') { for (;;) {} } });",
+    "parentPort.postMessage({ type: 'ready' });"
   ].join("");
   const host = createHost(t, {
     timeoutMs: 300,
@@ -333,6 +365,122 @@ test("parser host does not start the deadline before the download has ended", as
   source.end(PLAIN.slice(30));
 
   assert.equal((await pending).subject, "late");
+});
+
+test("parser host does not start the deadline before the worker is ready", async (t) => {
+  const host = createHost(t, {
+    timeoutMs: 60,
+    createWorker: () => scriptedWorker((worker, message) => {
+      worker.emit("message", { type: "result", id: message.id, mail: { subject: "slow start" } });
+    }, { readyAfterMs: 250 })
+  });
+  const started = Date.now();
+
+  // The download ends at once, the worker needs four times the parse limit to start.
+  const mail = await host.parse(sourceOf(PLAIN));
+  assert.equal(mail.subject, "slow start");
+  assert.ok(Date.now() - started >= 240, "the parse must have waited for the worker");
+});
+
+test("parser host does not charge a slow start of the real parser worker to the message", async (t) => {
+  // The real worker behind a start-up that takes longer than the parse limit.
+  const slowStart = [
+    "const end = Date.now() + 1200; while (Date.now() < end) {}",
+    `require(${JSON.stringify(WORKER_FILE)});`
+  ].join("");
+  const host = createHost(t, {
+    timeoutMs: 800,
+    createWorker: ({ memoryMb }) => new Worker(slowStart, {
+      eval: true,
+      resourceLimits: { maxOldGenerationSizeMb: memoryMb }
+    })
+  });
+  const started = Date.now();
+
+  const mail = await host.parse(sourceOf(PLAIN));
+  assert.equal(mail.subject, "Plain fixture");
+  assert.ok(Date.now() - started >= 1100, "the worker must have started slowly");
+});
+
+test("the parser worker reports that it is ready before it answers", async (t) => {
+  const worker = new Worker(WORKER_FILE);
+  t.after(() => worker.terminate());
+
+  const [first] = await once(worker, "message");
+  assert.deepEqual(first, { type: "ready" });
+});
+
+test("parser host limits the start of a worker that never becomes ready", async (t) => {
+  const workers = [];
+  const host = createHost(t, {
+    // A parse limit far below the start limit: it must not be the one that fires.
+    timeoutMs: 20,
+    startTimeoutMs: 150,
+    createWorker: () => {
+      const worker = workers.length === 0
+        ? scriptedWorker(null, { readyAfterMs: null })
+        : scriptedWorker((self, message) => {
+          self.emit("message", { type: "result", id: message.id, mail: { subject: "replacement" } });
+        });
+      workers.push(worker);
+      return worker;
+    }
+  });
+  const source = sourceOf(PLAIN);
+  const started = Date.now();
+
+  await assert.rejects(host.parse(source), (err) => {
+    assert.equal(err.code, PARSE_FAILED_CODE);
+    assert.match(err.message, /did not start within 150 ms/);
+    return true;
+  });
+  assert.ok(Date.now() - started >= 140);
+  assert.equal(workers[0].terminated, 1);
+  assert.equal(source.destroyed, true);
+
+  const next = await host.parse(sourceOf(PLAIN));
+  assert.equal(next.subject, "replacement");
+  assert.equal(workers.length, 2, "a worker that did not start must be replaced");
+});
+
+test("parser host applies the start limit while the message is still downloading", async (t) => {
+  const host = createHost(t, {
+    startTimeoutMs: 100,
+    createWorker: () => scriptedWorker(null, { readyAfterMs: null })
+  });
+  const source = new PassThrough();
+  const pending = host.parse(source);
+  source.write("Subject: partial\r\n");
+
+  await assert.rejects(pending, (err) => {
+    assert.equal(err.code, PARSE_FAILED_CODE);
+    assert.match(err.message, /did not start within 100 ms/);
+    return true;
+  });
+  assert.equal(source.destroyed, true);
+});
+
+test("parser host ends the start limit once the worker is ready", async (t) => {
+  const workers = [];
+  const host = createHost(t, {
+    startTimeoutMs: 50,
+    timeoutMs: 5000,
+    createWorker: () => {
+      // Ready at once, but each answer takes four times the start limit.
+      const worker = scriptedWorker((self, message) => {
+        setTimeout(() => {
+          self.emit("message", { type: "result", id: message.id, mail: { subject: "slow answer" } });
+        }, 200);
+      });
+      workers.push(worker);
+      return worker;
+    }
+  });
+
+  assert.equal((await host.parse(sourceOf(PLAIN))).subject, "slow answer");
+  assert.equal((await host.parse(sourceOf(PLAIN))).subject, "slow answer");
+  assert.equal(workers.length, 1, "the started worker is reused");
+  assert.equal(workers[0].terminated, 0);
 });
 
 test("parser host reports a worker that exceeds its heap limit", async (t) => {

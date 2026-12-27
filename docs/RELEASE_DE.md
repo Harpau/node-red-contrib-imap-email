@@ -96,9 +96,11 @@ Zusaetzlich in sauberer Testumgebung:
   Attachments pruefen. Client-Doubles allein belegen keine Upstream-Kompatibilitaet.
 - Fuer den Parser-Worker pruefen: Zeit- und Heap-Grenze beenden den Worker,
   der aufrufende Thread bleibt reaktionsfaehig, die Frist beginnt erst nach
-  Download-Ende, und nach einem Abbruch parst ein neuer Worker die naechste
-  Mail. Der Node-RED-Thread darf Mailparser nicht laden. Die Heap-Grenze mit
-  einem echten Worker auf jeder unterstuetzten Node.js-Version nachweisen.
+  Download-Ende und Bereitmeldung des Workers, ein Worker, der nicht startet,
+  laeuft in die eigene Startgrenze, und nach einem Abbruch parst ein neuer
+  Worker die naechste Mail. Der Node-RED-Thread darf Mailparser nicht laden.
+  Die Heap-Grenze mit einem echten Worker auf jeder unterstuetzten
+  Node.js-Version nachweisen.
 - Fuer den Account pruefen: ohne TLS und ohne `Unencrypted` sendet der Client
   gegen einen Server ohne `STARTTLS` keine Zugangsdaten und scheitert mit
   TLS-Fehler; mit `Unencrypted` verbindet er sich.
