@@ -6,6 +6,7 @@
       host: { value: '', required: true },
       port: { value: 993, required: true, validate: RED.validators.number() },
       secure: { value: true },
+      allowUnencrypted: { value: false },
       tlsRejectUnauthorized: { value: true },
       connectionTimeout: { value: 30000, required: true, validate: RED.validators.number() },
       greetingTimeout: { value: 30000, required: true, validate: RED.validators.number() },
@@ -18,6 +19,13 @@
     },
     label: function () {
       return this.name || this.host || 'imap account';
+    },
+    oneditprepare: function () {
+      function updateUnencryptedRow() {
+        $('.form-row-allow-unencrypted').toggle(!$('#node-config-input-secure').is(':checked'));
+      }
+      $('#node-config-input-secure').on('change', updateUnencryptedRow);
+      updateUnencryptedRow();
     }
   });
 </script>
@@ -39,6 +47,11 @@
     <label for="node-config-input-secure"><i class="fa fa-lock"></i> TLS</label>
     <input type="checkbox" id="node-config-input-secure" style="display:inline-block; width:auto; vertical-align:top;">
     <span>Secure connection</span>
+  </div>
+  <div class="form-row form-row-allow-unencrypted">
+    <label for="node-config-input-allowUnencrypted"><i class="fa fa-unlock"></i> Unencrypted</label>
+    <input type="checkbox" id="node-config-input-allowUnencrypted" style="display:inline-block; width:auto; vertical-align:top;">
+    <span>Allow an unencrypted connection (insecure)</span>
   </div>
   <div class="form-row">
     <label for="node-config-input-tlsRejectUnauthorized"><i class="fa fa-shield"></i> Verify cert</label>
@@ -86,7 +99,9 @@
     <dt>Port <span class="property-type">number</span></dt>
     <dd>IMAP server port. Usually <code>993</code> when TLS is enabled.</dd>
     <dt>TLS <span class="property-type">boolean</span></dt>
-    <dd>Use a secure TLS connection.</dd>
+    <dd>Use implicit TLS from the first byte (IMAPS, usually port <code>993</code>). When disabled, the connection starts unencrypted and must be upgraded with <code>STARTTLS</code> (usually port <code>143</code>) before the credentials are sent. If the server does not offer <code>STARTTLS</code>, or greets with <code>PREAUTH</code> before an upgrade is possible, the connection fails instead of continuing unencrypted.</dd>
+    <dt>Unencrypted <span class="property-type">boolean</span></dt>
+    <dd>Only shown when TLS is disabled. Allows the connection to continue without encryption when the server offers no <code>STARTTLS</code>. Username, password or access token and all mail content then cross the network in cleartext, and a network attacker can force this by hiding the server's <code>STARTTLS</code> capability. Enable it only for a trusted local connection, for example a server on the same host.</dd>
     <dt>Verify cert <span class="property-type">boolean</span></dt>
     <dd>Reject unauthorized TLS certificates. Keep this enabled for production systems.</dd>
     <dt>Username <span class="property-type">credential</span></dt>

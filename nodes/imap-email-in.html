@@ -18,8 +18,10 @@
       flaggedSelection: { value: 'ignore' },
       expungeDeletedFront: { value: true },
       expungeDeletedFrontLimit: { value: 200, required: true, validate: RED.validators.number() },
-      maxMessageBytes: { value: 0, required: true, validate: RED.validators.number() },
+      maxMessageBytes: { value: 52428800, required: true, validate: RED.validators.number() },
       downloadChunkSize: { value: 65536, required: true, validate: RED.validators.number() },
+      parseTimeoutMs: { value: 30000, required: true, validate: RED.validators.number() },
+      parseMemoryMb: { value: 256, required: true, validate: RED.validators.number() },
       includeAttachments: { value: false },
       emitRaw: { value: false },
       diagnostics: { value: 'stats' }
@@ -130,6 +132,14 @@
     <label for="node-input-downloadChunkSize">Chunk bytes</label>
     <input type="number" id="node-input-downloadChunkSize">
   </div>
+  <div class="form-row">
+    <label for="node-input-parseTimeoutMs">Parse time ms</label>
+    <input type="number" id="node-input-parseTimeoutMs">
+  </div>
+  <div class="form-row">
+    <label for="node-input-parseMemoryMb">Parse memory MB</label>
+    <input type="number" id="node-input-parseMemoryMb">
+  </div>
   <hr>
   <div class="form-row">
     <label for="node-input-includeAttachments">Attachments</label>
@@ -165,6 +175,9 @@
   <p>The status changes from a yellow <code>checking connection</code> ring to a green <code>connected</code> dot or a red error ring, such as <code>missing credentials</code>, <code>authentication failed</code> or <code>connection timeout</code>. <code>connected</code> records the last successful check; the short-lived connection is closed and is not continuously monitored.</p>
   <p>The check has a fixed 30-second overall limit, including authentication and cleanup; shorter account timeouts still apply. It does not select a mailbox, fetch mail or change messages. IMAP <code>PREAUTH</code> accepts an already-authenticated session without challenging the configured credentials again.</p>
   <p>Fetches can start while the check runs and after a failed check. Normal processing statuses take priority over a late check result. The check emits no output or stats messages, but Node-RED Status nodes can observe its status changes. Closing or redeploying this node cancels its pending result. See the account help for shared-check and credential details.</p>
+
+  <h3>Message parsing</h3>
+  <p>Message content is untrusted input. Each message is parsed in a separate worker thread, so a malformed or deliberately crafted message cannot stall this node or block the Node-RED runtime. The thread is started on demand, reused within and between fetch cycles, and stopped after 30 seconds without work or when the node closes. <b>Parse time ms</b> and <b>Parse memory MB</b> limit each message; a message that exceeds a limit goes to output 2 with an ACK token, so the flow can move or flag it instead of receiving it again after <b>Retry after ms</b>.</p>
 
   <h3>Inputs</h3>
   <dl class="message-properties">
@@ -204,9 +217,13 @@
     <dt>Expunge limit <span class="property-type">number</span></dt>
     <dd>Maximum number of already-<code>\Deleted</code> messages expunged per fetch cycle.</dd>
     <dt>Max bytes <span class="property-type">number</span></dt>
-    <dd>Maximum RFC822 message bytes to download and parse. <code>0</code> means unlimited; set a positive value to reject oversized messages on output 2 with an ACK token.</dd>
+    <dd>Maximum RFC822 message bytes to download and parse. Larger messages are rejected on output 2 with <code>msg.error.code = "IMAP_EMAIL_MESSAGE_TOO_LARGE"</code> and an ACK token. New nodes default to <code>52428800</code> (50 MB). <code>0</code> means unlimited and is not recommended: a single very large message can then exhaust memory.</dd>
     <dt>Chunk bytes <span class="property-type">number</span></dt>
     <dd>IMAP download chunk size for streamed message downloads.</dd>
+    <dt>Parse time ms <span class="property-type">number</span></dt>
+    <dd>Time limit for parsing one message, counted from the end of its download and from the moment the parser thread is ready, whichever is later. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message. Starting the parser thread does not count; it has its own fixed limit of 30 seconds and is reported with <code>IMAP_EMAIL_PARSE_FAILED</code>.</dd>
+    <dt>Parse memory MB <span class="property-type">number</span></dt>
+    <dd>Heap limit of the parser thread in megabytes. Default <code>256</code>, allowed <code>64</code> to <code>4096</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_MEMORY"</code> and an ACK token. The limit covers parsed text and HTML; attachment bytes are bounded by Max bytes.</dd>
     <dt>Attachments <span class="property-type">boolean</span></dt>
     <dd>Include parsed attachments in <code>msg.email.attachments</code>. When disabled, attachment streams are drained without buffering. No top-level <code>msg.attachments</code> is emitted.</dd>
     <dt>Raw source <span class="property-type">boolean</span></dt>

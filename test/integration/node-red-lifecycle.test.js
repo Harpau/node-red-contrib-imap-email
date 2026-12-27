@@ -67,7 +67,7 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     // Loopback replaces even the inactive placeholder endpoint: a regression can
     // never turn this example-import test into an external network attempt.
     for (const node of example.filter(node => node.type === "imap-email account")) {
-      Object.assign(node, { host: server.host, port: server.port, secure: false,
+      Object.assign(node, { host: server.host, port: server.port, secure: false, allowUnencrypted: true,
         credentials: { username: "fixture-user", password: "fixture-password" } });
     }
     const mark = harness.mark();
@@ -224,6 +224,32 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assertStatusSequence(harness, mark, "input-main", "TLS certificate error", "red");
   });
 
+  await scenario("an account without TLS sends no credentials unless unencrypted connections are allowed", {}, async server => {
+    // The fixture speaks cleartext IMAP without STARTTLS.
+    let flows = change(baseFlow(server), "account-main", { allowUnencrypted: false });
+    let mark = harness.mark();
+    await harness.deploy(flows);
+    await harness.waitStatus(mark, "input-main", "TLS connection error");
+    await settled(server);
+    assertStatusSequence(harness, mark, "input-main", "TLS connection error", "red");
+    assert.equal(server.authAttempts.length, 0, "credentials must not cross an unencrypted connection");
+
+    const workMark = harness.mark();
+    harness.node("input-main").receive({ payload: "synthetic trigger" });
+    await waitFor(() => harness.collectedSince(workMark, "error").length === 1, "fetch error without STARTTLS");
+    await settled(server);
+    assert.equal(harness.collectedSince(workMark, "output").length, 0);
+    assert.equal(server.authAttempts.length, 0, "a fetch must apply the same transport policy");
+
+    mark = harness.mark();
+    flows = change(withoutCredentials(flows), "account-main", { allowUnencrypted: true });
+    await harness.deploy(flows, "nodes");
+    await harness.waitStatus(mark, "input-main", "connected");
+    await settled(server);
+    assert.equal(server.authAttempts.length, 1);
+    assert.equal(server.authAttempts[0].accepted, true);
+  });
+
   await scenario("disabled nodes, disabled flows and unused accounts open zero connections", {}, async server => {
     for (const variant of ["node", "flow", "unused"]) {
       let flows = baseFlow(server);
@@ -303,9 +329,14 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assert.equal(harness.warningsSince(lastMark).length, 0);
   });
 
-  await scenario("real download and immediate ACK retain both business statuses when the slower probe completes", { authDelayMs: 600 }, async server => {
+  // The probe must stay slower than a real download and ACK. The first message
+  // of a node starts the parser thread, which takes several hundred
+  // milliseconds on a slow machine, so the window is generous. The fixture
+  // account's socket timeout must outlast the delayed authentication.
+  const slowProbeMs = 2500;
+  await scenario("real download and immediate ACK retain both business statuses when the slower probe completes", { authDelayMs: slowProbeMs }, async server => {
     const mark = harness.mark();
-    await harness.deploy(baseFlow(server, { ack: true }));
+    await harness.deploy(change(baseFlow(server, { ack: true }), "account-main", { socketTimeout: slowProbeMs + 5000 }));
     await server.waitFor(() => server.authAttempts.length === 1);
     server.options.authDelayMs = 0;
     harness.node("input-main").receive({ payload: "synthetic trigger" });
@@ -319,7 +350,7 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assert.ok(inputStatusBefore.text.startsWith("sent 1"));
     assert.equal(server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"), false,
       "both business operations must finish before the delayed startup probe");
-    await server.waitFor(() => server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"));
+    await server.waitFor(() => server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"), slowProbeMs + 3000);
     await settled(server);
     assert.deepEqual(harness.statusesSince(mark, "input-main").at(-1), inputStatusBefore);
     assert.deepEqual(harness.statusesSince(mark, "ack-main").at(-1), ackStatusBefore);

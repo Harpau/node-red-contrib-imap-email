@@ -607,6 +607,18 @@ UIDs zaehlen nicht als expunged und werden nicht aus der Registry entfernt;
 bereits bestaetigte Chunks und sonstige Serveraenderungen bleiben bestehen.
 Ein spaeterer Trigger kann die Bereinigung erneut versuchen.
 
+UI-Bereich fuer Groessen- und Parser-Grenzen:
+
+```text
+Max bytes        Default 52428800 (50 MB), 0 = unbegrenzt
+Chunk bytes      Default 65536
+Parse time ms    Default 30000, erlaubt 1000 bis 600000
+Parse memory MB  Default 256, erlaubt 64 bis 4096
+```
+
+`Max bytes = 0` bleibt fuer gespeicherte Flows "unbegrenzt". Neue Nodes und
+Flows ohne gespeicherten Wert erhalten 50 MB.
+
 ### 6.2 `imap-email ack`
 
 Hauptfeld:
@@ -639,6 +651,22 @@ Flags to clear             sichtbar bei flag, move und copy
 Bei `set by msg.imap.ackAction` ersetzt die Message-Aktion die statische Aktion
 einschliesslich Flags und Zielordner. Der Node liest dabei fest
 `msg.imap.ackAction`.
+
+### 6.3 `imap-email account`
+
+```text
+TLS          implizites TLS ab dem ersten Byte, Default an
+Unencrypted  nur sichtbar ohne TLS, Default aus
+```
+
+Ohne implizites TLS verlangt der Account die Aufwertung per `STARTTLS`, bevor
+Zugangsdaten gesendet werden (`doSTARTTLS: true`). Bietet der Server kein
+`STARTTLS` an, schlaegt die Verbindung fehl. Nur mit ausdruecklich gesetztem
+`Unencrypted` bleibt das fruehere Verhalten: `STARTTLS` wird genutzt, wenn der
+Server es anbietet, sonst laeuft die Verbindung unverschluesselt weiter.
+Begruendung: Die Capability-Liste kommt im Klartext an; ein Angreifer im
+Netzwerk kann `STARTTLS` daraus entfernen und so Zugangsdaten im Klartext
+erzwingen. Die Startpruefung verwendet dieselbe Regel.
 
 ## 7. Runtime-Verhalten
 
@@ -772,6 +800,29 @@ keine DELETE-Berechtigungen; ihre fruehere Abnahme belegt diesen spaeteren Fix n
 - Operative Fetch-Fehler gehen auf Output 2.
 - Parse-Fehler gehen auf Output 2 und enthalten nach Moeglichkeit den
   ACK-Token.
+- Mailinhalt ist nicht vertrauenswuerdig. Das Parsen laeuft deshalb in einem
+  eigenen Worker-Thread (`lib/mail-parser-host.js`, `lib/mail-parse-worker.js`,
+  `lib/mail-parse.js`) und nie im Node-RED-Thread. Der Worker wird bei Bedarf
+  gestartet, innerhalb eines Abrufs und zwischen Abrufen wiederverwendet und
+  nach 30 Sekunden ohne Arbeit oder beim Schliessen des Nodes beendet.
+- `Parse time ms` begrenzt die Parse-Dauer je Mail. Die Frist beginnt erst,
+  wenn der Download beendet ist und der Worker sich bereit gemeldet hat, je
+  nachdem, was spaeter eintritt: Die Uebertragungszeit haengt vom Netzwerk ab,
+  die Startzeit des Workers vom Rechner, beides nicht von der Mail.
+  `Parse memory MB` begrenzt den Heap des Workers. Bei Ueberschreitung wird der
+  Worker beendet; die Mail geht mit `msg.error.code`
+  `IMAP_EMAIL_PARSE_TIMEOUT` bzw. `IMAP_EMAIL_PARSE_MEMORY` und ACK-Token auf
+  Output 2, der Abruf laeuft mit der naechsten Mail weiter.
+- Der Start des Workers hat eine eigene feste Grenze von 30 Sekunden ab dem
+  Erzeugen des Threads, auch waehrend der Download noch laeuft. Ohne sie bliebe
+  ein Parse-Vorgang offen, wenn der Worker sich nie meldet. Ein Worker, der
+  nicht rechtzeitig startet oder unerwartet endet, meldet
+  `IMAP_EMAIL_PARSE_FAILED`; der Code `IMAP_EMAIL_PARSE_TIMEOUT` bleibt Mails
+  vorbehalten, deren Parsen selbst zu lange dauert.
+- Die Heap-Grenze erfasst geparsten Text und HTML. Anhangsbytes liegen
+  ausserhalb des Heaps und sind durch `Max bytes` begrenzt.
+- Es gibt keinen Rueckfall auf Parsen im Node-RED-Thread, auch nicht, wenn kein
+  Worker gestartet werden kann.
 - Der Node loescht keine normal verarbeiteten Nachrichten.
 - Bei optionaler Fensterbereinigung sind bereits gesetzte Flags oder
   Teilloeschungen bei einem spaeteren Fehler moeglich. Partielle oder

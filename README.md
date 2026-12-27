@@ -154,8 +154,10 @@ Max inflight     maximum emitted but not-yet-ACKed messages tracked in memory
 Retry after ms   time after which an un-ACKed message may be emitted again
 Scan time ms     initial cursor-window soft time budget; 0 means exactly one cursor window
 UIDs/command     maximum UID count per IMAP command chunk
-Max bytes        maximum RFC822 bytes per message, 0 means unlimited
+Max bytes        maximum RFC822 bytes per message, default 50 MB, 0 means unlimited
 Chunk bytes      streamed IMAP download chunk size
+Parse time ms    time limit for parsing one message, default 30000
+Parse memory MB  heap limit of the parser thread, default 256
 ```
 
 Selection settings:
@@ -223,9 +225,39 @@ Headers with prototype-sensitive names such as `__proto__`, `constructor` or
 Message bodies are downloaded as streams after the bounded front window has
 selected candidate UIDs. Attachments are drained without buffering unless
 `Attachments` is enabled. `Raw source` intentionally buffers the full RFC822
-message in `msg.raw`; keep it disabled for very large messages. Set `Max bytes`
-to a positive value to reject oversized messages on output 2 with
-`msg.imap.ackToken` instead of parsing them.
+message in `msg.raw`; keep it disabled for very large messages.
+
+## Message Size and Parsing Limits
+
+Message content is untrusted input. The following limits keep a single message
+from exhausting memory, stalling the input node or blocking the Node-RED
+runtime. A message that exceeds a limit is not lost: it is reported on output 2
+with `msg.imap.ackToken`, so the flow can move or flag it with `imap-email ack`.
+Without an ACK it is reported again after `Retry after ms`.
+
+| Setting | Default | Exceeded: `msg.error.code` on output 2 |
+| --- | --- | --- |
+| `Max bytes` | `52428800` (50 MB) | `IMAP_EMAIL_MESSAGE_TOO_LARGE` |
+| `Parse time ms` | `30000` | `IMAP_EMAIL_PARSE_TIMEOUT` |
+| `Parse memory MB` | `256` | `IMAP_EMAIL_PARSE_MEMORY` |
+
+`Max bytes` is checked against the size the server reports before the download
+and again while the message is downloaded. `0` means unlimited and is not
+recommended. Flows saved with `0` keep that value; new nodes, and flows that
+store no value, use 50 MB.
+
+Each message is parsed in a separate worker thread, never in the Node-RED
+thread. `Parse time ms` counts from the end of the download and from the
+moment the parser thread is ready, whichever is later, so neither a slow
+connection nor a slow machine uses up the limit. `Parse memory MB` limits the
+heap of the parser thread, which covers parsed text and HTML; attachment bytes
+are bounded by `Max bytes`. When a limit is exceeded the thread is stopped and
+the fetch cycle continues with the next message. The thread is started on
+demand, reused within and between fetch cycles, and stopped after 30 seconds
+without work or when the node closes. Starting it takes a few hundred
+milliseconds, more on a slow machine, and has its own fixed limit of 30
+seconds. If the parser thread does not start within that limit, or stops
+unexpectedly, the message is reported with `IMAP_EMAIL_PARSE_FAILED`.
 
 ## Delivery Semantics
 
@@ -316,6 +348,22 @@ create another copy in the target mailbox.
 ## Current Limits
 
 - OAuth2 token acquisition and refresh are not implemented. The account node supports username/password and an optional static access token field.
+
+## Connection Security
+
+`TLS` in the account configuration means implicit TLS from the first byte
+(IMAPS, usually port 993) and is enabled by default. With `TLS` disabled the
+connection starts unencrypted and must be upgraded with `STARTTLS` (usually
+port 143) before the credentials are sent. If the server does not offer
+`STARTTLS`, the connection fails with a TLS error instead of continuing
+unencrypted. A network attacker can hide the `STARTTLS` capability, so
+continuing would expose the credentials.
+
+Only the account option `Unencrypted` allows a connection without encryption.
+It is shown when `TLS` is disabled and is off by default. Use it only for a
+trusted local connection, for example a server on the same host. Accounts that
+were saved with `TLS` disabled and relied on a server without `STARTTLS` need
+this option after updating.
 
 ## Security
 

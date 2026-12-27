@@ -94,6 +94,16 @@ Zusaetzlich in sauberer Testumgebung:
   Download-Streams und ACK-Ergebnisse einschliesslich Fehlerfaellen.
 - Mailparser mit synthetischen MIME-Nachrichten fuer Header, Body und
   Attachments pruefen. Client-Doubles allein belegen keine Upstream-Kompatibilitaet.
+- Fuer den Parser-Worker pruefen: Zeit- und Heap-Grenze beenden den Worker,
+  der aufrufende Thread bleibt reaktionsfaehig, die Frist beginnt erst nach
+  Download-Ende und Bereitmeldung des Workers, ein Worker, der nicht startet,
+  laeuft in die eigene Startgrenze, und nach einem Abbruch parst ein neuer
+  Worker die naechste Mail. Der Node-RED-Thread darf Mailparser nicht laden.
+  Die Heap-Grenze mit einem echten Worker auf jeder unterstuetzten
+  Node.js-Version nachweisen.
+- Fuer den Account pruefen: ohne TLS und ohne `Unencrypted` sendet der Client
+  gegen einen Server ohne `STARTTLS` keine Zugangsdaten und scheitert mit
+  TLS-Fehler; mit `Unencrypted` verbindet er sich.
 - Fuer die Startpruefung Timeout, Redeploy-Abbruch, spaete Ereignisse,
   Ressourcenfreigabe und vollstaendige Status-/Logfolgen pruefen.
 - Fuer ACK `delete` und Input-Fensterbereinigung pruefen: abgelehnter initialer
@@ -184,6 +194,9 @@ Node-RED-Version festhalten; reale Credentials werden nicht benoetigt.
   werden nicht von der Probe ueberschrieben.
 - Download und `flag`, `copy`, `move`, `delete` samt Fehlerfaellen mit
   synthetischen Nachrichten pruefen. Probe- und Arbeitsverbindungen getrennt zaehlen.
+- Im gepackten Modul muss der Parser-Worker starten: Der Download einer
+  synthetischen Nachricht liefert den geparsten Body. `lib/mail-parse.js`,
+  `lib/mail-parse-worker.js` und `lib/mail-parser-host.js` gehoeren in den Tarball.
 - Den neuen DELETE-Schutz im gepackten Modul pruefen: kein erfolgreicher ACK
   bei abgelehntem STORE oder unbestaetigter Entfernung; partielle Fehler und
   der Abbruch der Input-Fensterbereinigung muessen am Node-Ausgang sichtbar sein.
