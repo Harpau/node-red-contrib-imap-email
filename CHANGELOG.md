@@ -22,6 +22,13 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   used to continue unencrypted, and send the credentials in cleartext, when
   the server offered no `STARTTLS`; a network attacker can force that by
   hiding the capability. Such a connection now fails with a TLS error.
+- Resolve high advisories in production dependencies. Mailparser below
+  `3.15.11` depends on `html-to-text` and `htmlparser2` with `domutils`
+  `3.2.2` (GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+  GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp and GHSA-67qx-9g9r-35qr).
+  Mailparser `3.15.11` and later bundle these packages with the fixed
+  `domutils`. The new Mailparser requirement excludes the earlier releases;
+  the lockfile resolves Mailparser `3.15.15` and Nodemailer `11.4.1`.
 
 ### Changed
 
@@ -34,6 +41,9 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   parser thread is started on demand, reused, and stopped after 30 seconds
   without work or when the node closes. Output messages are unchanged.
 - Stats on output 3 additionally report `parseTimeoutMs` and `parseMemoryMb`.
+- Update the runtime dependency requirement for Mailparser to `^3.15.11`,
+  the first release without the affected packages. ImapFlow `^2.9.1`,
+  Node.js `>=22.0.0` and Node-RED `>=4.0.0` are retained.
 
 ### Fixed
 
