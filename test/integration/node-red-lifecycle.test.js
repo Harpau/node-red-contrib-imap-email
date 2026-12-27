@@ -329,9 +329,14 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assert.equal(harness.warningsSince(lastMark).length, 0);
   });
 
-  await scenario("real download and immediate ACK retain both business statuses when the slower probe completes", { authDelayMs: 600 }, async server => {
+  // The probe must stay slower than a real download and ACK. The first message
+  // of a node starts the parser thread, which takes several hundred
+  // milliseconds on a slow machine, so the window is generous. The fixture
+  // account's socket timeout must outlast the delayed authentication.
+  const slowProbeMs = 2500;
+  await scenario("real download and immediate ACK retain both business statuses when the slower probe completes", { authDelayMs: slowProbeMs }, async server => {
     const mark = harness.mark();
-    await harness.deploy(baseFlow(server, { ack: true }));
+    await harness.deploy(change(baseFlow(server, { ack: true }), "account-main", { socketTimeout: slowProbeMs + 5000 }));
     await server.waitFor(() => server.authAttempts.length === 1);
     server.options.authDelayMs = 0;
     harness.node("input-main").receive({ payload: "synthetic trigger" });
@@ -345,7 +350,7 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assert.ok(inputStatusBefore.text.startsWith("sent 1"));
     assert.equal(server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"), false,
       "both business operations must finish before the delayed startup probe");
-    await server.waitFor(() => server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"));
+    await server.waitFor(() => server.commands.some(command => command.connectionId === 1 && command.operation === "LOGOUT"), slowProbeMs + 3000);
     await settled(server);
     assert.deepEqual(harness.statusesSince(mark, "input-main").at(-1), inputStatusBefore);
     assert.deepEqual(harness.statusesSince(mark, "ack-main").at(-1), ackStatusBefore);
