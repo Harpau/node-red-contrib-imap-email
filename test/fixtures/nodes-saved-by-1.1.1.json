@@ -1,0 +1,84 @@
+[
+  {
+    "id": "52c74eb9f1841ec0",
+    "type": "imap-email in",
+    "z": "b2f6e3681c7c4801",
+    "name": "INBOX email in",
+    "account": "2b40b931e3ce3d1a",
+    "mailbox": "INBOX",
+    "batchSize": "50",
+    "frontWindowSize": "500",
+    "maxInflight": "500",
+    "retryAfterMs": "1800000",
+    "scanTimeLimitMs": "10000",
+    "maxUidPerCommand": "500",
+    "deletedSelection": "exclude",
+    "seenSelection": "exclude",
+    "answeredSelection": "ignore",
+    "flaggedSelection": "ignore",
+    "expungeDeletedFront": false,
+    "expungeDeletedFrontLimit": "200",
+    "maxMessageBytes": "0",
+    "downloadChunkSize": "65536",
+    "includeAttachments": false,
+    "emitRaw": false,
+    "diagnostics": "stats",
+    "x": 280,
+    "y": 200,
+    "wires": [
+      [
+        "4ccbf2d3a83941b1"
+      ],
+      [
+        "79f4700514258841"
+      ],
+      [
+        "7c0a8048075b778b"
+      ]
+    ]
+  },
+  {
+    "id": "b0edbceee5d5e7f8",
+    "type": "imap-email ack",
+    "z": "b2f6e3681c7c4801",
+    "name": "ACK mark seen",
+    "account": "2b40b931e3ce3d1a",
+    "actionMode": "flag",
+    "targetMailbox": "",
+    "seenAction": "set",
+    "answeredAction": "ignore",
+    "flaggedAction": "ignore",
+    "flagAdd": "",
+    "flagRemove": "",
+    "batchSize": "100",
+    "flushMs": "500",
+    "maxUidPerCommand": "500",
+    "maxBatchesPerFlush": "20",
+    "diagnostics": "stats",
+    "x": 770,
+    "y": 120,
+    "wires": [
+      [
+        "0cc333e23df86373"
+      ],
+      [
+        "a85897cfd9f1e067"
+      ],
+      [
+        "f4bc84b5c8ca42a1"
+      ]
+    ]
+  },
+  {
+    "id": "2b40b931e3ce3d1a",
+    "type": "imap-email account",
+    "name": "Example IMAP account",
+    "host": "imap.example.test",
+    "port": "993",
+    "secure": true,
+    "tlsRejectUnauthorized": true,
+    "connectionTimeout": "30000",
+    "greetingTimeout": "30000",
+    "socketTimeout": "300000"
+  }
+]

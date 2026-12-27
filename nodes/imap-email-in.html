@@ -1,4 +1,26 @@
 <script type="text/javascript">
+(function () {
+  // Settings added in 1.1.2. A node saved by an earlier version does not have
+  // them, and Node-RED does not fill in editor defaults for an existing node.
+  // Such a node must stay valid: a missing or blank value means the default,
+  // which the runtime applies and the edit dialog shows. List every setting
+  // that a later version adds here as well.
+  var addedSettings = ['parseTimeoutMs', 'parseMemoryMb'];
+
+  function isBlank(value) {
+    return value === undefined || value === null || value === '';
+  }
+
+  function optionalNumber() {
+    var number = RED.validators.number();
+    return function (value, opt) {
+      if (isBlank(value)) {
+        return true;
+      }
+      return number.call(this, value, opt);
+    };
+  }
+
   RED.nodes.registerType('imap-email in', {
     category: 'network',
     color: '#c4e3f3',
@@ -20,8 +42,8 @@
       expungeDeletedFrontLimit: { value: 200, required: true, validate: RED.validators.number() },
       maxMessageBytes: { value: 52428800, required: true, validate: RED.validators.number() },
       downloadChunkSize: { value: 65536, required: true, validate: RED.validators.number() },
-      parseTimeoutMs: { value: 30000, required: true, validate: RED.validators.number() },
-      parseMemoryMb: { value: 256, required: true, validate: RED.validators.number() },
+      parseTimeoutMs: { value: 30000, validate: optionalNumber() },
+      parseMemoryMb: { value: 256, validate: optionalNumber() },
       includeAttachments: { value: false },
       emitRaw: { value: false },
       diagnostics: { value: 'stats' }
@@ -35,13 +57,21 @@
       return this.name || ('imap email ' + (this.mailbox || 'INBOX'));
     },
     oneditprepare: function () {
+      var node = this;
       function updateExpungeRows() {
         $('.form-row-expunge-deleted').toggle($('#node-input-deletedSelection').val() === 'exclude');
       }
       $('#node-input-deletedSelection').on('change', updateExpungeRows);
       updateExpungeRows();
+
+      addedSettings.forEach(function (name) {
+        if (isBlank(node[name])) {
+          $('#node-input-' + name).val(node._def.defaults[name].value);
+        }
+      });
     }
   });
+})();
 </script>
 
 <script type="text/html" data-template-name="imap-email in">
@@ -221,9 +251,9 @@
     <dt>Chunk bytes <span class="property-type">number</span></dt>
     <dd>IMAP download chunk size for streamed message downloads.</dd>
     <dt>Parse time ms <span class="property-type">number</span></dt>
-    <dd>Time limit for parsing one message, counted from the end of its download and from the moment the parser thread is ready, whichever is later. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message. Starting the parser thread does not count; it has its own fixed limit of 30 seconds and is reported with <code>IMAP_EMAIL_PARSE_FAILED</code>.</dd>
+    <dd>Time limit for parsing one message, counted from the end of its download and from the moment the parser thread is ready, whichever is later. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>; an empty field means the default. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message. Starting the parser thread does not count; it has its own fixed limit of 30 seconds and is reported with <code>IMAP_EMAIL_PARSE_FAILED</code>.</dd>
     <dt>Parse memory MB <span class="property-type">number</span></dt>
-    <dd>Heap limit of the parser thread in megabytes. Default <code>256</code>, allowed <code>64</code> to <code>4096</code>. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_MEMORY"</code> and an ACK token. The limit covers parsed text and HTML; attachment bytes are bounded by Max bytes.</dd>
+    <dd>Heap limit of the parser thread in megabytes. Default <code>256</code>, allowed <code>64</code> to <code>4096</code>; an empty field means the default. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_MEMORY"</code> and an ACK token. The limit covers parsed text and HTML; attachment bytes are bounded by Max bytes.</dd>
     <dt>Attachments <span class="property-type">boolean</span></dt>
     <dd>Include parsed attachments in <code>msg.email.attachments</code>. When disabled, attachment streams are drained without buffering. No top-level <code>msg.attachments</code> is emitted.</dd>
     <dt>Raw source <span class="property-type">boolean</span></dt>

@@ -132,6 +132,11 @@ Maintainer-Dokumente ändern seine Prüfsumme nicht. Diesen konkreten Tarball
 für den Provider-Test verwenden. Spätere Änderungen am Paketinhalt erzeugen
 einen anderen Stand.
 
+Überholt am 27.12.2026: Der Upgrade-Test des Maintainers mit diesem Tarball
+fand einen Fehler im Editor. Der korrigierte Stand und sein Testpaket stehen im
+Abschnitt „Upgrade-Test des Maintainers und Korrektur“. Die Datei bleibt als
+Nachweis des ersten Kandidaten liegen und wird nicht mehr installiert.
+
 ## Technische Wirkung
 
 - `imap email in` parst Nachrichten nicht mehr im Node-RED-Thread. Der Worker
@@ -153,6 +158,67 @@ einen anderen Stand.
   unverändert (geprüft am 27.12.2026). Der Worker grenzt sie ein, behebt sie
   aber nicht; die Grenzen bleiben nötig.
 
+## Upgrade-Test des Maintainers und Korrektur (27. Dezember 2026)
+
+Der Maintainer hat den oben identifizierten Tarball über den Paletten-Manager
+in seine lokale Node-RED-Installation hochgeladen, in der `1.1.1` installiert
+war.
+
+Befund: Der Editor markierte jeden bestehenden `imap email in`-Node als
+ungültig; `Parse time ms` und `Parse memory MB` waren leer und rot. Beide
+Einstellungen waren neue Pflicht-Zahlenfelder. Ein mit `1.1.1` gespeicherter
+Node besitzt sie nicht, und Node-RED ergänzt Editor-Defaults bei bestehenden
+Nodes nicht. Zweiter Befund bei der Analyse: Wurde ein solcher Node mit leeren
+Feldern gespeichert, las die Laufzeit den leeren Wert als 0 und hob ihn auf
+den Mindestwert an, also 1 Sekunde Parser-Frist und 64 MB statt der
+Standardwerte. Die automatischen Prüfungen hatten das nicht erfasst, weil sie
+die Laufzeit prüfen und kein Test den Editor mit einem älteren Flow öffnete.
+
+Korrektur mit Commit `03e6fde`:
+
+- Editor: Beide Einstellungen akzeptieren einen fehlenden oder leeren Wert; der
+  Dialog zeigt dann den Standardwert.
+- Laufzeit: Eine fehlende, leere oder mit `null` gespeicherte Zahl verwendet
+  den Standardwert. Das gilt für alle Zahlen-Einstellungen der drei Nodes; bei
+  `Max bytes` bedeutet ein leerer Wert nicht mehr „unbegrenzt“. Ausdrückliche
+  Zahlen einschließlich 0 bleiben unverändert.
+- Neuer Test `test/editor-legacy-nodes.test.js` mit den Nodes, wie der
+  Beispiel-Flow von `1.1.1` sie speichert; Release-Checkliste und `AGENTS.md`
+  verlangen jetzt eine Upgrade-Prüfung.
+
+| Prüfung des korrigierten Stands | Ergebnis |
+| --- | --- |
+| `npm test` | 314/314 Tests bestanden, keine übersprungenen |
+| `npm audit --omit=dev` | 0 Schwachstellen |
+| `npm run pack:check` | 27 Dateien |
+| Isolierte Integration gegen Node-RED 4.1.18 und 5.0.10 | je 20/20 Tests bestanden |
+| Echter Editor von Node-RED 5.0.10 mit dem Beispiel-Flow von `1.1.1`, erster Kandidat | `imap email in` ungültig, zweimal „Ungültige Nummer“; Fehler nachgestellt |
+| Derselbe Flow im echten Editor mit dem korrigierten Paket | Alle drei Nodes gültig; der Dialog zeigt 30000 und 256 ohne markierte Felder; nach „Fertig“ sind beide Werte gespeichert; leere Werte gültig, ein Text wie „soon“ ungültig |
+| Upload über die Schnittstelle des Paletten-Managers (`POST /nodes`) in eine Node-RED-5.0.10-Instanz mit installiertem erstem Kandidaten | Paket mit gleicher Nummer `1.1.2`: abgelehnt mit „Module already loaded“; Testpaket `1.1.2-rc.2`: angenommen, nach Neustart geladen, alle drei Nodes gültig |
+
+Im echten Editor wurde nur Node-RED 5.0.10 geprüft, nicht 4.1.18.
+
+Nummerierung der Testpakete, Entscheidung des Maintainers vom 27.12.2026: Das
+Release bleibt `1.1.2`. Weil Node-RED den Upload einer bereits installierten
+Versionsnummer ablehnt, tragen korrigierte Testpakete eine Vorab-Nummer
+(`1.1.2-rc.2`, weitere Runden `rc.3` und so weiter). Das Testpaket wird aus
+dem exportierten Commit gebaut, in dem nur die Versionsnummer gesetzt ist;
+`package.json` im Repository bleibt bei `1.1.2`.
+
+Korrigierter Release-Stand, Tarball aus Commit `03e6fde`, nicht abgelegt und
+mit `npm pack` reproduzierbar:
+`5852fe9b07066c667e6db6b48053dd7387136516d7017ff14b23489a2eb48734`
+
+Testpaket für die Abnahme, Datei
+`compeso-node-red-contrib-imap-email-1.1.2-rc.2.tgz`, unversioniert im
+Wurzelverzeichnis:
+`f3f6e4da599c9e983170b80aff2a8f6f2019b2700c4aaf1488bb08569a10bb47`
+
+27 Dateien, 77 369 Bytes. Es unterscheidet sich vom Release-Stand in genau
+einer Zeile, der Versionsnummer in `package.json`; alle übrigen 26 Dateien sind
+bytegleich. Ein später veröffentlichtes `1.1.2` ist damit nicht bytegleich zum
+abgenommenen Testpaket.
+
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
@@ -166,8 +232,9 @@ einen anderen Stand.
 
 1. Push, Pull Request und erfolgreiche GitHub-Actions-Läufe für diesen Stand
    auf PR und `main`.
-2. Provider-Abnahme mit dem oben identifizierten Tarball nach Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md). Wegen der geänderten Runtime
+2. Provider-Abnahme mit dem Testpaket `1.1.2-rc.2` nach Abschnitt 5 der
+   [Release-Checkliste](../../docs/RELEASE_DE.md); zuvor bestätigt der
+   Maintainer, dass seine bestehenden Nodes nach dem Upload gültig sind. Wegen der geänderten Runtime
    mindestens: Account mit TLS, Abruf einer HTML-Nachricht und einer Nachricht
    mit Anhang, ACK `flag`, `copy`, `move`, `delete`; falls genutzt, ein Account
    ohne TLS gegen einen Server mit `STARTTLS`.
