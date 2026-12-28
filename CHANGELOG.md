@@ -2,7 +2,7 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
-## 1.1.2 - 2026-12-27
+## 1.1.2 - 2026-12-28
 
 ### Security
 

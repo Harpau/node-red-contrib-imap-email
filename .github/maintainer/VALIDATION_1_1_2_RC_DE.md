@@ -16,6 +16,9 @@ Anders als der Kandidat `1.1.1` trägt dieser Stand bereits das Changelog-Datum
 eine Entscheidung des Maintainers vom 27.12.2026. Wird an einem anderen Tag
 veröffentlicht, sind das Datum in `CHANGELOG.md` und die Überschrift in
 `docs/RELEASE_DE.md` anzupassen; beides ändert den Tarball und seine Prüfsumme.
+Am 28. Dezember 2026 hat der Maintainer das Datum auf den 28.12.2026
+umgestellt; der daraus entstehende Release-Stand steht im Abschnitt
+„Release-Datum 28. Dezember 2026“.
 
 ## Anlass
 
@@ -266,6 +269,34 @@ Lasttest. Eine gesonderte Aussage, dass die bestehenden Nodes nach dem Upload
 ohne Änderung gültig waren, liegt nicht vor. Die automatisierte Integration
 lief mit Node-RED 4.1.18 und 5.0.10 und ImapFlow 2.15.2, die manuelle Abnahme
 mit Node-RED 5.0.11 und ImapFlow 2.9.1.
+
+## Release-Datum 28. Dezember 2026
+
+Entscheidung des Maintainers vom 28.12.2026: Der Changelog-Eintrag und die
+Überschrift „Release 1.1.2“ in `docs/RELEASE_DE.md` tragen den 28.12.2026
+statt des 27.12.2026 (Commit `97d1a7e`). Sonst ändert sich keine ausgelieferte
+Datei.
+
+Release-Stand mit diesem Datum, Tarball nicht abgelegt und mit `npm pack`
+reproduzierbar; zweimal gepackt, beide Male dieselbe Prüfsumme:
+`46d950676d3a86150530c4f9ba761db69007c21820a32034d20c4b829af0e1e9`
+
+27 Dateien, 77 365 Bytes. Dieser Stand ersetzt den Release-Stand `5852fe9…`
+aus dem Abschnitt „Upgrade-Test des Maintainers und Korrektur“. Vom
+abgenommenen Testpaket `1.1.2-rc.2` unterscheidet er sich in genau drei
+Zeilen: der Versionsnummer in `package.json`, der Überschrift des Eintrags
+`1.1.2` in `CHANGELOG.md` und der Überschrift „Release 1.1.2“ in
+`docs/RELEASE_DE.md`. Die übrigen 24 Dateien, darunter alle Dateien in
+`nodes/` und `lib/`, sind bytegleich.
+
+| Prüfung dieses Stands | Ergebnis |
+| --- | --- |
+| `npm test` | 314/314 Tests bestanden, keine übersprungenen |
+| `npm run pack:check` | 27 Dateien |
+| Dateivergleich mit dem Testpaket `1.1.2-rc.2` | 3 Dateien mit je einer geänderten Zeile, 24 Dateien identisch |
+
+Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen;
+das ändert Tarball und Prüfsumme wieder.
 
 ## Nicht geprüft
 

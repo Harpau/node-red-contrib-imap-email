@@ -67,7 +67,7 @@ Node-RED-Katalog zeigt `1.1.1`. Nachweise:
 [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md). Die Freigaben gelten
 nicht fuer spaetere Veroeffentlichungen.
 
-Stand 27.12.2026: Version `1.1.2` (Parser-Worker mit Grenzen, Standardgrenze
+Stand 28.12.2026: Version `1.1.2` (Parser-Worker mit Grenzen, Standardgrenze
 fuer die Nachrichtengroesse, STARTTLS-Pflicht ohne TLS, Mailparser `^3.15.11`
 wegen Advisories in domutils) ist fuer die Veroeffentlichung vorbereitet und
 im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) dokumentiert. Sie ist
