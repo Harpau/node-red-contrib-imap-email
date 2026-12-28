@@ -11,6 +11,11 @@ Ergänzt am 28. Dezember 2026 um die Provider-Abnahme des Maintainers und die
 CI-Läufe. Der Stand liegt seitdem auf `main` (Merge-Commit `a9c4128`); es gibt
 weiterhin keinen Tag `v1.1.2`, und npm `latest` ist `1.1.1`.
 
+Abgeschlossen am 28. Dezember 2026: Version `1.1.2` ist mit Tag `v1.1.2`
+(Merge-Commit `097f148`) auf npm und als GitHub-Release veröffentlicht. Die
+Zuordnung steht im [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md); dieses
+Protokoll beschreibt die Stände davor.
+
 Anders als der Kandidat `1.1.1` trägt dieser Stand bereits das Changelog-Datum
 27.12.2026 und keine Kandidatenhinweise in den ausgelieferten Dateien. Das ist
 eine Entscheidung des Maintainers vom 27.12.2026. Wird an einem anderen Tag
@@ -324,14 +329,16 @@ das ändert Tarball und Prüfsumme wieder.
    `delete`; falls genutzt, ein Account ohne TLS gegen einen Server mit
    `STARTTLS`. Davon sind ACK `copy` und `move` nicht geprüft. Ob der
    geprüfte Umfang für die Freigabe genügt, entscheidet der Maintainer.
-3. Gesonderte menschliche Freigaben für Tag `v1.1.2`, GitHub-Release,
-   npm-Veröffentlichung und Katalog-Refresh.
-4. Nach der Veröffentlichung: Registry-Installation prüfen, zentralen
-   Release-Nachweis `RELEASE_1_1_2_DE.md` anlegen und die Dokumente auf den
-   abgeschlossenen Release aktualisieren.
-5. Entscheidung des Maintainers, ob das Parser-Verhalten an Mailparser
+3. Erledigt bis auf den Katalog-Refresh: Der Maintainer hat am 28. Dezember
+   2026 Tag `v1.1.2`, npm-Veröffentlichung und GitHub-Release jeweils
+   gesondert freigegeben und den Katalog-Refresh ausgenommen. Der Katalog
+   zeigte an diesem Tag noch `1.1.1`.
+4. Erledigt: Registry-Installation geprüft, zentraler
+   [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) angelegt, Dokumente auf den
+   veröffentlichten Stand gebracht.
+5. Offen: Entscheidung des Maintainers, ob das Parser-Verhalten an Mailparser
    gemeldet und ob für Version `1.1.1` ein Sicherheitshinweis veröffentlicht
    wird.
 
-Die Freigaben für die Releases `1.1.0` und `1.1.1` gelten nicht für diesen
-Stand.
+Die Freigaben für die Releases `1.1.0` und `1.1.1` galten nicht für diesen
+Stand; die Freigaben für `1.1.2` gelten nicht für spätere Releases.

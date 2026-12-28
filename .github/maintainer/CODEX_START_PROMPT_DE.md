@@ -24,6 +24,7 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/VALIDATION_1_1_1_RC_DE.md`
 - `.github/maintainer/RELEASE_1_1_1_DE.md`
 - `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
+- `.github/maintainer/RELEASE_1_1_2_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -40,7 +41,8 @@ Testumgebung. Das voruebergehende npm-README-Anzeigeproblem ist laut Nutzer
 erledigt; dafuer keine Reparatur oder weitere Veroeffentlichung planen.
 
 Stand 25.10.2026: **Release `1.1.1` ist abgeschlossen und veroeffentlicht**
-(npm `latest`, Tag `v1.1.1`, GitHub-Release; Registry-Installation geprueft).
+(damals npm `latest`, Tag `v1.1.1`, GitHub-Release; Registry-Installation
+geprueft).
 Enthalten sind die Laufzeitanforderungen ImapFlow `^2.9.1` und Mailparser
 `^3.12.4` wegen der Advisories in Nodemailer und ip-address sowie an ImapFlow
 2.9.1 angeglichene Vertragstests; Runtime unveraendert. Der Node-RED-Katalog
@@ -50,20 +52,20 @@ zeigt nach dem Refresh `1.1.1`. Der
 CI-Laeufe und Provider-Abnahme. Paketnummer, Changelog-Datum und historische
 Tests allein sind kein Veroeffentlichungsnachweis.
 
-Stand 28.12.2026: **Version `1.1.2` ist fuer die Veroeffentlichung
-vorbereitet, aber nicht getaggt und nicht veroeffentlicht**; npm `latest`
-bleibt `1.1.1`. Enthalten sind das Mail-Parsing in einem Worker-Thread mit
-Zeit-, Heap- und Startgrenze, die Standardgrenze von 50 MB fuer die
-Nachrichtengroesse neuer Input-Nodes, die STARTTLS-Pflicht fuer Accounts ohne
-TLS mit der neuen Option `Unencrypted` und die Laufzeitanforderung Mailparser
-`^3.15.11` wegen der Advisories in domutils (PR #25). Paket, Lockfile und
-Changelog tragen `1.1.2` mit Datum 28.12.2026. Lokale Nachweise, der gepruefte
-Tarball und die offenen Voraussetzungen stehen im
-[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Die Provider-Abnahme
-des Maintainers vom 28.12.2026 ist dort dokumentiert (Abruf mit und ohne
-Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht geprueft). Tag,
-npm-Veroeffentlichung und Katalog-Refresh sind eigene, noch nicht erteilte
-Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
+Stand 28.12.2026: **Release `1.1.2` ist veroeffentlicht** (npm `latest`, Tag
+`v1.1.2`, GitHub-Release; Registry-Installation geprueft). Enthalten sind das
+Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze, die
+Standardgrenze von 50 MB fuer die Nachrichtengroesse neuer Input-Nodes, die
+STARTTLS-Pflicht fuer Accounts ohne TLS mit der neuen Option `Unencrypted` und
+die Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils.
+Der [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) ist die zentrale Quelle; das
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) enthaelt lokale Nachweise,
+Upgrade-Test und die Provider-Abnahme des Testpakets `1.1.2-rc.2` (Abruf mit
+und ohne Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht
+geprueft). Offen: Der Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`; der
+Refresh ist ein eigener, noch nicht erteilter Schritt, sofern der aktuelle
+Chat nichts anderes festhaelt. Nicht entschieden ist, ob das Parser-Verhalten
+an Mailparser gemeldet wird.
 
 Vor Beginn des neuen Auftrags:
 

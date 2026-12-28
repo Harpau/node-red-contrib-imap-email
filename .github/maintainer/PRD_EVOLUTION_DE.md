@@ -1,7 +1,7 @@
 # PRD / Evolution Plan: @compeso/node-red-contrib-imap-email
 
 Stand 25.10.2026: Release `1.1.1` ist abgeschlossen. PR #11 ist gemergt,
-Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.1` und die
+Tag und GitHub-Release sind oeffentlich, npm `latest` zeigte `1.1.1` und die
 Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md) und im
@@ -9,11 +9,12 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 16.09.2026 ist im [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert.
 Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 
-Stand 28.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Lokale
-Nachweise stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md);
-die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert.
-Die Veroeffentlichungsfreigabe ist offen.
+Stand 28.12.2026: Release `1.1.2` ist veroeffentlicht. PR #30 ist gemergt,
+Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
+Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
+[Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) und im
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Offen ist der
+Katalog-Refresh: Der Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`.
 
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
@@ -142,7 +143,7 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   im [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md) und im
   [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md).
 
-### Vorbereitete Version 1.1.2 (unveroeffentlicht)
+### Release 1.1.2
 
 - Nachrichteninhalt wird in einem Worker-Thread geparst, nicht mehr im
   Node-RED-Thread. Zeitgrenze (`Parse time ms`), Heap-Grenze
@@ -155,9 +156,9 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Verhaltensaenderung fuer bestehende Accounts ohne TLS und ohne STARTTLS.
 - Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils;
   ImapFlow `^2.9.1` und die Mindestversionen bleiben.
-- Paket und Lockfile tragen `1.1.2`, das Changelog das Datum 28.12.2026; nicht
-  getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
-  [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
+- Am 28.12.2026 als `1.1.2` veroeffentlicht; der Katalog-Refresh steht aus.
+  Nachweise im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
+  [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 

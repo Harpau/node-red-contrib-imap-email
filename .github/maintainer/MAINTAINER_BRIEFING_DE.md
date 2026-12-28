@@ -2,7 +2,7 @@
 
 Stand 25.10.2026: Release `1.1.1` ist abgeschlossen. PR #11 ist gemergt,
 `v1.1.1` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
-zeigt `1.1.1` und die Installation aus der Registry ist geprueft. Der
+zeigte `1.1.1` und die Installation aus der Registry ist geprueft. Der
 Node-RED-Katalog zeigt nach dem Refresh `1.1.1`. Der zentrale
 [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md) ordnet
 Commit, Tarball, CI, Tests und Veroeffentlichung zu; das
@@ -11,17 +11,18 @@ CI-Laeufe und Provider-Abnahme. Release `1.1.0` vom 16.09.2026 ist im
 [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert. Die jeweiligen
 Freigaben gelten ausschliesslich fuer den jeweiligen Release.
 
-Stand 28.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.1.1`. Mit
-PR #25 kamen das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und
-Startgrenze, die Standardgrenze von 50 MB fuer die Nachrichtengroesse, die
-STARTTLS-Pflicht fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser
-`^3.15.11` nach `main`. Paket, Lockfile und Changelog tragen `1.1.2` mit Datum
-28.12.2026. Lokale Nachweise, der gepruefte Tarball und die offenen
-Voraussetzungen stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
-Die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert
-(ACK `copy` und `move` nicht geprueft). Tag, npm-Veroeffentlichung und
-Katalog-Refresh sind offen.
+Stand 28.12.2026: Release `1.1.2` ist veroeffentlicht. PR #30 ist gemergt,
+`v1.1.2` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
+zeigt `1.1.2` und die Installation aus der Registry ist geprueft. Enthalten
+sind das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze,
+die Standardgrenze von 50 MB fuer die Nachrichtengroesse, die STARTTLS-Pflicht
+fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser `^3.15.11`. Der
+zentrale [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) ordnet Commit, Tarball,
+CI, Tests und Veroeffentlichung zu; das
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) enthaelt lokale Nachweise,
+Upgrade-Test und Provider-Abnahme (ACK `copy` und `move` nicht geprueft).
+Offen ist der Katalog-Refresh: Der Node-RED-Katalog zeigte am 28.12.2026 noch
+`1.1.1`.
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
@@ -54,9 +55,9 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
-Vorbereitet:   1.1.2, unveroeffentlicht (Nachweise: VALIDATION_1_1_2_RC_DE.md)
-Release:       1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
-Vorherige:     1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)
+Release:       1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
+Vorherige:     1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
+               1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)
 ```
 
 Keine Veroeffentlichung auf npm oder flows.nodered.org ohne ausdrueckliche
@@ -225,12 +226,13 @@ Laufzeitanforderungen auf ImapFlow `^2.9.1` und Mailparser `^3.12.4` an,
 aendert keine Runtime-Logik und keine Mindestversionen; Nachweise stehen im
 [RC-Pruefprotokoll 1.1.1](VALIDATION_1_1_1_RC_DE.md) und im
 [Release-Nachweis 1.1.1](RELEASE_1_1_1_DE.md).
-Die vorbereitete, unveroeffentlichte Version `1.1.2` aendert die Runtime:
-Nachrichten werden in einem Worker-Thread mit Zeit-, Heap- und Startgrenze
-geparst, neue Input-Nodes begrenzen die Nachrichtengroesse auf 50 MB, Accounts
-ohne TLS verlangen STARTTLS, und Mailparser wird ab `^3.15.11` verlangt. Die
-Mindestversionen bleiben. Nachweise und offene Voraussetzungen stehen im
-[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
+Der Release `1.1.2` vom 28.12.2026 aendert die Runtime: Nachrichten werden in
+einem Worker-Thread mit Zeit-, Heap- und Startgrenze geparst, neue Input-Nodes
+begrenzen die Nachrichtengroesse auf 50 MB, Accounts ohne TLS verlangen
+STARTTLS, und Mailparser wird ab `^3.15.11` verlangt. Die Mindestversionen
+bleiben. Nachweise stehen im
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
+[Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md); der Katalog-Refresh ist offen.
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,

@@ -37,7 +37,7 @@ Provider-Abnahme vom 25.10.2026 sind im Quellrepository dokumentiert:
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.1.1` ist abgeschlossen: PR #11 ist gemergt, `v1.1.1` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.1` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.1.1` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom provider-geprueften Kandidaten nur in Dokumentationsdateien; die
 automatischen Pruefungen wurden fuer ihn wiederholt. Der Node-RED-Katalog
@@ -59,16 +59,23 @@ Mindestversionen Node.js `>=22.0.0` / Node-RED `>=4.0.0` sind gegenueber
 Verhaltensaenderung fuer Bestandsnutzer: Ein Account ohne TLS an einem Server
 ohne `STARTTLS` verbindet sich erst wieder, wenn `Unencrypted` gesetzt ist.
 
-Die lokale Abnahme, der gepruefte Tarball mit Pruefsumme, die GitHub-CI sowie
-der Stand von Provider-Abnahme und Veroeffentlichungsschritten sind im
-Quellrepository dokumentiert:
+Die lokale Abnahme, die GitHub-CI, der Upgrade-Test und die Provider-Abnahme
+vom 28.12.2026 sind im Quellrepository dokumentiert:
 
-- `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
+- `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`: lokale Pruefungen,
+  CI-Laeufe, Upgrade-Test und Provider-Abnahme des Testpakets `1.1.2-rc.2`.
+- `.github/maintainer/RELEASE_1_1_2_DE.md`: finaler Release-Stand, Tarball und
+  tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Tag, npm-Veroeffentlichung und Katalog-Refresh erfolgen nur nach gesonderter
-menschlicher Freigabe; ein Changelog-Datum allein bestaetigt keine
-erfolgreiche npm-Veroeffentlichung. Die Freigaben der Releases `1.1.0` und
-`1.1.1` gelten dafuer nicht.
+Release `1.1.2` ist veroeffentlicht: PR #30 ist gemergt, `v1.1.2` und der
+GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
+Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
+sich vom provider-geprueften Testpaket nur in der Versionsnummer und zwei
+Datumszeilen; die automatischen Pruefungen wurden fuer ihn wiederholt. Der
+Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`; der Refresh ueber die
+Flow Library steht aus und braucht eine eigene Freigabe. Die ausdrueckliche
+menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
+Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
 ## 1. Stand und Voraussetzungen
 
@@ -252,7 +259,7 @@ Zeitpunkt, gepruefte Szenarien, Ergebnis und offene Punkte. Historischer Nachwei
 Strato und IONOS wurden am 2026-06-17 manuell erfolgreich getestet.
 Dieser alte Test bestaetigt keine spaeteren Aenderungen. Die Provider-Abnahme
 des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
-dokumentiert. Fuer `1.1.2` steht der Stand der Provider-Abnahme im
+dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Fehlt die externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 
