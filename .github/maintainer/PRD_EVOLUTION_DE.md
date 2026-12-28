@@ -9,12 +9,12 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 16.09.2026 ist im [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert.
 Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 
-Stand 28.12.2026: Release `1.1.2` ist veroeffentlicht. PR #30 ist gemergt,
+Stand 28.12.2026: Release `1.1.2` ist abgeschlossen. PR #30 ist gemergt,
 Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
-Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
+Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.2`
+(siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) und im
-[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Offen ist der
-Katalog-Refresh: Der Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`.
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
@@ -156,7 +156,7 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Verhaltensaenderung fuer bestehende Accounts ohne TLS und ohne STARTTLS.
 - Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils;
   ImapFlow `^2.9.1` und die Mindestversionen bleiben.
-- Am 28.12.2026 als `1.1.2` veroeffentlicht; der Katalog-Refresh steht aus.
+- Am 28.12.2026 als `1.1.2` veroeffentlicht, Katalog aktualisiert.
   Nachweise im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
   [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
 

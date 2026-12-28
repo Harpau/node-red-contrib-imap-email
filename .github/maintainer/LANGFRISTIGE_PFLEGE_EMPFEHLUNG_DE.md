@@ -69,16 +69,15 @@ nicht fuer spaetere Veroeffentlichungen.
 
 Stand 28.12.2026: Patch-Release `1.1.2` (Parser-Worker mit Grenzen,
 Standardgrenze fuer die Nachrichtengroesse, STARTTLS-Pflicht ohne TLS,
-Mailparser `^3.15.11` wegen Advisories in domutils) ist veroeffentlicht: PR #30
+Mailparser `^3.15.11` wegen Advisories in domutils) ist abgeschlossen: PR #30
 gemergt, Tag und GitHub-Release oeffentlich, npm `latest` zeigt `1.1.2`,
-Registryinstallation geprueft. Nachweise:
+Registryinstallation geprueft, der Node-RED-Katalog zeigt `1.1.2`. Nachweise:
 [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) und
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Die Version ist als
 Sicherheits-Patch nummeriert, obwohl sie neue Einstellungen und eine bewusste
 Verhaltensaenderung enthaelt; die Einordnung ist im RC-Pruefprotokoll als
-Entscheidung des Maintainers vermerkt. Offen ist der Katalog-Refresh: Der
-Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`. Die Freigaben gelten nicht
-fuer spaetere Veroeffentlichungen.
+Entscheidung des Maintainers vermerkt. Die Freigaben gelten nicht fuer
+spaetere Veroeffentlichungen.
 
 ## 4. Pull-Request-Pruefung
 

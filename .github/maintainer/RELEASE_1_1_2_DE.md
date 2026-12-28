@@ -1,14 +1,14 @@
 # Release-Nachweis 1.1.2
 
 Datum: 28.12.2026. Paket: `@compeso/node-red-contrib-imap-email`.
-**Status: veroeffentlicht; Katalog-Refresh offen.**
+**Status: Release abgeschlossen.**
 Version `1.1.2` ist auf npm als `latest` veroeffentlicht, Tag `v1.1.2` und der
 GitHub-Release sind oeffentlich, die Installation aus der Registry ist
 geprueft. Der Nutzer hatte Push, Merge, Tag, npm-Veroeffentlichung und
-GitHub-Release jeweils ausdruecklich und einzeln freigegeben, den
-Katalog-Refresh dabei ausdruecklich ausgenommen. Diese Freigaben gehoeren zu
-diesem Release und sind keine Freigabe fuer spaetere Releases. Der
-Node-RED-Katalog zeigte bei der lesenden Kontrolle am 28.12.2026 noch `1.1.1`.
+GitHub-Release jeweils ausdruecklich und einzeln freigegeben. Diese
+Freigaben gehoeren zu diesem abgeschlossenen Release und sind keine Freigabe
+fuer spaetere Releases. Der Node-RED-Katalog wurde am 28.12.2026 vom Nutzer
+ueber die Flow Library aktualisiert und zeigt `1.1.2`.
 
 ## Umfang
 
@@ -119,7 +119,7 @@ Node-RED-Integration gegen 4.1.18 und 5.0.10 (Links in der Tabelle unten).
 | Registry-Tarball | Per `npm pack @compeso/node-red-contrib-imap-email@1.1.2` heruntergeladen: SHA256 identisch, bytegleich zum Tarball aus dem Tag; README in den Registry-Metadaten bytegleich zur paketierten Datei |
 | Registry-Installation | Frische Installation mit `--engine-strict`: ImapFlow 2.15.2, Mailparser 3.15.15, Nodemailer 11.4.1; alle 27 Dateien bytegleich zum Tarball aus dem Tag; Produktions-Audit ohne Befund; neben Node-RED 4.1.18 und neben Node-RED 5.0.10 je 20/20 Integrationstests |
 | GitHub-Release | [v1.1.2](https://github.com/Harpau/node-red-contrib-imap-email/releases/tag/v1.1.2), oeffentlich seit 2026-12-28 09:33 UTC, kein Prerelease; Tarball und `imap-email-1.1.2-SHA256SUMS.txt` angehaengt, wieder heruntergeladen und bytegleich zum Registry-Tarball; die Notes enthalten die Registry-Nachweise |
-| Node-RED-Katalog | Offen. Lesende Kontrolle am 28.12.2026: der [Eintrag](https://flows.nodered.org/node/@compeso/node-red-contrib-imap-email) und der Katalog-Feed zeigen `1.1.1`. Der Refresh erfolgt angemeldet ueber `request refresh` und war von den Freigaben dieses Tages ausgenommen |
+| Node-RED-Katalog | [Eintrag](https://flows.nodered.org/node/@compeso/node-red-contrib-imap-email), vom Nutzer angemeldet per `request refresh` aktualisiert; lesende Kontrolle am 28.12.2026 um 09:48 UTC nach dem Refresh: Version `1.1.2`, Eintrag als 22 Minuten zuvor aktualisiert markiert, alle drei Node-Typen gelistet, README mit den neuen Einstellungen. Vor dem Refresh zeigte der Eintrag noch `1.1.1`. Der Katalog-Feed `catalogue.json`, aus dem der Paletten-Manager liest, war bei dieser Kontrolle zuletzt um 08:49 UTC erzeugt, also vor der Veroeffentlichung, und zeigte noch `1.1.1` |
 
 Hinweise zum Ablauf: `npm whoami` meldete vor der Veroeffentlichung einen
 angemeldeten Zugang. Der erste `npm publish` aus einer nicht-interaktiven

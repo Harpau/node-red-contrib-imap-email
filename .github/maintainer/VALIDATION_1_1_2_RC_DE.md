@@ -329,10 +329,10 @@ das ändert Tarball und Prüfsumme wieder.
    `delete`; falls genutzt, ein Account ohne TLS gegen einen Server mit
    `STARTTLS`. Davon sind ACK `copy` und `move` nicht geprüft. Ob der
    geprüfte Umfang für die Freigabe genügt, entscheidet der Maintainer.
-3. Erledigt bis auf den Katalog-Refresh: Der Maintainer hat am 28. Dezember
-   2026 Tag `v1.1.2`, npm-Veröffentlichung und GitHub-Release jeweils
-   gesondert freigegeben und den Katalog-Refresh ausgenommen. Der Katalog
-   zeigte an diesem Tag noch `1.1.1`.
+3. Erledigt: Der Maintainer hat am 28. Dezember 2026 Tag `v1.1.2`,
+   npm-Veröffentlichung und GitHub-Release jeweils gesondert freigegeben und
+   den Katalog danach selbst über die Flow Library aktualisiert; der Eintrag
+   zeigt `1.1.2`.
 4. Erledigt: Registry-Installation geprüft, zentraler
    [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) angelegt, Dokumente auf den
    veröffentlichten Stand gebracht.

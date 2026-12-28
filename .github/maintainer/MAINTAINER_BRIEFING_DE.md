@@ -11,7 +11,7 @@ CI-Laeufe und Provider-Abnahme. Release `1.1.0` vom 16.09.2026 ist im
 [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert. Die jeweiligen
 Freigaben gelten ausschliesslich fuer den jeweiligen Release.
 
-Stand 28.12.2026: Release `1.1.2` ist veroeffentlicht. PR #30 ist gemergt,
+Stand 28.12.2026: Release `1.1.2` ist abgeschlossen. PR #30 ist gemergt,
 `v1.1.2` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
 zeigt `1.1.2` und die Installation aus der Registry ist geprueft. Enthalten
 sind das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze,
@@ -20,9 +20,8 @@ fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser `^3.15.11`. Der
 zentrale [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) ordnet Commit, Tarball,
 CI, Tests und Veroeffentlichung zu; das
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) enthaelt lokale Nachweise,
-Upgrade-Test und Provider-Abnahme (ACK `copy` und `move` nicht geprueft).
-Offen ist der Katalog-Refresh: Der Node-RED-Katalog zeigte am 28.12.2026 noch
-`1.1.1`.
+Upgrade-Test und Provider-Abnahme (ACK `copy` und `move` nicht geprueft). Der
+Node-RED-Katalog zeigt nach dem Refresh `1.1.2`.
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
@@ -232,7 +231,7 @@ begrenzen die Nachrichtengroesse auf 50 MB, Accounts ohne TLS verlangen
 STARTTLS, und Mailparser wird ab `^3.15.11` verlangt. Die Mindestversionen
 bleiben. Nachweise stehen im
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
-[Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md); der Katalog-Refresh ist offen.
+[Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,
