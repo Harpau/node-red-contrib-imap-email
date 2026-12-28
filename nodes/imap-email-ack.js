@@ -5,6 +5,9 @@ const registry = require("../lib/runtime-registry");
 const { chunkUids, compressUids } = require("../lib/uid-range");
 const { parseInteger } = require("../lib/imap-utils");
 const {
+  describeImapError,
+  imapStatusText,
+  toDescribedError,
   isTransientImapConnectionError,
   safeClose,
   safeLogout
@@ -276,8 +279,8 @@ module.exports = function registerImapEmailAck(RED) {
       node.timer = setTimeout(() => {
         node.timer = null;
         node.flush().catch((err) => {
-          connectionStatus.set({ fill: "red", shape: "ring", text: err.message });
-          node.error(err);
+          connectionStatus.set({ fill: "red", shape: "ring", text: imapStatusText(err) });
+          node.error(toDescribedError(err));
         });
       }, Math.max(1, delayMs));
     };
@@ -380,7 +383,7 @@ module.exports = function registerImapEmailAck(RED) {
           targetMailbox: plan.targetMailbox || undefined,
           uidValidity: token.uidValidity,
           count: 1,
-          error: err.message
+          error: describeImapError(err)
         });
       }
 
@@ -454,7 +457,7 @@ module.exports = function registerImapEmailAck(RED) {
                   range: range || undefined,
                   count: 1,
                   partial: true,
-                  error: err.message
+                  error: describeImapError(err)
                 });
                 continue;
               }
@@ -513,7 +516,7 @@ module.exports = function registerImapEmailAck(RED) {
               range: range || undefined,
               count: failedCount,
               partial: err && err.partial ? true : undefined,
-              error: err.message
+              error: describeImapError(err)
             });
           }
 
@@ -607,10 +610,10 @@ module.exports = function registerImapEmailAck(RED) {
                   range,
                   count: chunkItems.length,
                   partial: err && err.partial ? true : undefined,
-                  error: err.message
+                  error: describeImapError(err)
                 });
                 failItems(chunkItems, range, err);
-                node.warn(`IMAP ACK failed for ${mailbox} ${range}: ${err.message}`);
+                node.warn(`IMAP ACK failed for ${mailbox} ${range}: ${describeImapError(err)}`);
                 if (isTransientImapConnectionError(err) || err.partial) {
                   connectionInterrupted = err;
                 }
@@ -618,7 +621,7 @@ module.exports = function registerImapEmailAck(RED) {
             }
           } catch (err) {
             failItems(group.items, "", err);
-            node.warn(`IMAP ACK failed for ${mailbox}: ${err.message}`);
+            node.warn(`IMAP ACK failed for ${mailbox}: ${describeImapError(err)}`);
           } finally {
             try {
               if (lock) {
@@ -737,8 +740,8 @@ module.exports = function registerImapEmailAck(RED) {
           node.timer = null;
         }
         node.flush().catch((err) => {
-          connectionStatus.set({ fill: "red", shape: "ring", text: err.message });
-          node.error(err);
+          connectionStatus.set({ fill: "red", shape: "ring", text: imapStatusText(err) });
+          node.error(toDescribedError(err));
         });
       } else {
         node.scheduleFlush(node.flushMs);
@@ -761,7 +764,7 @@ module.exports = function registerImapEmailAck(RED) {
         node.flush().then(() => {
           completeCloseIfReady();
         }).catch((err) => {
-          node.warn(`IMAP ACK close flush failed: ${err.message}`);
+          node.warn(`IMAP ACK close flush failed: ${describeImapError(err)}`);
           completeCloseIfReady();
         });
         return;

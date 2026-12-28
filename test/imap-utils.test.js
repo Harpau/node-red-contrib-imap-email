@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { parseBoolean, parseNumber, parseInteger, headersToObject } = require("../lib/imap-utils");
+const { parseBoolean, parseNumber, parseInteger, headersToObject, ensureMailbox } = require("../lib/imap-utils");
 
 test("parseBoolean trims and normalizes string values", () => {
   assert.equal(parseBoolean(" false ", true), false);
@@ -70,4 +70,46 @@ test("parseNumber keeps explicit numbers, including zero, within the limits", ()
   assert.equal(parseNumber("10", 30000, 1000, 600000), 1000);
   assert.equal(parseNumber("9999999", 30000, 1000, 600000), 600000);
   assert.equal(parseInteger("12.7", 50, 1, 5000), 12);
+});
+
+function clientRejectingCreate(error) {
+  const calls = [];
+  return {
+    calls,
+    async mailboxCreate(path) {
+      calls.push(path);
+      throw error;
+    }
+  };
+}
+
+test("ensureMailbox accepts a target folder the server reports as existing", async () => {
+  // The shape ImapFlow gives a CREATE the server rejected without the
+  // ALREADYEXISTS response code: the reason is only in responseText.
+  const viaServerText = clientRejectingCreate(Object.assign(new Error("Command failed"), {
+    responseStatus: "NO",
+    responseText: "Mailbox already exists"
+  }));
+  await ensureMailbox(viaServerText, "Archive");
+  assert.deepEqual(viaServerText.calls, ["Archive"]);
+
+  const viaMessage = clientRejectingCreate(new Error("Mailbox exists"));
+  await ensureMailbox(viaMessage, "Archive");
+  assert.deepEqual(viaMessage.calls, ["Archive"]);
+});
+
+test("ensureMailbox still fails when the folder cannot be created", async () => {
+  const denied = Object.assign(new Error("Command failed"), {
+    responseStatus: "NO",
+    responseText: "[NOPERM] Permission denied"
+  });
+  await assert.rejects(ensureMailbox(clientRejectingCreate(denied), "Archive"), (err) => err === denied);
+  await assert.rejects(
+    ensureMailbox(clientRejectingCreate(Object.assign(new Error("Command failed"), { responseText: { text: "exists" } })), "Archive"),
+    /Command failed/
+  );
+
+  const untouched = clientRejectingCreate(new Error("unused"));
+  await ensureMailbox(untouched, "");
+  assert.deepEqual(untouched.calls, []);
 });

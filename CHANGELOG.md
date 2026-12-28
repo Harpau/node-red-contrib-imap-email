@@ -2,6 +2,31 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## Unreleased
+
+### Changed
+
+- An error for a command the server rejected now includes the server's answer.
+  Node status, warnings, `msg.error.message` on output 2 of `imap email in`,
+  the `error` field of its stats and `msg.imapAck.error` read, for example,
+  `Command failed: NO Mailbox doesn't exist` instead of `Command failed`.
+  `msg.error` additionally carries `responseStatus`, `responseText` and
+  `serverResponseCode`. Server text is kept on one line and limited to 200
+  characters, 80 in the node status. A rejected login is reported as
+  `Authentication failed` without server text. A flow that compares the text
+  with `Command failed` exactly has to match the beginning instead; error codes
+  are unchanged.
+- The errors for a missing or invalid ACK token are English, for example
+  `msg.imap.ackToken is missing` and `msg.imap.ackToken.signature is invalid`.
+  They were German.
+
+### Fixed
+
+- `move` and `copy` no longer fail for an existing target folder on a server
+  that rejects the `CREATE` without the `ALREADYEXISTS` response code. The
+  rejection was only recognized by that code or by the error message, not by
+  the server's text.
+
 ## 1.1.2 - 2026-12-28
 
 ### Security

@@ -14,6 +14,9 @@ const {
   headersToObject
 } = require("../lib/imap-utils");
 const {
+  describeImapError,
+  imapStatusText,
+  toDescribedError,
   formatImapError,
   isTransientImapConnectionError,
   safeClose,
@@ -450,7 +453,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
           }
         } catch (err) {
           stats.deletedExpungeErrors += uidChunk.length;
-          diagnostics.warn(node, `IMAP expunge failed for ${node.mailbox} ${range}: ${err.message}`);
+          diagnostics.warn(node, `IMAP expunge failed for ${node.mailbox} ${range}: ${describeImapError(err)}`);
           if (err.partial || isTransientImapConnectionError(err)) {
             addTiming(timing, "expungeMs", started);
             throw err;
@@ -468,7 +471,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
 
     function noteConnectionError(stats, err, operation) {
       stats.ok = false;
-      stats.error = err.message;
+      stats.error = describeImapError(err);
       stats.connectionErrors += 1;
       diagnostics.warn(node, `${operation} failed for ${node.mailbox}: ${formatImapError(err)}`);
     }
@@ -1313,13 +1316,13 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
 
         const transientConnectionError = isTransientImapConnectionError(err);
         stats.ok = false;
-        stats.error = err.message;
+        stats.error = describeImapError(err);
         if (transientConnectionError) {
           stats.connectionErrors += 1;
         }
         finishStats();
 
-        connectionStatus.set({ fill: "red", shape: "ring", text: err.message });
+        connectionStatus.set({ fill: "red", shape: "ring", text: imapStatusText(err) });
         sendIfOpen([
           null,
           {
@@ -1335,7 +1338,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
         if (transientConnectionError) {
           diagnostics.warn(node, `IMAP fetch failed for ${node.mailbox}: ${formatImapError(err)}`);
         } else {
-          node.error(err, triggerMsg);
+          node.error(toDescribedError(err), triggerMsg);
         }
       } finally {
         try {
@@ -1371,8 +1374,8 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
           done();
         }
       }).catch((err) => {
-        connectionStatus.set({ fill: "red", shape: "ring", text: err.message });
-        node.error(err, msg);
+        connectionStatus.set({ fill: "red", shape: "ring", text: imapStatusText(err) });
+        node.error(toDescribedError(err), msg);
         if (done) {
           done(err);
         }
