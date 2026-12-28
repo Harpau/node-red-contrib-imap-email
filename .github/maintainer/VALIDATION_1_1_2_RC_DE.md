@@ -7,6 +7,10 @@ oder Git-Tag. Eine lesende npm-Abfrage am Prüftag ergab ausschließlich die
 veröffentlichten Versionen `1.0.0`, `1.0.1`, `1.1.0` und `1.1.1` mit Dist-Tag
 `latest` auf `1.1.1`; `1.1.2` war unbenutzt.
 
+Ergänzt am 28. Dezember 2026 um die Provider-Abnahme des Maintainers und die
+CI-Läufe. Der Stand liegt seitdem auf `main` (Merge-Commit `a9c4128`); es gibt
+weiterhin keinen Tag `v1.1.2`, und npm `latest` ist `1.1.1`.
+
 Anders als der Kandidat `1.1.1` trägt dieser Stand bereits das Changelog-Datum
 27.12.2026 und keine Kandidatenhinweise in den ausgelieferten Dateien. Das ist
 eine Entscheidung des Maintainers vom 27.12.2026. Wird an einem anderen Tag
@@ -115,7 +119,18 @@ isolierten Integration gegen Node-RED 4.1.18 und 5.0.10. Zwei frühere Läufe
 desselben PR schlugen fehl und sind behoben: Lauf 52139197698 am
 Produktions-Audit (behoben mit `03a4a61`) und Lauf 52140341831 an einem
 Zeitfenster der Integration gegen Node-RED 4.1.18 (behoben mit `5876284`).
-Der CI-Lauf für den Stand dieses Protokolls steht bis zum Push aus.
+
+Die weiteren Stände dieses Protokolls hat die GitHub-CI ebenfalls geprüft,
+jeweils erfolgreich auf allen sieben Jobs:
+
+| Stand | Lauf |
+| --- | --- |
+| PR #26, Release-Vorbereitung, `0ebe488` | [52147926122](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52147926122) |
+| `main` nach PR #26, Merge-Commit `2f7d529` | [52148243060](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52148243060) |
+| PR #28, Korrektur für Nodes aus `1.1.1`, `7b9ba5f` | [52157040041](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52157040041) |
+| PR #27, Testpaket-Regel in `AGENTS.md`, `7e053c4` | [52157240323](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52157240323) |
+| `main` nach PR #28, Merge-Commit `722f275` | [52163612285](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52163612285) |
+| `main` nach PR #27, Merge-Commit `a9c4128` | [52163663098](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52163663098) |
 
 ## Geprüfter Tarball
 
@@ -219,10 +234,46 @@ einer Zeile, der Versionsnummer in `package.json`; alle übrigen 26 Dateien sind
 bytegleich. Ein später veröffentlichtes `1.1.2` ist damit nicht bytegleich zum
 abgenommenen Testpaket.
 
+## Provider-Abnahme des Maintainers (28. Dezember 2026)
+
+Der Maintainer hat das oben identifizierte Testpaket `1.1.2-rc.2` (SHA-256
+`f3f6e4d…`) über den Paletten-Manager in seine lokale Node-RED-Installation
+unter `~/.node-red` hochgeladen und mit einem echten IMAP-Postfach geprüft.
+Das Ergebnis hat er am 28. Dezember 2026 gemeldet. Der Provider wird hier
+nicht genannt; Zugangsdaten und Endpunkte sind nicht Bestandteil dieses
+Protokolls. Die ersten vier Zeilen wurden am selben Tag lesend an der
+Installation festgestellt, die Szenarien stammen aus der Meldung des
+Maintainers.
+
+| Punkt | Nachweis |
+| --- | --- |
+| Laufzeit | Node-RED 5.0.11 (global installiert), Node.js 26.12.1 |
+| Installierter Stand | `@compeso/node-red-contrib-imap-email@1.1.2-rc.2`; die von Node-RED unter `nodes/` abgelegte Paketdatei hat die Prüfsumme des Testpakets, alle 27 installierten Dateien sind bytegleich zu seinem Inhalt |
+| Aufgelöste Abhängigkeiten | ImapFlow 2.9.1 (aus der bestehenden Installation, niedrigste erlaubte Version), Mailparser 3.15.15, Nodemailer 11.4.1 |
+| Produktions-Audit | In der Installation des Maintainers nicht ausgeführt. Dieselbe Auflösung in einem leeren Verzeichnis nachgebaut (Testpaket mit ImapFlow 2.9.1): `npm audit --omit=dev` mit 0 Schwachstellen |
+| `imap email in`: Abruf von Nachrichten ohne Anhang | erfolgreich |
+| `imap email in`: Abruf von Nachrichten mit Anhang | erfolgreich |
+| ACK `flag` mit Setzen von `\Seen` | erfolgreich |
+| ACK `delete` | erfolgreich |
+
+Ergebnis laut Maintainer: Alles hat einwandfrei funktioniert.
+
+Nicht gemeldet und damit nicht Bestandteil dieser Abnahme: ACK `copy` und ACK
+`move`, ausdrücklich eine HTML-Nachricht, die TLS-Einstellung des Accounts,
+ein Account ohne TLS gegen einen Server mit `STARTTLS`, Fehlanmeldung,
+überschrittene Parser- und Größengrenzen, partielle Fehler, Throttling und
+Lasttest. Eine gesonderte Aussage, dass die bestehenden Nodes nach dem Upload
+ohne Änderung gültig waren, liegt nicht vor. Die automatisierte Integration
+lief mit Node-RED 4.1.18 und 5.0.10 und ImapFlow 2.15.2, die manuelle Abnahme
+mit Node-RED 5.0.11 und ImapFlow 2.9.1.
+
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
-- Ein echter Provider. Alle Tests laufen gegen den synthetischen IMAP-Server.
+- Gegen einen echten Provider: ACK `copy` und `move`, Fehlanmeldung,
+  überschrittene Parser- und Größengrenzen, ein Account ohne TLS, partielle
+  Fehler und Throttling. Die Provider-Abnahme deckt den Abruf mit und ohne
+  Anhang sowie ACK `flag` und `delete` ab.
 - Langsame Hardware. Die Startzeit des Parser-Threads und die Reserve der
   Startgrenze wurden dort nicht gemessen.
 - Verhalten unter Speicherdruck des gesamten Systems; geprüft ist die
@@ -230,14 +281,18 @@ abgenommenen Testpaket.
 
 ## Offene Release-Voraussetzungen
 
-1. Push, Pull Request und erfolgreiche GitHub-Actions-Läufe für diesen Stand
-   auf PR und `main`.
-2. Provider-Abnahme mit dem Testpaket `1.1.2-rc.2` nach Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md); zuvor bestätigt der
-   Maintainer, dass seine bestehenden Nodes nach dem Upload gültig sind. Wegen der geänderten Runtime
-   mindestens: Account mit TLS, Abruf einer HTML-Nachricht und einer Nachricht
-   mit Anhang, ACK `flag`, `copy`, `move`, `delete`; falls genutzt, ein Account
-   ohne TLS gegen einen Server mit `STARTTLS`.
+1. Erledigt: Pull Requests #25, #26, #28 und #27 sind in `main` gemergt; die
+   GitHub-Actions-Läufe auf den PR-Ständen und auf `main` waren erfolgreich
+   (siehe „Automatische Prüfung des Stands“).
+2. Durchgeführt am 28. Dezember 2026 im Umfang des Abschnitts
+   „Provider-Abnahme des Maintainers“: Abruf mit und ohne Anhang, ACK `flag`
+   und `delete` mit dem Testpaket `1.1.2-rc.2`. Vorgesehen waren nach
+   Abschnitt 5 der [Release-Checkliste](../../docs/RELEASE_DE.md) und wegen
+   der geänderten Runtime mindestens: Account mit TLS, Abruf einer
+   HTML-Nachricht und einer Nachricht mit Anhang, ACK `flag`, `copy`, `move`,
+   `delete`; falls genutzt, ein Account ohne TLS gegen einen Server mit
+   `STARTTLS`. Davon sind ACK `copy` und `move` nicht geprüft. Ob der
+   geprüfte Umfang für die Freigabe genügt, entscheidet der Maintainer.
 3. Gesonderte menschliche Freigaben für Tag `v1.1.2`, GitHub-Release,
    npm-Veröffentlichung und Katalog-Refresh.
 4. Nach der Veröffentlichung: Registry-Installation prüfen, zentralen

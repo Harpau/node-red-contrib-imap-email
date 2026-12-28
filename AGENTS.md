@@ -15,8 +15,11 @@ Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils.
 Paket, Lockfile und CHANGELOG tragen `1.1.2` mit Datum 27.12.2026. Lokale
 Nachweise, Tarball-Prüfsumme und offene Voraussetzungen stehen im
 [RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md).
-Provider-Abnahme, Tag, npm-Veröffentlichung und Katalog-Refresh brauchen
-eigene Freigaben; die Freigaben für 1.1.0 und 1.1.1 gelten nicht für 1.1.2.
+Die Provider-Abnahme des Maintainers vom 28.12.2026 mit dem Testpaket
+`1.1.2-rc.2` ist dort dokumentiert: Abruf mit und ohne Anhang, ACK `flag` und
+`delete` erfolgreich; ACK `copy` und `move` nicht geprüft. Tag,
+npm-Veröffentlichung und Katalog-Refresh brauchen eigene Freigaben; die
+Freigaben für 1.1.0 und 1.1.1 gelten nicht für 1.1.2.
 
 Stand 25.10.2026: Version `1.1.1` ist auf npm als `latest` veröffentlicht,
 Tag `v1.1.1` und GitHub-Release sind öffentlich, die Installation aus der
@@ -169,7 +172,7 @@ Konfigurierbare Flags:
 - Version 0.2.0 dokumentiert die Pre-1.0-Kompatibilitätsumstellung auf Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Versionen 1.0.0, 1.0.1, 1.1.0 und 1.1.1 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
-- Version 1.1.2 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Laufzeitanforderung Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Provider-Abnahme, Tag, npm-Veröffentlichung und Katalog-Refresh brauchen eigene Freigaben.
+- Version 1.1.2 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Laufzeitanforderung Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Die Provider-Abnahme vom 28.12.2026 steht im RC-Prüfprotokoll 1.1.2; Tag, npm-Veröffentlichung und Katalog-Refresh brauchen eigene Freigaben.
 
 ## package.json-Regeln
 

@@ -19,7 +19,9 @@ STARTTLS-Pflicht fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser
 `^3.15.11` nach `main`. Paket, Lockfile und Changelog tragen `1.1.2` mit Datum
 27.12.2026. Lokale Nachweise, der gepruefte Tarball und die offenen
 Voraussetzungen stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
-Provider-Abnahme, Tag, npm-Veroeffentlichung und Katalog-Refresh sind offen.
+Die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert
+(ACK `copy` und `move` nicht geprueft). Tag, npm-Veroeffentlichung und
+Katalog-Refresh sind offen.
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.

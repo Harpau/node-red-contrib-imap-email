@@ -59,7 +59,9 @@ TLS mit der neuen Option `Unencrypted` und die Laufzeitanforderung Mailparser
 `^3.15.11` wegen der Advisories in domutils (PR #25). Paket, Lockfile und
 Changelog tragen `1.1.2` mit Datum 27.12.2026. Lokale Nachweise, der gepruefte
 Tarball und die offenen Voraussetzungen stehen im
-[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Provider-Abnahme, Tag,
+[RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md). Die Provider-Abnahme
+des Maintainers vom 28.12.2026 ist dort dokumentiert (Abruf mit und ohne
+Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht geprueft). Tag,
 npm-Veroeffentlichung und Katalog-Refresh sind eigene, noch nicht erteilte
 Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
 
