@@ -35,6 +35,10 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   `imap email ack` documents the format of `msg.imap.ackAction`. The help
   texts mention folder delimiters, the `STARTTLS` port, app passwords and that
   mail content is untrusted.
+- Three more example flows: delete after processing, move with an error folder
+  for mail that failed or could not be parsed, and an ACK action chosen per
+  message. The basic example is English and its debug nodes no longer print
+  the whole message with the ACK token.
 
 ## 1.1.2 - 2026-12-28
 

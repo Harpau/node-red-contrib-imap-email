@@ -61,8 +61,16 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     });
   }
 
-  await scenario("the packaged disabled example imports without an IMAP connection", {}, async server => {
-    const example = JSON.parse(await fs.readFile(path.join(harness.packagePath, "examples/basic-at-least-once-flow.json"), "utf8"));
+  await scenario("the packaged disabled examples import without an IMAP connection", {}, async server => {
+    const examplesDir = path.join(harness.packagePath, "examples");
+    const files = (await fs.readdir(examplesDir)).filter(file => file.endsWith(".json")).sort();
+    assert.ok(files.includes("basic-at-least-once-flow.json"));
+    assert.ok(files.length >= 4, "the package ships its example flows");
+    const example = [];
+    for (const file of files) {
+      example.push(...JSON.parse(await fs.readFile(path.join(examplesDir, file), "utf8")));
+    }
+    assert.equal(example.filter(node => node.type === "tab").length, files.length);
     assert.ok(example.filter(node => node.type === "tab").every(node => node.disabled));
     // Loopback replaces even the inactive placeholder endpoint: a regression can
     // never turn this example-import test into an external network attempt.

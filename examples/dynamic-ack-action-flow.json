@@ -1,0 +1,227 @@
+[
+  {
+    "id": "694ab1530da05440",
+    "type": "tab",
+    "label": "IMAP email: ACK action per message",
+    "disabled": true,
+    "info": "Read unseen mail from INBOX and let the flow decide per message what happens to it. The Function node sets msg.imap.ackAction and one ACK node in the mode \"set by msg.imap.ackAction\" carries it out.\n\nThe example moves mail whose subject contains \"invoice\" to the folder Invoices and marks everything else as seen. The subject comes from the sender: use it for sorting, not for decisions that matter, and do not derive a delete from it.\n\nMoving needs the IMAP capability MOVE. The folder is created if it does not exist.\n\nThe tab is disabled and nothing runs until you enable it. Open the account node, enter host and credentials, enable the tab, deploy and press the Inject button."
+  },
+  {
+    "id": "41057f5475023b1c",
+    "type": "inject",
+    "z": "694ab1530da05440",
+    "name": "trigger imap email in",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "1",
+    "topic": "imap.fetch",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "2730f99eccba30ad"
+      ]
+    ]
+  },
+  {
+    "id": "2730f99eccba30ad",
+    "type": "imap-email in",
+    "z": "694ab1530da05440",
+    "name": "INBOX email in",
+    "account": "252d06ba60f4789d",
+    "mailbox": "INBOX",
+    "batchSize": "50",
+    "frontWindowSize": "500",
+    "maxInflight": "500",
+    "retryAfterMs": "1800000",
+    "scanTimeLimitMs": "10000",
+    "maxUidPerCommand": "500",
+    "deletedSelection": "exclude",
+    "seenSelection": "exclude",
+    "answeredSelection": "ignore",
+    "flaggedSelection": "ignore",
+    "expungeDeletedFront": false,
+    "expungeDeletedFrontLimit": "200",
+    "maxMessageBytes": "52428800",
+    "downloadChunkSize": "65536",
+    "parseTimeoutMs": "30000",
+    "parseMemoryMb": "256",
+    "includeAttachments": false,
+    "emitRaw": false,
+    "diagnostics": "stats",
+    "x": 280,
+    "y": 200,
+    "wires": [
+      [
+        "243a89bffe5c1238"
+      ],
+      [
+        "a176d8369ead421c"
+      ],
+      [
+        "ef5161e7a3efc07f"
+      ]
+    ]
+  },
+  {
+    "id": "243a89bffe5c1238",
+    "type": "function",
+    "z": "694ab1530da05440",
+    "name": "decide ACK action",
+    "func": "// Decide per message what imap email ack should do.\n// action: \"delete\", \"move\", \"copy\" or \"flag\"\n// flags: seen / answered / flagged take \"set\", \"clear\" or \"ignore\";\n//        add / remove take arrays of flags or keywords.\nconst subject = String(msg.topic || \"\");\n\nif (/invoice/i.test(subject)) {\n    msg.imap.ackAction = {\n        action: \"move\",\n        targetMailbox: \"Invoices\",\n        flags: { seen: \"set\" }\n    };\n} else {\n    msg.imap.ackAction = {\n        action: \"flag\",\n        flags: { seen: \"set\" }\n    };\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 520,
+    "y": 160,
+    "wires": [
+      [
+        "0186e5f60f8b0da7"
+      ]
+    ]
+  },
+  {
+    "id": "0186e5f60f8b0da7",
+    "type": "imap-email ack",
+    "z": "694ab1530da05440",
+    "name": "ACK by message",
+    "account": "252d06ba60f4789d",
+    "actionMode": "message",
+    "targetMailbox": "",
+    "seenAction": "ignore",
+    "answeredAction": "ignore",
+    "flaggedAction": "ignore",
+    "flagAdd": "",
+    "flagRemove": "",
+    "batchSize": "100",
+    "flushMs": "500",
+    "maxUidPerCommand": "500",
+    "maxBatchesPerFlush": "20",
+    "diagnostics": "stats",
+    "x": 770,
+    "y": 120,
+    "wires": [
+      [
+        "d3823aba55d927ca"
+      ],
+      [
+        "9f013169655b579f"
+      ],
+      [
+        "ee3d698c53bf6af3"
+      ]
+    ]
+  },
+  {
+    "id": "a176d8369ead421c",
+    "type": "debug",
+    "z": "694ab1530da05440",
+    "name": "email errors",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "error",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 490,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "ef5161e7a3efc07f",
+    "type": "debug",
+    "z": "694ab1530da05440",
+    "name": "email stats",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 490,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "d3823aba55d927ca",
+    "type": "debug",
+    "z": "694ab1530da05440",
+    "name": "ack ok",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "imapAck",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 950,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "9f013169655b579f",
+    "type": "debug",
+    "z": "694ab1530da05440",
+    "name": "ack error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "imapAck",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 960,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "ee3d698c53bf6af3",
+    "type": "debug",
+    "z": "694ab1530da05440",
+    "name": "ack stats",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 960,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "252d06ba60f4789d",
+    "type": "imap-email account",
+    "name": "Example IMAP account",
+    "host": "imap.example.test",
+    "port": "993",
+    "secure": true,
+    "tlsRejectUnauthorized": true,
+    "connectionTimeout": "30000",
+    "greetingTimeout": "30000",
+    "socketTimeout": "300000"
+  }
+]
