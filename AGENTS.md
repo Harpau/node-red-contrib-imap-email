@@ -17,10 +17,10 @@ Advisories in domutils. Alle Zuordnungen stehen im
 Provider-Abnahme des Maintainers mit dem Testpaket `1.1.2-rc.2` steht im
 [RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md): Abruf
 mit und ohne Anhang, ACK `flag` und `delete` erfolgreich; ACK `copy` und
-`move` nicht geprüft. Offen: Der Node-RED-Katalog zeigte am 28.12.2026 noch
-`1.1.1`; der Refresh über die Flow Library braucht eine eigene Freigabe.
-Nicht entschieden ist, ob das Parser-Verhalten an Mailparser gemeldet wird.
-Die Freigaben für 1.1.2 gelten nicht für spätere Releases.
+`move` nicht geprüft. Der Node-RED-Katalog ist aktualisiert und zeigt `1.1.2`;
+der Release ist abgeschlossen. Nicht entschieden ist, ob das Parser-Verhalten
+an Mailparser gemeldet wird. Die Freigaben für 1.1.2 gelten nicht für spätere
+Releases.
 
 Stand 25.10.2026: Version `1.1.1` wurde auf npm veröffentlicht (damals
 `latest`), Tag `v1.1.1` und GitHub-Release sind öffentlich, die Installation
@@ -38,7 +38,7 @@ Vor neuen Änderungen lesen:
 
 - [Release-Nachweis 1.1.2](.github/maintainer/RELEASE_1_1_2_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
-  Registry-Installation und GitHub-Release; Stand des Katalog-Refreshs.
+  Registry-Installation, GitHub-Release und Katalog-Refresh.
 - [RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md): lokale
   Nachweise, Upgrade-Test, Testpaket `1.1.2-rc.2` und Provider-Abnahme.
 - [Release-Nachweis 1.1.1](.github/maintainer/RELEASE_1_1_1_DE.md): verbindliche
@@ -175,7 +175,7 @@ Konfigurierbare Flags:
 - Version 0.2.0 dokumentiert die Pre-1.0-Kompatibilitätsumstellung auf Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1 und 1.1.2 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
-- Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht); der Katalog-Refresh steht aus und braucht eine eigene Freigabe.
+- Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht).
 
 ## package.json-Regeln
 
@@ -274,4 +274,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die Releases 1.1.0, 1.1.1 und 1.1.2 erlauben keine weiteren Veröffentlichungen; der Katalog-Refresh für 1.1.2 war davon ausgenommen und braucht eine eigene Freigabe.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1 und 1.1.2 erlauben keine weiteren Veröffentlichungen.

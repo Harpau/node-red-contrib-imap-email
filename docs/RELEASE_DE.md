@@ -67,13 +67,12 @@ vom 28.12.2026 sind im Quellrepository dokumentiert:
 - `.github/maintainer/RELEASE_1_1_2_DE.md`: finaler Release-Stand, Tarball und
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Release `1.1.2` ist veroeffentlicht: PR #30 ist gemergt, `v1.1.2` und der
+Release `1.1.2` ist abgeschlossen: PR #30 ist gemergt, `v1.1.2` und der
 GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom provider-geprueften Testpaket nur in der Versionsnummer und zwei
 Datumszeilen; die automatischen Pruefungen wurden fuer ihn wiederholt. Der
-Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`; der Refresh ueber die
-Flow Library steht aus und braucht eine eigene Freigabe. Die ausdrueckliche
+Node-RED-Katalog wurde aktualisiert und zeigt `1.1.2`. Die ausdrueckliche
 menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
 Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 

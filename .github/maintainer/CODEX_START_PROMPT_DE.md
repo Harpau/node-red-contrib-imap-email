@@ -52,8 +52,8 @@ zeigt nach dem Refresh `1.1.1`. Der
 CI-Laeufe und Provider-Abnahme. Paketnummer, Changelog-Datum und historische
 Tests allein sind kein Veroeffentlichungsnachweis.
 
-Stand 28.12.2026: **Release `1.1.2` ist veroeffentlicht** (npm `latest`, Tag
-`v1.1.2`, GitHub-Release; Registry-Installation geprueft). Enthalten sind das
+Stand 28.12.2026: **Release `1.1.2` ist abgeschlossen und veroeffentlicht**
+(npm `latest`, Tag `v1.1.2`, GitHub-Release; Registry-Installation geprueft). Enthalten sind das
 Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze, die
 Standardgrenze von 50 MB fuer die Nachrichtengroesse neuer Input-Nodes, die
 STARTTLS-Pflicht fuer Accounts ohne TLS mit der neuen Option `Unencrypted` und
@@ -62,10 +62,8 @@ Der [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) ist die zentrale Quelle; das
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) enthaelt lokale Nachweise,
 Upgrade-Test und die Provider-Abnahme des Testpakets `1.1.2-rc.2` (Abruf mit
 und ohne Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht
-geprueft). Offen: Der Node-RED-Katalog zeigte am 28.12.2026 noch `1.1.1`; der
-Refresh ist ein eigener, noch nicht erteilter Schritt, sofern der aktuelle
-Chat nichts anderes festhaelt. Nicht entschieden ist, ob das Parser-Verhalten
-an Mailparser gemeldet wird.
+geprueft). Der Node-RED-Katalog zeigt nach dem Refresh `1.1.2`. Nicht
+entschieden ist, ob das Parser-Verhalten an Mailparser gemeldet wird.
 
 Vor Beginn des neuen Auftrags:
 
