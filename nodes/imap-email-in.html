@@ -212,13 +212,13 @@
   <h3>Inputs</h3>
   <dl class="message-properties">
     <dt>input <span class="property-type">msg</span></dt>
-    <dd>Triggers exactly one bounded fetch cycle.</dd>
+    <dd>Triggers exactly one bounded fetch cycle. The content of the message is not used. The node never polls by itself: trigger it with an <b>Inject</b> node that repeats at an interval, for example every 60 seconds, or with any other event in your flow.</dd>
   </dl>
 
   <h3>Outputs</h3>
   <ol class="node-ports">
     <li>Parsed mail message.</li>
-    <li>Operational error, parse error, or missing-source message.</li>
+    <li>Error message: a fetch cycle that failed, or a single message that could not be downloaded, parsed or accepted. See <b>Output 2 message</b>.</li>
     <li>Structured stats message when Diagnostics is <code>stats</code> or <code>debug</code>.</li>
   </ol>
 
@@ -227,7 +227,7 @@
     <dt>Account <span class="property-type">config</span></dt>
     <dd>Required <b>imap email account</b> configuration.</dd>
     <dt>Mailbox <span class="property-type">string</span></dt>
-    <dd>IMAP mailbox to read from, usually <code>INBOX</code>.</dd>
+    <dd>IMAP mailbox to read from, usually <code>INBOX</code>. Nested folders use the hierarchy delimiter of the server, usually <code>/</code> or <code>.</code>, for example <code>Archive/2026</code> or <code>INBOX.Archive</code>. A mailbox that does not exist is reported with the server's answer, it is not created.</dd>
     <dt>Batch size <span class="property-type">number</span></dt>
     <dd>Maximum number of mails emitted per trigger.</dd>
     <dt>Front window <span class="property-type">number</span></dt>
@@ -271,17 +271,46 @@
     <dt>msg.email.topic <span class="property-type">string</span></dt>
     <dd>Mail subject inside the email object.</dd>
     <dt>msg.email.text / msg.email.html <span class="property-type">string</span></dt>
-    <dd>Parsed text and HTML body.</dd>
+    <dd>Parsed text and HTML body. <code>html</code> is absent when the mail has no HTML part.</dd>
+    <dt>msg.email.from / to / cc / bcc <span class="property-type">string</span></dt>
+    <dd>Address headers as display text, for example <code>"Ada Example" &lt;ada@example.test&gt;</code>; several addresses are separated by commas. An empty string when the header is missing.</dd>
+    <dt>msg.email.messageId <span class="property-type">string</span></dt>
+    <dd><code>Message-ID</code> header, or an empty string.</dd>
+    <dt>msg.email.date <span class="property-type">Date</span></dt>
+    <dd><code>Date</code> header; the server's arrival time when the header is missing or unreadable.</dd>
 	    <dt>msg.email.header <span class="property-type">object</span></dt>
 	    <dd>Parsed mail headers as a JSON-serializable object without an Object prototype. Use <code>Object.hasOwn(...)</code> for presence checks.</dd>
     <dt>msg.email.attachments <span class="property-type">array</span></dt>
-    <dd>Only present when Attachments is enabled.</dd>
+    <dd>Only present when Attachments is enabled. Each item has <code>filename</code>, <code>contentType</code>, <code>size</code> and the bytes in <code>content</code> as a Buffer.</dd>
+    <dt>msg.raw <span class="property-type">Buffer</span></dt>
+    <dd>Complete RFC822 source. Only present when Raw source is enabled.</dd>
+    <dt>msg.imap.mailbox / msg.imap.uid / msg.imap.uidValidity <span class="property-type">string | number</span></dt>
+    <dd>Mailbox, IMAP UID and UIDVALIDITY of the message.</dd>
+    <dt>msg.imap.internalDate / msg.imap.size <span class="property-type">Date | number</span></dt>
+    <dd>Arrival time recorded by the server and RFC822 size in bytes.</dd>
 	    <dt>msg.imap.ackToken <span class="property-type">object</span></dt>
 	    <dd>Opaque signed bearer token required by <b>imap email ack</b>. Pass it through unchanged; do not build, edit, log, or expose it externally.</dd>
     <dt>msg.imap.flags <span class="property-type">array</span></dt>
     <dd>IMAP flags returned by the server, for example <code>["\\Seen", "\\Flagged"]</code>.</dd>
     <dt>msg.imap.flagState <span class="property-type">object</span></dt>
     <dd>Convenience booleans for <code>deleted</code>, <code>seen</code>, <code>answered</code> and <code>flagged</code>.</dd>
+    <dt>msg.imap.delivery <span class="property-type">object</span></dt>
+    <dd><code>{ mode: "at-least-once", duplicatePossible: true }</code>.</dd>
+  </dl>
+  <p>Everything in <code>msg.payload</code>, <code>msg.topic</code>, <code>msg.email</code> and <code>msg.raw</code> comes from the sender and is untrusted. Do not show <code>msg.email.html</code> in a dashboard or web page without sanitizing it, do not use attachment file names as file paths, and do not trust address or header values for decisions that matter.</p>
+
+  <h3>Output 2 message</h3>
+  <dl class="message-properties">
+    <dt>msg.error.message <span class="property-type">string</span></dt>
+    <dd>What failed. A command the server rejected includes the server's answer, for example <code>Command failed: NO Mailbox doesn't exist</code>. A rejected login is reported as <code>Authentication failed</code> without server text.</dd>
+    <dt>msg.error.code <span class="property-type">string</span></dt>
+    <dd>Stable code when there is one: <code>IMAP_EMAIL_MESSAGE_TOO_LARGE</code>, <code>IMAP_EMAIL_PARSE_TIMEOUT</code>, <code>IMAP_EMAIL_PARSE_MEMORY</code>, <code>IMAP_EMAIL_PARSE_FAILED</code> or <code>IMAP_EMAIL_MISSING_SOURCE</code> for a single message; otherwise the code of the IMAP library or of Node.js, such as <code>ECONNRESET</code>, or none.</dd>
+    <dt>msg.error.responseStatus / responseText / serverResponseCode <span class="property-type">string</span></dt>
+    <dd>Only for a command the server rejected: <code>NO</code>, <code>BAD</code> or <code>BYE</code>, the server's text on one line and limited to 200 characters, and a response code such as <code>AUTHENTICATIONFAILED</code> when the library reports one. Server text is untrusted.</dd>
+    <dt>msg.error.stack <span class="property-type">string</span></dt>
+    <dd>Stack trace for diagnosis.</dd>
+    <dt>msg.imap <span class="property-type">object</span></dt>
+    <dd>For an error that belongs to one message: the same fields as on output 1, including <code>msg.imap.ackToken</code>. Wire such messages to an <b>imap email ack</b> node, for example one that moves them to an error folder; without an ACK the message is delivered again after Retry after ms. For a failed fetch cycle only <code>mailbox</code> and <code>queueKey</code> are set and there is no token.</dd>
   </dl>
 
   <h3>Stats</h3>

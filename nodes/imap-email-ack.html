@@ -140,7 +140,12 @@
 	    <dt>msg.imap.ackToken <span class="property-type">object</span></dt>
 	    <dd>Opaque signed bearer token emitted by <b>imap email in</b>. Pass it through unchanged; unsigned, modified, replayed or stale tokens are rejected before any IMAP action.</dd>
     <dt>msg.imap.ackAction <span class="property-type">object</span></dt>
-    <dd>When Mode is <code>set by msg.imap.ackAction</code>, this fixed message property contains action, target folder and flag actions.</dd>
+    <dd>Only used when Mode is <code>set by msg.imap.ackAction</code>. An object with <code>action</code> (<code>"delete"</code>, <code>"move"</code>, <code>"copy"</code> or <code>"flag"</code>), <code>targetMailbox</code> for <code>move</code> and <code>copy</code>, and an optional <code>flags</code> object: <code>seen</code>, <code>answered</code> and <code>flagged</code> take <code>"set"</code>, <code>"clear"</code> or <code>"ignore"</code>; <code>add</code> and <code>remove</code> take arrays of flags or keywords. The same rules apply as for the settings below. A missing or invalid object is rejected on output 2 without an IMAP action.
+<pre>msg.imap.ackAction = {
+  action: "move",
+  targetMailbox: "Archive/Processed",
+  flags: { seen: "set", add: ["$Processed"] }
+};</pre></dd>
   </dl>
 
   <h3>Outputs</h3>
@@ -157,7 +162,7 @@
     <dt>Mode <span class="property-type">select</span></dt>
     <dd><code>delete</code>, <code>move</code>, <code>copy</code>, <code>flag</code>, or <code>set by msg.imap.ackAction</code>.</dd>
     <dt>Target folder <span class="property-type">string</span></dt>
-    <dd>Destination mailbox used by <code>move</code> and <code>copy</code>. The target folder is created automatically if needed.</dd>
+    <dd>Destination mailbox used by <code>move</code> and <code>copy</code>. Nested folders use the hierarchy delimiter of the server, usually <code>/</code> or <code>.</code>, for example <code>Archive/Processed</code> or <code>INBOX.Processed</code>. The target folder is created automatically if needed, so a misspelled name creates a new folder.</dd>
     <dt>Seen / Answered / Flagged <span class="property-type">no change | set | clear</span></dt>
     <dd>Optional IMAP flag changes for <code>flag</code>, <code>move</code> and <code>copy</code>. With <code>move</code>, flags are changed on the source message before the move. With <code>copy</code>, the copy is created first and the configured flag changes are then applied only to the source message.</dd>
     <dt>Flags to set / Flags to clear <span class="property-type">string</span></dt>
@@ -176,7 +181,7 @@
 
   <h3>ACK result</h3>
   <p>Successful messages receive <code>msg.imapAck</code> with fields such as <code>ok</code>, <code>action</code>, <code>disposition</code>, <code>mailbox</code>, <code>targetMailbox</code>, <code>uid</code>, <code>uidValidity</code>, <code>flags</code>, <code>range</code> and <code>completed</code>.</p>
-  <p>Failed completions receive <code>msg.imapAck.ok = false</code> and <code>msg.imapAck.error</code>. If a <code>delete</code>, <code>move</code>, <code>copy</code> or flag update changed server state before a later step failed, <code>msg.imapAck.partial = true</code>. For <code>delete</code>, this includes any failure after confirmed setting of <code>\Deleted</code>. For <code>copy</code>, this includes a successful copy followed by a failed source flag update. Partial side effects are not rolled back.</p>
+  <p>Failed completions receive <code>msg.imapAck.ok = false</code> and <code>msg.imapAck.error</code>. When the server rejected a command, the error text includes the server's answer, for example <code>Command failed: NO [OVERQUOTA] Quota exceeded</code>; server text is untrusted. If a <code>delete</code>, <code>move</code>, <code>copy</code> or flag update changed server state before a later step failed, <code>msg.imapAck.partial = true</code>. For <code>delete</code>, this includes any failure after confirmed setting of <code>\Deleted</code>. For <code>copy</code>, this includes a successful copy followed by a failed source flag update. Partial side effects are not rolled back.</p>
 
 	  <h3>At-least-once behavior</h3>
 	  <p>Successful <code>delete</code>, <code>move</code>, <code>copy</code> and <code>flag</code> actions complete the message and remove the inflight entry. Failed actions keep the inflight entry for retry. Partial failures may leave flag changes, copied messages or deletions on the server. Retaining inflight cannot restore a deleted message; a remaining <code>\Deleted</code> message is excluded by the default input filter.</p>

@@ -97,7 +97,7 @@
     <dt>Host <span class="property-type">string</span></dt>
     <dd>IMAP server host, for example <code>imap.example.test</code>.</dd>
     <dt>Port <span class="property-type">number</span></dt>
-    <dd>IMAP server port. Usually <code>993</code> when TLS is enabled.</dd>
+    <dd>IMAP server port. Usually <code>993</code> when TLS is enabled, and <code>143</code> when TLS is disabled and the connection is upgraded with <code>STARTTLS</code>.</dd>
     <dt>TLS <span class="property-type">boolean</span></dt>
     <dd>Use implicit TLS from the first byte (IMAPS, usually port <code>993</code>). When disabled, the connection starts unencrypted and must be upgraded with <code>STARTTLS</code> (usually port <code>143</code>) before the credentials are sent. If the server does not offer <code>STARTTLS</code>, or greets with <code>PREAUTH</code> before an upgrade is possible, the connection fails instead of continuing unencrypted.</dd>
     <dt>Unencrypted <span class="property-type">boolean</span></dt>
@@ -107,9 +107,9 @@
     <dt>Username <span class="property-type">credential</span></dt>
     <dd>IMAP username. This is often the full email address.</dd>
     <dt>Password <span class="property-type">credential</span></dt>
-    <dd>IMAP password.</dd>
+    <dd>IMAP password. Many providers require an app password instead of the account password when two-step verification is enabled.</dd>
     <dt>Access token <span class="property-type">credential</span></dt>
-    <dd>Optional static OAuth2 access token. This package does not yet implement automatic OAuth2 token acquisition or refresh.</dd>
+    <dd>Optional static OAuth2 access token. This package does not yet implement automatic OAuth2 token acquisition or refresh. Access tokens are short-lived, often about an hour, so a static token is not suitable for unattended operation.</dd>
     <dt>Connect ms <span class="property-type">number</span></dt>
     <dd>Connection timeout in milliseconds.</dd>
     <dt>Greeting ms <span class="property-type">number</span></dt>

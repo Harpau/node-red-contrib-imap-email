@@ -27,6 +27,15 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   rejection was only recognized by that code or by the error message, not by
   the server's text.
 
+### Documentation
+
+- The help of `imap email in` lists every field of the mail on output 1,
+  describes the error message on output 2 with its error codes and when it
+  carries an ACK token, and explains how to trigger the node. The help of
+  `imap email ack` documents the format of `msg.imap.ackAction`. The help
+  texts mention folder delimiters, the `STARTTLS` port, app passwords and that
+  mail content is untrusted.
+
 ## 1.1.2 - 2026-12-28
 
 ### Security
