@@ -6,13 +6,13 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 27.12.2026: Version `1.1.2` ist für die Veröffentlichung vorbereitet,
+Stand 28.12.2026: Version `1.1.2` ist für die Veröffentlichung vorbereitet,
 aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.1.1`.
 Inhalt: Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze,
 Standardgrenze 50 MB für die Nachrichtengröße neuer Input-Nodes,
 STARTTLS-Pflicht für Accounts ohne TLS mit der neuen Option `Unencrypted` und
 Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils.
-Paket, Lockfile und CHANGELOG tragen `1.1.2` mit Datum 27.12.2026. Lokale
+Paket, Lockfile und CHANGELOG tragen `1.1.2` mit Datum 28.12.2026. Lokale
 Nachweise, Tarball-Prüfsumme und offene Voraussetzungen stehen im
 [RC-Prüfprotokoll 1.1.2](.github/maintainer/VALIDATION_1_1_2_RC_DE.md).
 Die Provider-Abnahme des Maintainers vom 28.12.2026 mit dem Testpaket

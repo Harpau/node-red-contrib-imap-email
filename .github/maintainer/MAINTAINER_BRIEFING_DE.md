@@ -11,13 +11,13 @@ CI-Laeufe und Provider-Abnahme. Release `1.1.0` vom 16.09.2026 ist im
 [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert. Die jeweiligen
 Freigaben gelten ausschliesslich fuer den jeweiligen Release.
 
-Stand 27.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
+Stand 28.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
 aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.1.1`. Mit
 PR #25 kamen das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und
 Startgrenze, die Standardgrenze von 50 MB fuer die Nachrichtengroesse, die
 STARTTLS-Pflicht fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser
 `^3.15.11` nach `main`. Paket, Lockfile und Changelog tragen `1.1.2` mit Datum
-27.12.2026. Lokale Nachweise, der gepruefte Tarball und die offenen
+28.12.2026. Lokale Nachweise, der gepruefte Tarball und die offenen
 Voraussetzungen stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 Die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert
 (ACK `copy` und `move` nicht geprueft). Tag, npm-Veroeffentlichung und

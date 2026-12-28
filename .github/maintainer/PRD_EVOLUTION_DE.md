@@ -9,7 +9,7 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 16.09.2026 ist im [Release-Nachweis 1.1.0](RELEASE_1_1_0_DE.md) dokumentiert.
 Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 
-Stand 27.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
+Stand 28.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
 aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Lokale
 Nachweise stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md);
 die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert.
@@ -155,7 +155,7 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Verhaltensaenderung fuer bestehende Accounts ohne TLS und ohne STARTTLS.
 - Laufzeitanforderung Mailparser `^3.15.11` wegen der Advisories in domutils;
   ImapFlow `^2.9.1` und die Mindestversionen bleiben.
-- Paket und Lockfile tragen `1.1.2`, das Changelog das Datum 27.12.2026; nicht
+- Paket und Lockfile tragen `1.1.2`, das Changelog das Datum 28.12.2026; nicht
   getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
   [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 

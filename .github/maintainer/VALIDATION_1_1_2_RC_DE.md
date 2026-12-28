@@ -16,6 +16,9 @@ Anders als der Kandidat `1.1.1` trägt dieser Stand bereits das Changelog-Datum
 eine Entscheidung des Maintainers vom 27.12.2026. Wird an einem anderen Tag
 veröffentlicht, sind das Datum in `CHANGELOG.md` und die Überschrift in
 `docs/RELEASE_DE.md` anzupassen; beides ändert den Tarball und seine Prüfsumme.
+Am 28. Dezember 2026 hat der Maintainer das Datum auf den 28.12.2026
+umgestellt; der daraus entstehende Release-Stand steht im Abschnitt
+„Release-Datum 28. Dezember 2026“.
 
 ## Anlass
 

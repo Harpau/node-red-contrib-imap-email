@@ -45,7 +45,7 @@ wurde aktualisiert und zeigt `1.1.1`. Die ausdrueckliche menschliche
 Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser Checkliste im
 Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
-## Release 1.1.2 am 27. Dezember 2026
+## Release 1.1.2 am 28. Dezember 2026
 
 Sicherheits- und Wartungsrelease: Nachrichten werden in einem Worker-Thread
 mit Zeit- und Heap-Grenze geparst, neue Input-Nodes begrenzen die
