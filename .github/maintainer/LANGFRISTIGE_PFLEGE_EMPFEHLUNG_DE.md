@@ -73,8 +73,9 @@ wegen Advisories in domutils) ist fuer die Veroeffentlichung vorbereitet und
 im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) dokumentiert. Sie ist
 als Sicherheits-Patch nummeriert, obwohl sie neue Einstellungen und eine
 bewusste Verhaltensaenderung enthaelt; die Einordnung ist dort als
-Entscheidung des Maintainers vermerkt. Provider-Abnahme, Tag,
-npm-Veroeffentlichung und Katalog-Refresh sind eigene Schritte.
+Entscheidung des Maintainers vermerkt. Die Provider-Abnahme des Maintainers
+vom 28.12.2026 ist dort dokumentiert. Tag, npm-Veroeffentlichung und
+Katalog-Refresh sind eigene Schritte.
 
 ## 4. Pull-Request-Pruefung
 

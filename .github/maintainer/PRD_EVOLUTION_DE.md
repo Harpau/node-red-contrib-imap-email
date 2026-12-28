@@ -12,7 +12,8 @@ Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 Stand 27.12.2026: Version `1.1.2` ist fuer die Veroeffentlichung vorbereitet,
 aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Lokale
 Nachweise stehen im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md);
-Provider-Abnahme und Veroeffentlichungsfreigabe sind offen.
+die Provider-Abnahme des Maintainers vom 28.12.2026 ist dort dokumentiert.
+Die Veroeffentlichungsfreigabe ist offen.
 
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
