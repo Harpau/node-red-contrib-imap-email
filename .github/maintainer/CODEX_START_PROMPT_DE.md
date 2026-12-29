@@ -25,6 +25,7 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/RELEASE_1_1_1_DE.md`
 - `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
 - `.github/maintainer/RELEASE_1_1_2_DE.md`
+- `.github/maintainer/VALIDATION_1_2_0_RC_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -64,6 +65,17 @@ Upgrade-Test und die Provider-Abnahme des Testpakets `1.1.2-rc.2` (Abruf mit
 und ohne Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht
 geprueft). Der Node-RED-Katalog zeigt nach dem Refresh `1.1.2`. Nicht
 entschieden ist, ob das Parser-Verhalten an Mailparser gemeldet wird.
+
+Stand 29.12.2026: **Version `1.2.0` ist ein unveroeffentlichter Kandidat** auf
+`main` (PR #33); npm `latest` bleibt `1.1.2`. Enthalten sind Fehlermeldungen
+mit der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer
+bereits vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte,
+drei weitere Beispiel-Flows und ein neu gegliedertes README mit
+`CONTRIBUTING.md`. Paket, Lockfile und Changelog tragen `1.2.0` ohne
+Release-Datum. Nachweise, Testpaket und der Test des Maintainers stehen im
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Release-Commit, Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene, noch
+nicht erteilte Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
 
 Vor Beginn des neuen Auftrags:
 

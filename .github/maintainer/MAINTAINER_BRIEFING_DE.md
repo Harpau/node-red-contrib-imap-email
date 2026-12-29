@@ -23,6 +23,15 @@ CI, Tests und Veroeffentlichung zu; das
 Upgrade-Test und Provider-Abnahme (ACK `copy` und `move` nicht geprueft). Der
 Node-RED-Katalog zeigt nach dem Refresh `1.1.2`.
 
+Stand 29.12.2026: Version `1.2.0` ist ein unveroeffentlichter Kandidat auf
+`main` (PR #33); npm `latest` bleibt `1.1.2`. Er bringt Fehlermeldungen mit
+der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer bereits
+vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte, drei
+weitere Beispiel-Flows und ein neu gegliedertes README. Nachweise, Testpaket
+und der Test des Maintainers stehen im
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Release-Commit, Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -54,6 +63,7 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
+Kandidat:      1.2.0, unveroeffentlicht (Nachweise: VALIDATION_1_2_0_RC_DE.md)
 Release:       1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
 Vorherige:     1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
                1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)

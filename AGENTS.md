@@ -6,15 +6,19 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 28.12.2026, in Arbeit: Version `1.2.0` ist ein unveröffentlichter
-Kandidat; npm `latest` bleibt `1.1.2`. Inhalt: Fehlermeldungen mit der Antwort
+Stand 29.12.2026, in Arbeit: Version `1.2.0` ist ein unveröffentlichter
+Kandidat auf `main` (PR #33); npm `latest` bleibt `1.1.2`. Inhalt: Fehlermeldungen mit der Antwort
 des Servers (`msg.error.responseStatus`, `responseText`,
 `serverResponseCode`), englische Token-Fehler, eine Korrektur für bereits
 vorhandene Zielordner bei `move` und `copy`, ergänzte Hilfetexte, drei weitere
 Beispiel-Flows und ein für Erstnutzer neu gegliedertes README mit
 `CONTRIBUTING.md`. Paket, Lockfile und CHANGELOG tragen `1.2.0` ohne
-Release-Datum. Ein RC-Prüfprotokoll und ein Abschnitt in `docs/RELEASE_DE.md`
-fehlen noch. Provider-Abnahme, Tag, npm-Veröffentlichung, GitHub-Release und
+Release-Datum. Nachweise, Tarball-Prüfsummen, das Testpaket `1.2.0-rc.1` und
+der Test des Maintainers vom 29.12.2026 stehen im
+[RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md):
+Upgrade, Fehlertext, `move` in einen vorhandenen Ordner, Beispiele und Hilfe
+erfolgreich. Release-Datum und der Abschnitt in `docs/RELEASE_DE.md` folgen
+mit dem Release-Commit. Tag, npm-Veröffentlichung, GitHub-Release und
 Katalog-Refresh brauchen eigene Freigaben; die Freigaben für 1.1.2 gelten
 nicht für 1.2.0.
 
@@ -48,6 +52,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md): Nachweise
+  des unveröffentlichten Kandidaten 1.2.0, Testpaket, Test des Maintainers und
+  offene Release-Voraussetzungen.
 - [Release-Nachweis 1.1.2](.github/maintainer/RELEASE_1_1_2_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog-Refresh.
