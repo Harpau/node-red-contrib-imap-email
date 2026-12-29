@@ -108,19 +108,28 @@ Each input message starts one bounded fetch cycle.
 ```text
 Mailbox          mailbox to read, usually INBOX
 Batch size       maximum messages emitted per trigger
-Front window     maximum messages inspected per bounded window
 Max inflight     maximum emitted but not-yet-ACKed messages tracked in memory
 Retry after ms   time after which an un-ACKed message may be emitted again
+Attachments      include attachments in msg.email.attachments
+Raw source       include the complete message in msg.raw
+Diagnostics      off | stats | debug
+```
+
+The section `Limits` of the edit dialog is closed at first. Its defaults suit
+most mailboxes:
+
+```text
+Front window     maximum messages inspected per bounded window
 Scan time ms     initial cursor-window soft time budget; 0 means exactly one cursor window
 UIDs/command     maximum UID count per IMAP command chunk
 Max bytes        maximum RFC822 bytes per message, default 50 MB, 0 means unlimited
 Chunk bytes      streamed IMAP download chunk size
 Parse time ms    time limit for parsing one message, default 30000
 Parse memory MB  heap limit of the parser thread, default 256
-Attachments      include attachments in msg.email.attachments
-Raw source       include the complete message in msg.raw
-Diagnostics      off | stats | debug
 ```
+
+A number outside its allowed range is replaced by the nearest allowed number;
+the dialog shows which one is used.
 
 Selection settings:
 
@@ -164,7 +173,9 @@ already existed on the source message. Use `delete` to delete mail; setting
 delete action.
 
 The target folder of `move` and `copy` is created if it does not exist, so a
-misspelled name creates a new folder.
+misspelled name creates a new folder. The editor marks an ACK node as invalid
+when `move` or `copy` has no target folder, or when a flag is not valid or both
+set and cleared. Such a node does not process messages.
 
 ## Message Reference
 

@@ -16,6 +16,18 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   for single messages on output 2. The count is kept in memory only and starts
   over after a restart. The ACK token is unchanged.
 
+### Changed
+
+- The edit dialogs group related settings under headings. Limits and timeouts
+  that rarely need a change are in a section that is closed at first and opens
+  when one of its fields needs attention.
+- The editor shows which number a node uses when an entry is outside the
+  allowed range. The runtime already used the nearest allowed number; nodes with
+  such an entry stay valid.
+- The editor marks an `imap email ack` node as invalid when `move` or `copy` has
+  no target folder, or when a flag is not valid or both set and cleared. The
+  runtime already rejected these settings, but only after the deploy.
+
 ### Fixed
 
 - `msg.email.to`, `cc` and `bcc` contain all addresses of a message that repeats
