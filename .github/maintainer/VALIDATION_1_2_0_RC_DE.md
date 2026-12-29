@@ -13,6 +13,12 @@ Release-Datum 29.12.2026. Der daraus entstehende Release-Stand steht im
 Abschnitt „Release-Stand vom 29. Dezember 2026“; die Abschnitte davor
 beschreiben den Kandidaten.
 
+Abgeschlossen am 29. Dezember 2026: Version `1.2.0` ist mit Tag `v1.2.0`
+auf npm als `latest` veröffentlicht, der GitHub-Release ist öffentlich, und
+der Eintrag im Node-RED-Katalog zeigt `1.2.0`. Den veröffentlichten Stand
+ordnet der [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) zu; dieses Protokoll
+beschreibt den Prüfstand davor.
+
 ## Anlass
 
 - Die lesende Revision vom 22. Dezember 2026 nannte als zweites Paket die
@@ -198,30 +204,35 @@ Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
   sind Import, Verdrahtung, Editor-Gültigkeit, die ACK-Aktionen und der
   Function-Node des dynamischen Beispiels.
 - Die Darstellung des README auf npm und in der Node-RED Flow Library; sie
-  zeigt sich erst nach einer Veröffentlichung.
+  zeigt sich erst nach einer Veröffentlichung. Nachtrag nach der
+  Veröffentlichung: Die Katalogseite wurde am abgerufenen HTML geprüft (siehe
+  Release-Nachweis); die beiden seiteninternen Verweise auf
+  `#connection-security` haben dort kein Ziel.
 - Die Erkennung vorhandener Zielordner gegen einen Server, der ohne
   `ALREADYEXISTS` ablehnt; welcher Fall beim Server des Maintainers vorlag,
   ist nicht festgestellt.
 
 ## Offene Release-Voraussetzungen
 
-1. Vorbereitet mit dem Release-Commit `ebc8c18`: Release-Datum im Changelog,
-   Abschnitt „Release 1.2.0“ in `docs/RELEASE_DE.md`, neuer Tarball mit
-   Prüfsumme (siehe „Release-Stand vom 29. Dezember 2026“). Offen: Merge des
-   Pull Requests und erfolgreiche GitHub-Actions-Läufe auf PR und `main`.
-2. Entscheidung des Maintainers, ob sein Test vom 29.12.2026 als
+1. Erledigt: Der Release-Commit `ebc8c18` ist mit Pull Request #36 in `main`
+   gemergt (Merge-Commit `9e16d99`); die GitHub-Actions-Läufe auf dem PR-Stand,
+   auf `main` und für den Tag waren erfolgreich.
+2. Nicht gesondert entschieden: ob der Test des Maintainers vom 29.12.2026 als
    Provider-Abnahme nach Abschnitt 5 der
    [Release-Checkliste](../../docs/RELEASE_DE.md) genügt. Vorgesehen sind dort
    gültige und falsche Anmeldung, Deploy, Empfang sowie ACK `flag`, `copy`,
-   `move` und `delete`; geprüft sind Empfang und `move`.
-3. Gesonderte menschliche Freigaben für Tag `v1.2.0`, npm-Veröffentlichung,
-   GitHub-Release und Katalog-Refresh.
-4. Nach der Veröffentlichung: Registry-Installation prüfen, zentralen
-   Release-Nachweis `RELEASE_1_2_0_DE.md` anlegen und die Dokumente auf den
-   abgeschlossenen Release aktualisieren.
-5. Entscheidung zu Dependabot-PR #34 (Untergrenze für ImapFlow).
-6. Weiter offen aus `1.1.2`: ob das Parser-Verhalten an Mailparser gemeldet
-   und ob für `1.1.1` ein Sicherheitshinweis veröffentlicht wird.
+   `move` und `delete`; geprüft sind Empfang und `move`. Der Maintainer hat
+   Tag und Veröffentlichung in Kenntnis dieses Umfangs freigegeben.
+3. Erledigt: Der Maintainer hat am 29. Dezember 2026 Tag `v1.2.0`,
+   npm-Veröffentlichung und GitHub-Release jeweils gesondert freigegeben. Der
+   Eintrag im Node-RED-Katalog zeigte bei der lesenden Kontrolle um 21:12 UTC
+   `1.2.0`; wie er aktualisiert wurde, ist nicht festgestellt.
+4. Erledigt: Registry-Installation geprüft, zentraler
+   [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) angelegt, Dokumente auf den
+   veröffentlichten Stand gebracht.
+5. Offen: Entscheidung zu Dependabot-PR #34 (Untergrenze für ImapFlow).
+6. Offen aus `1.1.2`: ob das Parser-Verhalten an Mailparser gemeldet und ob
+   für `1.1.1` ein Sicherheitshinweis veröffentlicht wird.
 
-Die Freigaben für die Releases `1.1.0`, `1.1.1` und `1.1.2` gelten nicht für
-diesen Stand.
+Die Freigaben für die Releases `1.1.0`, `1.1.1` und `1.1.2` galten nicht für
+diesen Stand; die Freigaben für `1.2.0` gelten nicht für spätere Releases.

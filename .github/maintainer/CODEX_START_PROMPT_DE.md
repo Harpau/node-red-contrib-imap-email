@@ -54,7 +54,8 @@ CI-Laeufe und Provider-Abnahme. Paketnummer, Changelog-Datum und historische
 Tests allein sind kein Veroeffentlichungsnachweis.
 
 Stand 28.12.2026: **Release `1.1.2` ist abgeschlossen und veroeffentlicht**
-(npm `latest`, Tag `v1.1.2`, GitHub-Release; Registry-Installation geprueft). Enthalten sind das
+(damals npm `latest`, Tag `v1.1.2`, GitHub-Release; Registry-Installation
+geprueft). Enthalten sind das
 Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze, die
 Standardgrenze von 50 MB fuer die Nachrichtengroesse neuer Input-Nodes, die
 STARTTLS-Pflicht fuer Accounts ohne TLS mit der neuen Option `Unencrypted` und
@@ -66,23 +67,25 @@ und ohne Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht
 geprueft). Der Node-RED-Katalog zeigt nach dem Refresh `1.1.2`. Nicht
 entschieden ist, ob das Parser-Verhalten an Mailparser gemeldet wird.
 
-Stand 29.12.2026: **Version `1.2.0` ist fuer die Veroeffentlichung
-vorbereitet, aber nicht getaggt und nicht veroeffentlicht**; npm `latest`
-bleibt `1.1.2`. Enthalten sind Fehlermeldungen
+Stand 29.12.2026: **Release `1.2.0` ist abgeschlossen und veroeffentlicht**
+(npm `latest`, Tag `v1.2.0`, GitHub-Release; Registry-Installation geprueft).
+Enthalten sind Fehlermeldungen
 mit der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer
 bereits vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte,
 drei weitere Beispiel-Flows und ein neu gegliedertes README mit
-`CONTRIBUTING.md`. Paket, Lockfile und Changelog tragen `1.2.0` mit Datum
-29.12.2026. Nachweise, Testpaket und der Test des Maintainers stehen im
-[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene, noch
-nicht erteilte Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
+`CONTRIBUTING.md`; Laufzeitanforderungen und Mindestversionen wie `1.1.2`.
+Der [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) ist die zentrale Quelle; das
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) enthaelt lokale Nachweise,
+das Testpaket `1.2.0-rc.1` und den Test des Maintainers (Upgrade, Fehlertext,
+ACK `move` in einen vorhandenen Ordner, Beispiele, Hilfe; ACK `copy`, `flag`
+und `delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigt
+`1.2.0`. Offen ist der Dependabot-PR #34 zur ImapFlow-Untergrenze.
 
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und
-   `git rev-parse 'v1.1.1^{}'` lesen. Der Release-Tag zeigt auf
-   `b5456864eedbcb602edc186675a760ffbbf92428`; ein neuerer Arbeitsbaum kann
+   `git rev-parse 'v1.2.0^{}'` lesen. Der Release-Tag zeigt auf
+   `9e16d998a634949bdc294bc1b6b81a367d9cc433`; ein neuerer Arbeitsbaum kann
    zusaetzliche Uebergabedokumentation oder spaetere Aenderungen enthalten.
 2. Die bisherigen RC-, Deploy- und Provider-Protokolle als datierte historische
    Nachweise lesen. Ihre damaligen offenen Freigabe-/CI-/Publish-Punkte sind
@@ -91,10 +94,10 @@ Vor Beginn des neuen Auftrags:
    `~/.node-red` behielt den Provider-Kandidaten mit gleicher Versionsnummer
    und Runtime, aber aelterer Dokumentation. Nicht ungeprueft den finalen
    Registry-Tarball als dort installiert annehmen.
-4. Den neuen Nutzerauftrag bestimmen. Die Releases `1.1.0` und `1.1.1`
-   brauchen keine weiteren Schritte. Fuer `1.1.2` vor jedem Release-Schritt
-   pruefen, ob Tag `v1.1.2` und die npm-Version bereits existieren; die offenen
-   Voraussetzungen stehen im RC-Pruefprotokoll 1.1.2.
+4. Den neuen Nutzerauftrag bestimmen. Die Releases `1.1.0`, `1.1.1`, `1.1.2`
+   und `1.2.0` sind abgeschlossen und brauchen keine weiteren Schritte. Vor
+   jedem Release-Schritt einer neuen Version pruefen, ob ihr Tag und ihre
+   npm-Version bereits existieren.
    Die dazu erteilten Freigaben gelten nicht pauschal fuer spaetere Releases;
    vorhandene ausdrueckliche Freigaben im jeweiligen Chat beruecksichtigen.
 
