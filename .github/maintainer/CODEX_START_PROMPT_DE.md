@@ -66,14 +66,15 @@ und ohne Anhang, ACK `flag` und `delete`; ACK `copy` und `move` nicht
 geprueft). Der Node-RED-Katalog zeigt nach dem Refresh `1.1.2`. Nicht
 entschieden ist, ob das Parser-Verhalten an Mailparser gemeldet wird.
 
-Stand 29.12.2026: **Version `1.2.0` ist ein unveroeffentlichter Kandidat** auf
-`main` (PR #33); npm `latest` bleibt `1.1.2`. Enthalten sind Fehlermeldungen
+Stand 29.12.2026: **Version `1.2.0` ist fuer die Veroeffentlichung
+vorbereitet, aber nicht getaggt und nicht veroeffentlicht**; npm `latest`
+bleibt `1.1.2`. Enthalten sind Fehlermeldungen
 mit der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer
 bereits vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte,
 drei weitere Beispiel-Flows und ein neu gegliedertes README mit
-`CONTRIBUTING.md`. Paket, Lockfile und Changelog tragen `1.2.0` ohne
-Release-Datum. Nachweise, Testpaket und der Test des Maintainers stehen im
-[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Release-Commit, Tag,
+`CONTRIBUTING.md`. Paket, Lockfile und Changelog tragen `1.2.0` mit Datum
+29.12.2026. Nachweise, Testpaket und der Test des Maintainers stehen im
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Tag,
 npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene, noch
 nicht erteilte Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
 

@@ -2,13 +2,7 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
-## 1.2.0 - Unpublished release candidate
-
-Package and lockfile version: `1.2.0`. This compatible feature release is being
-prepared as a local candidate and has not been published. No release date is
-assigned. External provider testing, the release records and publication
-approval remain pending; the entries below do not certify release readiness.
-The latest published version remains `1.1.2`.
+## 1.2.0 - 2026-12-29
 
 ### Changed
 

@@ -8,6 +8,11 @@ candidate“. Eine lesende npm-Abfrage am Prüftag ergab die veröffentlichten
 Versionen `1.0.0`, `1.0.1`, `1.1.0`, `1.1.1` und `1.1.2` mit Dist-Tag `latest`
 auf `1.1.2`; `1.2.0` war unbenutzt.
 
+Ergänzt am 29. Dezember 2026: Der Release-Commit `ebc8c18` setzt das
+Release-Datum 29.12.2026. Der daraus entstehende Release-Stand steht im
+Abschnitt „Release-Stand vom 29. Dezember 2026“; die Abschnitte davor
+beschreiben den Kandidaten.
+
 ## Anlass
 
 - Die lesende Revision vom 22. Dezember 2026 nannte als zweites Paket die
@@ -148,6 +153,43 @@ und `delete` mit diesem Paket, eine falsche Anmeldung, überschrittene Parser-
 und Größengrenzen, ein Account ohne TLS, partielle Fehler, Throttling und das
 Ausführen der drei neuen Beispiel-Flows.
 
+## Release-Stand vom 29. Dezember 2026
+
+Entscheidung des Maintainers vom 29.12.2026: Der Release wird mit diesem Datum
+vorbereitet. Der Release-Commit `ebc8c18` setzt die Überschrift des
+Changelog-Eintrags auf `1.2.0 - 2026-12-29`, entfernt dort den
+Kandidatenhinweis und ergänzt in `docs/RELEASE_DE.md` den Abschnitt
+„Release 1.2.0“ sowie einen Verweis in Abschnitt 5. Sonst ändert sich keine
+ausgelieferte Datei.
+
+Release-Stand mit diesem Datum, Tarball nicht abgelegt und mit `npm pack`
+reproduzierbar; zweimal gepackt, beide Male dieselbe Prüfsumme:
+`51d18420fe5539201597d66a3686db5992f51292d9a4ee2a6f0b453fea992245`
+
+30 Dateien, 86 629 Bytes komprimiert, 328,7 kB entpackt. Dieser Stand ersetzt
+den Kandidaten-Stand `cf358f7…`. Vom getesteten Testpaket `1.2.0-rc.1`
+unterscheidet er sich in drei Dateien: der Versionsnummer in `package.json`,
+der Überschrift und dem entfernten Kandidatenhinweis in `CHANGELOG.md` und den
+genannten Ergänzungen in `docs/RELEASE_DE.md`. Die übrigen 27 Dateien, darunter
+alles in `nodes/`, `lib/` und `examples/` sowie das README, sind bytegleich.
+
+| Prüfung dieses Stands | Ergebnis |
+| --- | --- |
+| `npm test` | 355/355 Tests bestanden, keine übersprungenen |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm run pack:check` | 30 Dateien |
+| Dateivergleich mit dem Testpaket `1.2.0-rc.1` | 3 Dateien geändert, 27 identisch |
+| Tarball als Verbraucher ohne Repository-Lockfile mit `--engine-strict` | Erfolgreich; Auflösung ImapFlow 2.15.3, Mailparser 3.15.17, Nodemailer 11.4.1; alle 30 Dateien identisch; Produktions-Audit ohne Befund |
+| Isolierte Node-RED-4.1.18-Integration mit diesem Tarball | 20/20 Tests bestanden |
+| Isolierte Node-RED-5.0.10-Integration mit diesem Tarball | 20/20 Tests bestanden |
+
+Die frischen Installationen dieses Tages lösten ImapFlow 2.15.3 und Mailparser
+3.15.17 auf, einen Tag zuvor waren es 2.15.2 und 3.15.15. Das Lockfile des
+Repositorys bleibt bei ImapFlow 2.15.0 und Mailparser 3.15.15.
+
+Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
+ändert Tarball und Prüfsumme wieder.
+
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
@@ -163,9 +205,10 @@ Ausführen der drei neuen Beispiel-Flows.
 
 ## Offene Release-Voraussetzungen
 
-1. Release-Commit über einen Pull Request: Release-Datum im Changelog,
-   Abschnitt „Release 1.2.0“ in `docs/RELEASE_DE.md`, danach neuer Tarball mit
-   Prüfsumme und erfolgreiche GitHub-Actions-Läufe auf PR und `main`.
+1. Vorbereitet mit dem Release-Commit `ebc8c18`: Release-Datum im Changelog,
+   Abschnitt „Release 1.2.0“ in `docs/RELEASE_DE.md`, neuer Tarball mit
+   Prüfsumme (siehe „Release-Stand vom 29. Dezember 2026“). Offen: Merge des
+   Pull Requests und erfolgreiche GitHub-Actions-Läufe auf PR und `main`.
 2. Entscheidung des Maintainers, ob sein Test vom 29.12.2026 als
    Provider-Abnahme nach Abschnitt 5 der
    [Release-Checkliste](../../docs/RELEASE_DE.md) genügt. Vorgesehen sind dort

@@ -76,6 +76,33 @@ Node-RED-Katalog wurde aktualisiert und zeigt `1.1.2`. Die ausdrueckliche
 menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
 Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
+## Release 1.2.0 am 29. Dezember 2026
+
+Kompatibles Funktionsrelease: Fehler fuer einen vom Server abgelehnten Befehl
+enthalten die Antwort des Servers im Node-Status, auf Ausgang 2 und im
+ACK-Ergebnis; `msg.error` traegt zusaetzlich `responseStatus`, `responseText`
+und `serverResponseCode`. Die Fehler der ACK-Token-Pruefung sind englisch.
+`move` und `copy` erkennen einen bereits vorhandenen Zielordner auch ueber den
+Servertext. Die Hilfe beschreibt beide Ausgaenge von `imap email in` und das
+Format von `msg.imap.ackAction`, es gibt drei weitere Beispiel-Flows, und das
+README ist fuer Erstnutzer neu gegliedert. ImapFlow `^2.9.1`, Mailparser
+`^3.15.11` und die Mindestversionen Node.js `>=22.0.0` / Node-RED `>=4.0.0`
+sind gegenueber `1.1.2` unveraendert.
+
+Aenderung fuer Bestandsnutzer: Der Fehlertext eines abgelehnten Befehls beginnt
+weiter mit `Command failed`, ist aber laenger. Ein Flow, der den Text exakt
+vergleicht, muss den Anfang pruefen; die Fehlercodes sind unveraendert.
+
+Die lokale Abnahme, die GitHub-CI und der Test des Maintainers vom 29.12.2026
+mit dem Testpaket `1.2.0-rc.1` sind im Quellrepository dokumentiert:
+
+- `.github/maintainer/VALIDATION_1_2_0_RC_DE.md`
+
+Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
+nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
+keine erfolgreiche npm-Veroeffentlichung. Die Freigaben der Releases `1.1.0`,
+`1.1.1` und `1.1.2` gelten dafuer nicht.
+
 ## 1. Stand und Voraussetzungen
 
 - Version in Paket, Lockfile, Changelog und Dokumentation konsistent halten.
@@ -259,7 +286,9 @@ Strato und IONOS wurden am 2026-06-17 manuell erfolgreich getestet.
 Dieser alte Test bestaetigt keine spaeteren Aenderungen. Die Provider-Abnahme
 des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
 dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
-RC-Pruefprotokoll 1.1.2. Fehlt die externe Testumgebung, bleibt der
+RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
+`1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0. Fehlt die
+externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 
 ## 6. Release vorbereiten und gesondert freigeben
