@@ -178,6 +178,7 @@ msg.email.text               text body
 msg.email.html               HTML body, absent when the mail has none
 msg.email.from / to / cc / bcc
                              address headers as display text, "" when missing
+msg.email.addresses          the same headers and Reply-To as lists, see below
 msg.email.messageId          Message-ID header or ""
 msg.email.date               Date header, or the server's arrival time
 msg.email.header             all headers as an object
@@ -194,6 +195,27 @@ msg.imap.ackToken            opaque token for imap email ack; pass it on unchang
 msg.imap.delivery            { mode: "at-least-once", duplicatePossible: true,
                                redelivered: false, attempt: 1 }
 ```
+
+`msg.email.addresses` always has the lists `from`, `to`, `cc`, `bcc` and
+`replyTo`; a list is empty when the header is missing:
+
+```js
+msg.email.addresses = {
+  from: [{ name: "Ada Example", address: "ada@example.test" }],
+  to: [
+    { name: "", address: "bob@example.test" },
+    { name: "Carol", address: "carol@example.test", group: "Team" }
+  ],
+  cc: [],
+  bcc: [],
+  replyTo: []
+};
+```
+
+`name` is `""` when the header has none, and `address` is `""` when an entry has
+no usable address. Members of an address group carry its name in `group`. The
+sender chooses all of these values: a `from` address is not proof of who sent
+the mail.
 
 `msg.email.header` is a JSON-serializable object without an `Object` prototype.
 Use `Object.hasOwn(msg.email.header, key)` instead of
@@ -538,7 +560,6 @@ commonly surprises.
 
 - OAuth2 token acquisition and refresh are not implemented. The account node supports username/password and an optional static access token field.
 - Inflight state and the scan cursor are kept in memory and start fresh after a restart of Node-RED.
-- Address headers are provided as display text, not as structured address lists.
 
 ## Security
 

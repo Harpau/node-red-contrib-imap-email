@@ -681,6 +681,41 @@ test("imap email in joins repeated address headers instead of dropping them", as
   assert.equal(email.from, "sender@example.test");
   assert.equal(email.to, 'first@example.test, "Second" <second@example.test>');
   assert.equal(email.cc, "");
+  assert.deepEqual(email.addresses.to, [
+    { name: "", address: "first@example.test" },
+    { name: "Second", address: "second@example.test" }
+  ]);
+});
+
+test("imap email in outputs address headers as lists of name and address", async () => {
+  const email = await readSingleMail([
+    'From: "Ada Example" <ada@example.test>',
+    "Reply-To: =?utf-8?Q?J=C3=BCrgen?= <reply@example.test>",
+    'To: Team: bob@example.test, "Carol C" <carol@example.test>;, dave@example.test',
+    'Cc: "No address"'
+  ]);
+
+  assert.deepEqual(email.addresses, {
+    from: [{ name: "Ada Example", address: "ada@example.test" }],
+    to: [
+      { name: "", address: "bob@example.test", group: "Team" },
+      { name: "Carol C", address: "carol@example.test", group: "Team" },
+      { name: "", address: "dave@example.test" }
+    ],
+    cc: [{ name: "No address", address: "" }],
+    bcc: [],
+    replyTo: [{ name: "Jürgen", address: "reply@example.test" }]
+  });
+  assert.equal(email.from, '"Ada Example" <ada@example.test>', "the display text stays as it was");
+  assert.equal(email.to, '"Team": bob@example.test, "Carol C" <carol@example.test>;, dave@example.test');
+  assert.deepEqual(JSON.parse(JSON.stringify(email.addresses)), email.addresses);
+});
+
+test("imap email in outputs empty address lists for missing headers and empty groups", async () => {
+  const email = await readSingleMail(["Subject: no addresses", "To: undisclosed-recipients:;"]);
+
+  assert.deepEqual(email.addresses, { from: [], to: [], cc: [], bcc: [], replyTo: [] });
+  assert.equal(email.from, "");
 });
 
 test("imap email in marks a message that was not ACKed in time as redelivered", async (t) => {

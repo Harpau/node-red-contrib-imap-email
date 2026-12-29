@@ -274,6 +274,8 @@
     <dd>Parsed text and HTML body. <code>html</code> is absent when the mail has no HTML part.</dd>
     <dt>msg.email.from / to / cc / bcc <span class="property-type">string</span></dt>
     <dd>Address headers as display text, for example <code>"Ada Example" &lt;ada@example.test&gt;</code>; several addresses are separated by commas. An empty string when the header is missing.</dd>
+    <dt>msg.email.addresses <span class="property-type">object</span></dt>
+    <dd>The same headers as lists: <code>from</code>, <code>to</code>, <code>cc</code>, <code>bcc</code> and <code>replyTo</code>, each an array of <code>{ name, address }</code>, for example <code>msg.email.addresses.from[0].address</code>. A list is empty when the header is missing; <code>name</code> or <code>address</code> is an empty string when an entry has none. Members of an address group also have <code>group</code>, the name of the group.</dd>
     <dt>msg.email.messageId <span class="property-type">string</span></dt>
     <dd><code>Message-ID</code> header, or an empty string.</dd>
     <dt>msg.email.date <span class="property-type">Date</span></dt>

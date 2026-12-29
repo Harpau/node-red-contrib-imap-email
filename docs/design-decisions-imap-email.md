@@ -502,7 +502,15 @@ Objekt ohne `Object`-Prototyp. Nutzer sollen `Object.hasOwn(...)` statt
 `constructor` und `prototype` werden unter neutralisierten, kollisionsfreien
 Namen ausgegeben, damit downstream kein Prototype-Pollution-Risiko entsteht.
 
-### 5.4 `msg.imap.ackAction`
+### 5.4 `msg.email.addresses`
+
+`msg.email.addresses` enthaelt `from`, `to`, `cc`, `bcc` und `replyTo` als Listen
+von `{ name, address }`; fehlt ein Header, ist die Liste leer. Mitglieder einer
+Adressgruppe tragen zusaetzlich den Gruppennamen in `group`. Die Listen
+entstehen im Parser-Worker. Die Textfelder `msg.email.from`, `to`, `cc` und
+`bcc` bleiben daneben unveraendert bestehen.
+
+### 5.5 `msg.imap.ackAction`
 
 Im Modus `set by msg.imap.ackAction` wird fest `msg.imap.ackAction` gelesen. Der
 Property-Pfad ist nicht konfigurierbar.
@@ -529,7 +537,7 @@ Flags fuer `flag`, `move` und `copy`. Die benannten Flag-Aktionen sind auf
 Das Objekt wird durch den internen Normalizer validiert. Eine externe
 JSON-Schema-Validierung ist nicht vorgesehen.
 
-### 5.4 `msg.imapAck`
+### 5.6 `msg.imapAck`
 
 Erfolg:
 

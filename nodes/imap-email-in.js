@@ -1216,6 +1216,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                 to: addressText(parsed.to),
                 cc: addressText(parsed.cc),
                 bcc: addressText(parsed.bcc),
+                addresses: parsed.addresses,
                 text: parsed.text || "",
                 html: parsed.html || undefined,
                 header: headersToObject(parsed.headers)

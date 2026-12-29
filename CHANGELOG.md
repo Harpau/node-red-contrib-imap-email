@@ -6,6 +6,10 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
 
 ### Added
 
+- `msg.email.addresses` of `imap email in` provides the address headers as lists
+  of `{ name, address }`: `from`, `to`, `cc`, `bcc` and `replyTo`. Members of an
+  address group also carry its name in `group`. The display texts in
+  `msg.email.from`, `to`, `cc` and `bcc` stay.
 - `msg.imap.delivery` of `imap email in` tells a repeated delivery from a first
   one. `redelivered` is `true` when the message was emitted before and not ACKed
   within `Retry after ms`, and `attempt` counts its deliveries, on output 1 and
