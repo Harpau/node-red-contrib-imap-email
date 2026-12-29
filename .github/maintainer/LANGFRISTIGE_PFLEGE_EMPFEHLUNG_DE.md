@@ -80,10 +80,9 @@ Entscheidung des Maintainers vermerkt. Die Freigaben gelten nicht fuer
 spaetere Veroeffentlichungen.
 
 Stand 29.12.2026: Version `1.2.0` (Fehlermeldungen mit Servertext, weitere
-Beispiele, neu gegliedertes README) ist ein unveroeffentlichter Kandidat auf
-`main` und im [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md)
-dokumentiert. Release-Commit, Tag, npm-Veroeffentlichung, GitHub-Release und
-Katalog-Refresh sind eigene Schritte.
+Beispiele, neu gegliedertes README) ist fuer die Veroeffentlichung vorbereitet
+und im [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) dokumentiert. Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene Schritte.
 
 ## 4. Pull-Request-Pruefung
 

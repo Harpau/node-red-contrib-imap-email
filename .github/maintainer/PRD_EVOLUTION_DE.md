@@ -16,8 +16,9 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.2`
 [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) und im
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 
-Stand 29.12.2026: Version `1.2.0` ist ein unveroeffentlichter Kandidat auf
-`main` (siehe Abschnitt 5). Nachweise stehen im
+Stand 29.12.2026: Version `1.2.0` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Nachweise
+stehen im
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md); die
 Veroeffentlichungsfreigabe ist offen.
 
@@ -165,7 +166,7 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
   [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
 
-### Kandidat 1.2.0 (unveroeffentlicht)
+### Vorbereitete Version 1.2.0 (unveroeffentlicht)
 
 - Fehler fuer einen vom Server abgelehnten Befehl enthalten die Antwort des
   Servers in Status, Ausgang 2 und ACK-Ergebnis; `msg.error` traegt
@@ -176,8 +177,8 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Servertext.
 - Hilfe mit vollstaendiger Nachrichtenbeschreibung, vier Beispiel-Flows,
   README fuer Erstnutzer, `CONTRIBUTING.md`.
-- Paket und Lockfile tragen `1.2.0`, der Changelog kein Datum; nicht getaggt,
-  nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
+- Paket und Lockfile tragen `1.2.0`, das Changelog das Datum 29.12.2026; nicht
+  getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
   [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
