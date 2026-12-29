@@ -297,3 +297,20 @@ test("github maintainer files describe the current imap email package", () => {
   const jobNames = [...jobsSection.matchAll(/^  ([a-z][a-z0-9_-]*):$/gm)].map((match) => match[1]);
   assert.deepEqual(jobNames, ["test", "integration", "required"], "a new CI job must also be added to the aggregate job's needs");
 });
+
+test("README has no in-page links, which lead nowhere on flows.nodered.org", () => {
+  const root = path.resolve(__dirname, "..");
+  const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+  const slugs = [...readme.matchAll(/^#+ (.+)$/gm)]
+    .map((match) => match[1].toLowerCase().replace(/[^\w\- ]/g, "").replace(/ /g, "-"));
+
+  // The Node-RED library renders headings without ids.
+  assert.deepEqual([...readme.matchAll(/\]\(#[^)]*\)/g)].map((match) => match[0]), []);
+
+  // Links to a section go to GitHub, which derives the id from the heading.
+  const sections = [...readme.matchAll(/\/blob\/main\/README\.md#([^)]+)\)/g)].map((match) => match[1]);
+  assert.ok(sections.length > 0);
+  for (const section of sections) {
+    assert.ok(slugs.includes(section), `README.md has no heading for #${section}`);
+  }
+});

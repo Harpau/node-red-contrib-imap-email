@@ -98,8 +98,8 @@ editor.
 
 Host, port, TLS, certificate verification and the credentials. Username,
 password and access token are stored as Node-RED credentials, not in the flow.
-See [Connection Security](#connection-security) for TLS, STARTTLS and the
-`Unencrypted` option.
+See [Connection Security](https://github.com/Harpau/node-red-contrib-imap-email/blob/main/README.md#connection-security)
+for TLS, STARTTLS and the `Unencrypted` option.
 
 ### imap email in
 
@@ -507,7 +507,7 @@ commonly surprises.
 | Symptom | What to check |
 | --- | --- |
 | Status `authentication failed` | Username, password or app password. Many providers reject the account password when two-step verification is on. |
-| `TLS connection error` right after disabling `TLS` | The server offers no `STARTTLS` on that port. Use port 993 with `TLS`, or see [Connection Security](#connection-security). |
+| `TLS connection error` right after disabling `TLS` | The server offers no `STARTTLS` on that port. Use port 993 with `TLS`, or see [Connection Security](https://github.com/Harpau/node-red-contrib-imap-email/blob/main/README.md#connection-security). |
 | `Command failed: NO ...` | The server rejected a command; the text after `NO` is the server's reason, for example a mailbox that does not exist or a quota that is exceeded. |
 | Nothing is emitted | The node only runs when triggered. Check the selection: with `Seen = Only without flag`, mail that was already read is skipped. |
 | The same mail arrives again | It was not ACKed within `Retry after ms`, or Node-RED restarted before the ACK. Duplicates are part of at-least-once delivery. |

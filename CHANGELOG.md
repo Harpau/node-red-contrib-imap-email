@@ -2,6 +2,13 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## Unreleased
+
+### Documentation
+
+- The README's links to its section on connection security also work on
+  flows.nodered.org, where headings are no link targets.
+
 ## 1.2.0 - 2026-12-29
 
 ### Changed
