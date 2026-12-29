@@ -1,7 +1,7 @@
 {
   "name": "@compeso/node-red-contrib-imap-email",
-  "version": "1.1.2",
-  "description": "Node-RED IMAP email nodes with externally triggered bounded cursor-window fetch, at-least-once ACK actions, diagnostics, timings, and comprehensive help documentation.",
+  "version": "1.2.0",
+  "description": "Node-RED nodes that read IMAP mailboxes reliably: bounded fetch for large mailboxes and at-least-once processing with explicit ACK actions (delete, move, copy, flag).",
   "license": "MIT",
   "author": "compeso",
   "homepage": "https://github.com/Harpau/node-red-contrib-imap-email#readme",

@@ -539,7 +539,7 @@ test("continues to use msg.imap.ackToken as the delivery contract", () => {
 
 test("ack runtime rejects legacy or incomplete ACK tokens before queueing", () => {
   const cases = [
-    ["missing token", { imap: { uid: 1, uidValidity: "uidv-1", mailbox: "INBOX" } }, /ackToken.*fehlt/i],
+    ["missing token", { imap: { uid: 1, uidValidity: "uidv-1", mailbox: "INBOX" } }, /ackToken.*missing/i],
     ["blank scope", {
       imap: {
         ackToken: {
@@ -554,7 +554,7 @@ test("ack runtime rejects legacy or incomplete ACK tokens before queueing", () =
           mailbox: "Archive"
         }
       }
-    }, /ackToken\.version.*ungueltig/i],
+    }, /ackToken\.version.*invalid/i],
     ["inflightKey alias", {
       imap: {
         ackToken: {
@@ -563,7 +563,7 @@ test("ack runtime rejects legacy or incomplete ACK tokens before queueing", () =
           inflightKey: expectedQueueKey("INBOX")
         }
       }
-    }, /ackToken\.queueKey.*fehlt/i]
+    }, /ackToken\.queueKey.*missing/i]
   ];
 
   for (const [label, msg, expectedError] of cases) {
@@ -630,9 +630,9 @@ test("ack runtime validates explicit token account scope before queueing", () =>
     ["host", () => inputToken(1, { host: "imap.other.test" }), /host/i],
     ["host", () => inputToken(1, { host: "IMAP.EXAMPLE.TEST" }), null],
     ["port", () => inputToken(1, { port: 994 }), /port/i],
-    ["port", () => ({ ...inputToken(1), port: "993.9" }), /port.*(invalid|ungueltig)/i],
+    ["port", () => ({ ...inputToken(1), port: "993.9" }), /port.*invalid/i],
     ["secure", () => inputToken(1, { secure: false }), /secure/i],
-    ["secure", () => ({ ...inputToken(1), secure: "typo" }), /secure.*(invalid|ungueltig)/i],
+    ["secure", () => ({ ...inputToken(1), secure: "typo" }), /secure.*invalid/i],
     ["user", () => inputToken(1, { user: "User@example.test" }), /user/i],
     ["queueKey", () => inputToken(1, { queueKey: "other-queue" }), /queueKey/i]
   ];
@@ -2524,4 +2524,47 @@ test("imap email ack rejects a config node that is not an imap email account", a
   assert.deepEqual(statuses, [{ fill: "red", shape: "ring", text: "invalid account" }]);
   assert.deepEqual(errors, ["Configured account is not an imap email account"]);
   assert.equal(handlers.input, undefined);
+});
+
+test("ack runtime reports the server's answer for a rejected action", async () => {
+  const token = inputToken(1);
+  registry.clearQueue(token.queueKey);
+  registry.markInflight(token.queueKey, token, { now: 1000 });
+  const warnings = [];
+  const { node, handlers } = createAckNode({
+    actionMode: "delete",
+    batchSize: 100,
+    flushMs: 60000,
+    diagnostics: "off"
+  }, () => ({
+    capabilities: imapCaps("UIDPLUS"),
+    mailbox: { uidValidity: "uidv-1" },
+    async connect() {},
+    async getMailboxLock() {
+      return { release() {} };
+    },
+    async messageDelete() {
+      throw Object.assign(new Error("Command failed"), {
+        responseStatus: "NO",
+        responseText: "[NOPERM] Permission denied"
+      });
+    },
+    async logout() {}
+  }));
+  node.warn = (message) => warnings.push(message);
+
+  const result = enqueueInput(handlers, {
+    imap: { ackToken: token }
+  });
+  if (node.timer) {
+    clearTimeout(node.timer);
+    node.timer = null;
+  }
+  await node.flush();
+
+  assert.equal(result.outputs.length, 1);
+  assert.equal(result.outputs[0][1].imapAck.ok, false);
+  assert.equal(result.outputs[0][1].imapAck.error, "Command failed: NO [NOPERM] Permission denied");
+  assert.equal(warnings.some((message) => message.includes("NO [NOPERM] Permission denied")), true);
+  registry.clearQueue(token.queueKey);
 });

@@ -2,6 +2,54 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## 1.2.0 - Unpublished release candidate
+
+Package and lockfile version: `1.2.0`. This compatible feature release is being
+prepared as a local candidate and has not been published. No release date is
+assigned. External provider testing, the release records and publication
+approval remain pending; the entries below do not certify release readiness.
+The latest published version remains `1.1.2`.
+
+### Changed
+
+- An error for a command the server rejected now includes the server's answer.
+  Node status, warnings, `msg.error.message` on output 2 of `imap email in`,
+  the `error` field of its stats and `msg.imapAck.error` read, for example,
+  `Command failed: NO Mailbox doesn't exist` instead of `Command failed`.
+  `msg.error` additionally carries `responseStatus`, `responseText` and
+  `serverResponseCode`. Server text is kept on one line and limited to 200
+  characters, 80 in the node status. A rejected login is reported as
+  `Authentication failed` without server text. A flow that compares the text
+  with `Command failed` exactly has to match the beginning instead; error codes
+  are unchanged.
+- The errors for a missing or invalid ACK token are English, for example
+  `msg.imap.ackToken is missing` and `msg.imap.ackToken.signature is invalid`.
+  They were German.
+
+### Fixed
+
+- `move` and `copy` no longer fail for an existing target folder on a server
+  that rejects the `CREATE` without the `ALREADYEXISTS` response code. The
+  rejection was only recognized by that code or by the error message, not by
+  the server's text.
+
+### Documentation
+
+- The help of `imap email in` lists every field of the mail on output 1,
+  describes the error message on output 2 with its error codes and when it
+  carries an ACK token, and explains how to trigger the node. The help of
+  `imap email ack` documents the format of `msg.imap.ackAction`. The help
+  texts mention folder delimiters, the `STARTTLS` port, app passwords and that
+  mail content is untrusted.
+- The README starts with what the package is for, installation through the
+  palette manager and a quick start, followed by a message reference, provider
+  notes and troubleshooting. Its links work outside GitHub. Development
+  instructions moved to `CONTRIBUTING.md`.
+- Three more example flows: delete after processing, move with an error folder
+  for mail that failed or could not be parsed, and an ACK action chosen per
+  message. The basic example is English and its debug nodes no longer print
+  the whole message with the ACK token.
+
 ## 1.1.2 - 2026-12-28
 
 ### Security

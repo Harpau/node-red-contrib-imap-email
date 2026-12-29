@@ -6,6 +6,18 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
+Stand 28.12.2026, in Arbeit: Version `1.2.0` ist ein unveröffentlichter
+Kandidat; npm `latest` bleibt `1.1.2`. Inhalt: Fehlermeldungen mit der Antwort
+des Servers (`msg.error.responseStatus`, `responseText`,
+`serverResponseCode`), englische Token-Fehler, eine Korrektur für bereits
+vorhandene Zielordner bei `move` und `copy`, ergänzte Hilfetexte, drei weitere
+Beispiel-Flows und ein für Erstnutzer neu gegliedertes README mit
+`CONTRIBUTING.md`. Paket, Lockfile und CHANGELOG tragen `1.2.0` ohne
+Release-Datum. Ein RC-Prüfprotokoll und ein Abschnitt in `docs/RELEASE_DE.md`
+fehlen noch. Provider-Abnahme, Tag, npm-Veröffentlichung, GitHub-Release und
+Katalog-Refresh brauchen eigene Freigaben; die Freigaben für 1.1.2 gelten
+nicht für 1.2.0.
+
 Stand 28.12.2026: Version `1.1.2` ist auf npm als `latest` veröffentlicht,
 Tag `v1.1.2` und GitHub-Release sind öffentlich, die Installation aus der
 Registry ist geprüft. Inhalt: Mail-Parsing in einem Worker-Thread mit Zeit-,
@@ -176,6 +188,7 @@ Konfigurierbare Flags:
 - Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1 und 1.1.2 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht).
+- Version 1.2.0 ist ein unveröffentlichter Kandidat: Fehlermeldungen mit Servertext, weitere Beispiele, neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
 
 ## package.json-Regeln
 
@@ -274,4 +287,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1 und 1.1.2 erlauben keine weiteren Veröffentlichungen.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1 und 1.1.2 erlauben keine weiteren Veröffentlichungen, auch nicht für den Kandidaten 1.2.0.

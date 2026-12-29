@@ -3547,3 +3547,72 @@ test("imap email in rejects a config node that is not an imap email account", ()
   assert.equal(handlers.input, undefined);
   assert.equal(node.queueKey, undefined);
 });
+
+test("imap email in reports the server's answer for a rejected command", async () => {
+  const err = Object.assign(new Error("Command failed"), {
+    responseStatus: "NO",
+    responseText: "Mailbox doesn't exist: Archive"
+  });
+  const { node, statuses, errors } = createCursorTestNode({
+    frontWindowSize: 1,
+    batchSize: 1
+  }, [
+    {
+      exists: 1,
+      uidValidity: "uidv-server-text",
+      front: [{ uid: 44, flags: [], size: 100 }],
+      fetchOne() {
+        throw err;
+      }
+    }
+  ]);
+  const outputs = [];
+
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+
+  const described = "Command failed: NO Mailbox doesn't exist: Archive";
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0].message, described);
+  assert.equal(errors[0].cause, err);
+  assert.equal(statuses[statuses.length - 1].fill, "red");
+  assert.equal(statuses[statuses.length - 1].text, described);
+
+  const errorOutput = outputs.find((output) => output && output[1]);
+  assert.equal(errorOutput[1].error.message, described);
+  assert.equal(errorOutput[1].error.responseStatus, "NO");
+  assert.equal(errorOutput[1].error.responseText, "Mailbox doesn't exist: Archive");
+  assert.equal(collectStats(outputs)[0].error, described);
+});
+
+test("imap email in withholds server text for an authentication failure", async () => {
+  const err = Object.assign(new Error("Command failed"), {
+    authenticationFailed: true,
+    serverResponseCode: "AUTHENTICATIONFAILED",
+    responseStatus: "NO",
+    responseText: "Invalid credentials for secret-user"
+  });
+  const { node, statuses, errors } = createCursorTestNode({
+    frontWindowSize: 1,
+    batchSize: 1
+  }, [
+    {
+      exists: 1,
+      uidValidity: "uidv-auth-text",
+      front: [{ uid: 44, flags: [], size: 100 }],
+      fetchOne() {
+        throw err;
+      }
+    }
+  ]);
+  const outputs = [];
+
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+
+  const errorOutput = outputs.find((output) => output && output[1]);
+  assert.equal(errors[0].message, "Authentication failed (AUTHENTICATIONFAILED)");
+  assert.equal(statuses[statuses.length - 1].text, "Authentication failed (AUTHENTICATIONFAILED)");
+  assert.equal(errorOutput[1].error.message, "Authentication failed (AUTHENTICATIONFAILED)");
+  assert.equal(errorOutput[1].error.authenticationFailed, true);
+  assert.equal(errorOutput[1].error.responseText, undefined);
+  assert.equal(JSON.stringify([statuses, errorOutput[1].error.message, collectStats(outputs)]).includes("secret-user"), false);
+});
