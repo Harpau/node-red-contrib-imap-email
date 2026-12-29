@@ -4,6 +4,14 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
 
 ## Unreleased
 
+### Added
+
+- `msg.imap.delivery` of `imap email in` tells a repeated delivery from a first
+  one. `redelivered` is `true` when the message was emitted before and not ACKed
+  within `Retry after ms`, and `attempt` counts its deliveries, on output 1 and
+  for single messages on output 2. The count is kept in memory only and starts
+  over after a restart. The ACK token is unchanged.
+
 ### Documentation
 
 - The README's links to its section on connection security also work on

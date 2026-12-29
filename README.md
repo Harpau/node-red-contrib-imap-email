@@ -191,7 +191,8 @@ msg.imap.size                RFC822 size in bytes
 msg.imap.flags               for example ["\\Seen", "\\Flagged"]
 msg.imap.flagState           { deleted: false, seen: true, answered: false, flagged: true }
 msg.imap.ackToken            opaque token for imap email ack; pass it on unchanged
-msg.imap.delivery            { mode: "at-least-once", duplicatePossible: true }
+msg.imap.delivery            { mode: "at-least-once", duplicatePossible: true,
+                               redelivered: false, attempt: 1 }
 ```
 
 `msg.email.header` is a JSON-serializable object without an `Object` prototype.
@@ -291,6 +292,24 @@ Exactly once         = not guaranteed
 ```
 
 The inflight registry is volatile process memory. If Node-RED restarts after a message was emitted but before it was ACKed, the message remains in the mailbox and may be emitted again.
+
+A message that was not ACKed within `Retry after ms` is emitted again with a new
+token. `msg.imap.delivery` tells the two apart: `redelivered` is `true` and
+`attempt` counts the deliveries of the message, starting at 1. Use it, for
+example, to move a message to an error folder after the third attempt:
+
+```js
+if (msg.imap.delivery.attempt > 3) {
+  return [null, msg];   // second output: imap email ack with an error folder
+}
+return [msg, null];
+```
+
+The count includes deliveries on output 2 and deliveries whose ACK failed. A
+successful ACK ends it. `redelivered: false` is no proof of a first delivery:
+the count is kept in memory only, so it starts over when Node-RED restarts, and
+it is dropped for a message that does not come back within 7 days.
+`duplicatePossible` therefore stays `true`.
 
 Completion guards for successfully ACKed inflight generations are also kept
 only in process memory and are bounded by a per-queue TTL and hard cap. After

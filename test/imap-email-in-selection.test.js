@@ -645,7 +645,9 @@ test("imap email in successful output contract stays stable", async () => {
   assert.equal(msg.imap.size, Buffer.byteLength(source));
   assert.deepEqual(msg.imap.delivery, {
     mode: "at-least-once",
-    duplicatePossible: true
+    duplicatePossible: true,
+    redelivered: false,
+    attempt: 1
   });
   assert.equal(msg.imap.ackToken.version, 2);
   assert.equal(msg.imap.ackToken.queueKey, node.queueKey);
@@ -654,6 +656,42 @@ test("imap email in successful output contract stays stable", async () => {
   const stats = collectStats(outputs)[0];
   assert.equal(stats.emitted, 1);
   assert.equal(stats.parseErrors, 0);
+});
+
+test("imap email in marks a message that was not ACKed in time as redelivered", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-29T10:00:00Z") });
+  const good = createMessage(1, "Good");
+  const tooLarge = { ...createMessage(2, "Too large"), size: 5000 };
+  const mailbox = { exists: 2, uidValidity: "uidv-redelivery", front: [good, tooLarge], messages: [good, tooLarge] };
+  const { node } = createCursorTestNode({ retryAfterMs: 60000, maxMessageBytes: 1000 }, [mailbox]);
+
+  async function deliveries() {
+    const outputs = [];
+    await node.runFetchCycle({}, (output) => outputs.push(output));
+    return {
+      mail: outputs.filter((output) => output[0]).map((output) => output[0].imap),
+      error: outputs.filter((output) => output[1]).map((output) => output[1].imap)
+    };
+  }
+
+  const first = await deliveries();
+  const firstDelivery = { mode: "at-least-once", duplicatePossible: true, redelivered: false, attempt: 1 };
+  assert.deepEqual(first.mail.map((imap) => imap.delivery), [firstDelivery]);
+  assert.deepEqual(first.error.map((imap) => imap.delivery), [firstDelivery]);
+
+  t.mock.timers.tick(59000);
+  const early = await deliveries();
+  assert.deepEqual([early.mail.length, early.error.length], [0, 0]);
+
+  for (const attempt of [2, 3]) {
+    t.mock.timers.tick(60000);
+    const again = await deliveries();
+    const redelivery = { ...firstDelivery, redelivered: true, attempt };
+    assert.deepEqual(again.mail.map((imap) => imap.delivery), [redelivery]);
+    assert.deepEqual(again.error.map((imap) => imap.delivery), [redelivery]);
+    assert.notEqual(again.mail[0].ackToken.nonce, first.mail[0].ackToken.nonce, "every delivery has its own token");
+    assert.deepEqual(Object.keys(again.mail[0].ackToken), Object.keys(first.mail[0].ackToken));
+  }
 });
 
 test("imap email in reads one bounded cursor window per trigger when scanTimeLimitMs is zero", async () => {

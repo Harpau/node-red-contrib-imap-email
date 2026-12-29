@@ -247,3 +247,74 @@ test("runtime registry clearQueue removes completion guards", () => {
   assert.notEqual(registry.markInflight(key, oldToken, { now: 3000 }), null);
   assert.equal(registry.matchesAckToken(key, oldToken), true);
 });
+
+const T0 = Date.parse("2026-12-29T10:00:00Z");
+
+test("runtime registry counts deliveries across an expired inflight entry", () => {
+  const key = registry.makeQueueKey({ accountId: "a", host: "h", user: "u", mailbox: "INBOX" });
+  registry.clearQueue(key);
+
+  const first = registry.markInflight(key, identityToken(key, 1, T0 + 1000), { now: T0 + 1000, retryAfterMs: 5000 });
+  assert.equal(first.attempts, 1);
+
+  // The next fetch cycle drops the expired entry before it reads the message again.
+  assert.equal(registry.pruneExpiredInflight(key, 5000, T0 + 7000), 1);
+  assert.equal(registry.countAllInflight(key), 0);
+  const second = registry.markInflight(key, identityToken(key, 1, T0 + 7000), { now: T0 + 7000, retryAfterMs: 5000 });
+  assert.equal(second.attempts, 2);
+  assert.equal(second.firstSentAt, T0 + 1000);
+
+  // An entry that expired within the cycle is still there when it is marked again.
+  const third = registry.markInflight(key, identityToken(key, 1, T0 + 13000), { now: T0 + 13000, retryAfterMs: 5000 });
+  assert.equal(third.attempts, 3);
+
+  const other = registry.markInflight(key, identityToken(key, 2, T0 + 13000), { now: T0 + 13000, retryAfterMs: 5000 });
+  assert.equal(other.attempts, 1, "another message must not inherit the count");
+  const otherGeneration = registry.markInflight(key, identityToken(key, 1, T0 + 13000, { uidValidity: "v2" }), {
+    now: T0 + 13000,
+    retryAfterMs: 5000
+  });
+  assert.equal(otherGeneration.attempts, 1, "the same UID after a UIDVALIDITY change is another message");
+});
+
+test("runtime registry keeps the delivery count after a failed ACK and drops it after a successful one", () => {
+  const key = registry.makeQueueKey({ accountId: "a", host: "h", user: "u", mailbox: "INBOX" });
+  registry.clearQueue(key);
+
+  const failed = identityToken(key, 1, T0 + 1000);
+  registry.markInflight(key, failed, { now: T0 + 1000, retryAfterMs: 5000 });
+  assert.notEqual(registry.claimAckToken(key, failed, T0 + 2000), null);
+  assert.equal(registry.releaseAckToken(key, failed), true);
+  registry.pruneExpiredInflight(key, 5000, T0 + 7000);
+
+  const succeeded = identityToken(key, 1, T0 + 7000);
+  assert.equal(registry.markInflight(key, succeeded, { now: T0 + 7000, retryAfterMs: 5000 }).attempts, 2);
+  assert.notEqual(registry.claimAckToken(key, succeeded, T0 + 8000), null);
+  assert.equal(registry.completeAckToken(key, succeeded, T0 + 8000), true);
+
+  const later = registry.markInflight(key, identityToken(key, 1, T0 + 9000), { now: T0 + 9000, retryAfterMs: 5000 });
+  assert.equal(later.attempts, 1, "a completed message starts over");
+});
+
+test("runtime registry forgets expired deliveries after a time, at a cap and with the queue", () => {
+  const key = registry.makeQueueKey({ accountId: "a", host: "h", user: "u", mailbox: "INBOX" });
+  const deliver = (uid, now) => registry.markInflight(key, identityToken(key, uid, now), { now, retryAfterMs: 5000 });
+  registry.clearQueue(key);
+
+  deliver(1, T0 + 1000);
+  registry.pruneExpiredInflight(key, 5000, T0 + 6000);
+  assert.equal(deliver(1, T0 + 6000 + registry.EXPIRED_DELIVERY_TTL_MS).attempts, 1);
+
+  registry.clearQueue(key);
+  const max = registry.MAX_EXPIRED_DELIVERIES_PER_QUEUE;
+  for (let uid = 1; uid <= max + 1; uid += 1) {
+    deliver(uid, T0 + 1000);
+  }
+  assert.equal(registry.pruneExpiredInflight(key, 5000, T0 + 6000), max + 1);
+  assert.equal(deliver(1, T0 + 6000).attempts, 1, "the oldest record beyond the cap is dropped");
+  assert.equal(deliver(2, T0 + 6000).attempts, 2);
+
+  registry.clearQueue(key);
+  assert.equal(deliver(3, T0 + 6000).attempts, 1);
+  registry.clearQueue(key);
+});

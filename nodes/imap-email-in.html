@@ -235,7 +235,7 @@
     <dt>Max inflight <span class="property-type">number</span></dt>
     <dd>Maximum number of emitted but not-yet-ACKed messages kept active in memory.</dd>
     <dt>Retry after ms <span class="property-type">number</span></dt>
-    <dd>Time after which an un-ACKed inflight message may be emitted again.</dd>
+    <dd>Time after which an un-ACKed inflight message may be emitted again. The repeat is marked in <code>msg.imap.delivery</code>.</dd>
     <dt>Scan time ms <span class="property-type">number</span></dt>
     <dd>Soft time budget for the initial <code>cursor-window</code> phase. The node checks the limit after each fully read window. <code>0</code> reads exactly one cursor window.</dd>
     <dt>UIDs/command <span class="property-type">number</span></dt>
@@ -295,7 +295,7 @@
     <dt>msg.imap.flagState <span class="property-type">object</span></dt>
     <dd>Convenience booleans for <code>deleted</code>, <code>seen</code>, <code>answered</code> and <code>flagged</code>.</dd>
     <dt>msg.imap.delivery <span class="property-type">object</span></dt>
-    <dd><code>{ mode: "at-least-once", duplicatePossible: true }</code>.</dd>
+    <dd><code>mode</code> is always <code>"at-least-once"</code> and <code>duplicatePossible</code> always <code>true</code>. <code>redelivered</code> is <code>true</code> when the message was emitted before and not ACKed within <b>Retry after ms</b>; <code>attempt</code> counts its deliveries on output 1 and 2, starting at 1. The count is kept in memory only: after a restart of Node-RED it starts over, so <code>redelivered: false</code> does not prove a first delivery.</dd>
   </dl>
   <p>Everything in <code>msg.payload</code>, <code>msg.topic</code>, <code>msg.email</code> and <code>msg.raw</code> comes from the sender and is untrusted. Do not show <code>msg.email.html</code> in a dashboard or web page without sanitizing it, do not use attachment file names as file paths, and do not trust address or header values for decisions that matter.</p>
 
