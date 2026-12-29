@@ -10,17 +10,18 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.1`
 Die jeweilige Freigabe gilt nur fuer den jeweiligen Release.
 
 Stand 28.12.2026: Release `1.1.2` ist abgeschlossen. PR #30 ist gemergt,
-Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
+Tag und GitHub-Release sind oeffentlich, npm `latest` zeigte `1.1.2` und die
 Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.1.2`
 (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md) und im
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md).
 
-Stand 29.12.2026: Version `1.2.0` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Nachweise
-stehen im
-[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md); die
-Veroeffentlichungsfreigabe ist offen.
+Stand 29.12.2026: Release `1.2.0` ist abgeschlossen. PR #36 ist gemergt,
+Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.2.0` und die
+Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.2.0`
+(siehe Abschnitt 5). Nachweise stehen im
+[Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) und im
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md).
 
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
@@ -166,7 +167,7 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
   [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
 
-### Vorbereitete Version 1.2.0 (unveroeffentlicht)
+### Release 1.2.0
 
 - Fehler fuer einen vom Server abgelehnten Befehl enthalten die Antwort des
   Servers in Status, Ausgang 2 und ACK-Ergebnis; `msg.error` traegt
@@ -177,9 +178,9 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Servertext.
 - Hilfe mit vollstaendiger Nachrichtenbeschreibung, vier Beispiel-Flows,
   README fuer Erstnutzer, `CONTRIBUTING.md`.
-- Paket und Lockfile tragen `1.2.0`, das Changelog das Datum 29.12.2026; nicht
-  getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
-  [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md).
+- Am 29.12.2026 als `1.2.0` veroeffentlicht; der Katalog zeigt `1.2.0`.
+  Nachweise im [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) und im
+  [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 

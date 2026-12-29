@@ -13,7 +13,7 @@ Freigaben gelten ausschliesslich fuer den jeweiligen Release.
 
 Stand 28.12.2026: Release `1.1.2` ist abgeschlossen. PR #30 ist gemergt,
 `v1.1.2` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
-zeigt `1.1.2` und die Installation aus der Registry ist geprueft. Enthalten
+zeigte `1.1.2` und die Installation aus der Registry ist geprueft. Enthalten
 sind das Mail-Parsing in einem Worker-Thread mit Zeit-, Heap- und Startgrenze,
 die Standardgrenze von 50 MB fuer die Nachrichtengroesse, die STARTTLS-Pflicht
 fuer Accounts ohne TLS und die Laufzeitanforderung Mailparser `^3.15.11`. Der
@@ -23,16 +23,19 @@ CI, Tests und Veroeffentlichung zu; das
 Upgrade-Test und Provider-Abnahme (ACK `copy` und `move` nicht geprueft). Der
 Node-RED-Katalog zeigt nach dem Refresh `1.1.2`.
 
-Stand 29.12.2026: Version `1.2.0` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.1.2`. Sie
+Stand 29.12.2026: Release `1.2.0` ist abgeschlossen. PR #36 ist gemergt,
+`v1.2.0` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
+zeigt `1.2.0` und die Installation aus der Registry ist geprueft. Er
 bringt Fehlermeldungen mit
 der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer bereits
 vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte, drei
-weitere Beispiel-Flows und ein neu gegliedertes README. Paket, Lockfile und
-Changelog tragen `1.2.0` mit Datum 29.12.2026. Nachweise, Testpaket und der
-Test des Maintainers stehen im
-[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+weitere Beispiel-Flows und ein neu gegliedertes README. Der zentrale
+[Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) ordnet Commit, Tarball, CI,
+Tests und Veroeffentlichung zu; das
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) enthaelt lokale
+Nachweise, Testpaket und den Test des Maintainers (ACK `copy`, `flag` und
+`delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigt
+`1.2.0`.
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
@@ -65,9 +68,9 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
-Vorbereitet:   1.2.0, unveroeffentlicht (Nachweise: VALIDATION_1_2_0_RC_DE.md)
-Release:       1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
-Vorherige:     1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
+Release:       1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
+Vorherige:     1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
+               1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
                1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)
 ```
 
@@ -244,6 +247,13 @@ STARTTLS, und Mailparser wird ab `^3.15.11` verlangt. Die Mindestversionen
 bleiben. Nachweise stehen im
 [RC-Pruefprotokoll 1.1.2](VALIDATION_1_1_2_RC_DE.md) und im
 [Release-Nachweis 1.1.2](RELEASE_1_1_2_DE.md).
+Der Release `1.2.0` vom 29.12.2026 aendert die Laufzeit nur in der
+Fehleraufbereitung: Fehler fuer einen abgelehnten Befehl tragen die Antwort
+des Servers und werden dadurch laenger, die Fehlercodes bleiben; ein
+vorhandener Zielordner wird auch ueber den Servertext erkannt. Einstellungen,
+Laufzeitanforderungen und Mindestversionen bleiben. Nachweise stehen im
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) und im
+[Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,

@@ -68,7 +68,7 @@ vom 28.12.2026 sind im Quellrepository dokumentiert:
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.1.2` ist abgeschlossen: PR #30 ist gemergt, `v1.1.2` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.1.2` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.1.2` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom provider-geprueften Testpaket nur in der Versionsnummer und zwei
 Datumszeilen; die automatischen Pruefungen wurden fuer ihn wiederholt. Der
@@ -96,12 +96,19 @@ vergleicht, muss den Anfang pruefen; die Fehlercodes sind unveraendert.
 Die lokale Abnahme, die GitHub-CI und der Test des Maintainers vom 29.12.2026
 mit dem Testpaket `1.2.0-rc.1` sind im Quellrepository dokumentiert:
 
-- `.github/maintainer/VALIDATION_1_2_0_RC_DE.md`
+- `.github/maintainer/VALIDATION_1_2_0_RC_DE.md`: lokale Pruefungen,
+  CI-Laeufe, Testpaket `1.2.0-rc.1` und Test des Maintainers.
+- `.github/maintainer/RELEASE_1_2_0_DE.md`: finaler Release-Stand, Tarball und
+  tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
-nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
-keine erfolgreiche npm-Veroeffentlichung. Die Freigaben der Releases `1.1.0`,
-`1.1.1` und `1.1.2` gelten dafuer nicht.
+Release `1.2.0` ist abgeschlossen: PR #36 ist gemergt, `v1.2.0` und der
+GitHub-Release sind oeffentlich, npm `latest` zeigt `1.2.0` und die
+Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
+sich vom getesteten Testpaket in der Versionsnummer, der Changelog-Ueberschrift
+und diesem Abschnitt der Checkliste; die automatischen Pruefungen wurden fuer
+ihn wiederholt. Der Node-RED-Katalog zeigt `1.2.0`. Die ausdrueckliche
+menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
+Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
 ## 1. Stand und Voraussetzungen
 

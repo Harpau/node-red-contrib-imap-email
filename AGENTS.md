@@ -6,27 +6,27 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 29.12.2026: Version `1.2.0` ist für die Veröffentlichung vorbereitet,
-aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.1.2`.
-Inhalt: Fehlermeldungen mit der Antwort
+Stand 29.12.2026: Version `1.2.0` ist auf npm als `latest` veröffentlicht,
+Tag `v1.2.0` und GitHub-Release sind öffentlich, die Installation aus der
+Registry ist geprüft. Inhalt: Fehlermeldungen mit der Antwort
 des Servers (`msg.error.responseStatus`, `responseText`,
 `serverResponseCode`), englische Token-Fehler, eine Korrektur für bereits
 vorhandene Zielordner bei `move` und `copy`, ergänzte Hilfetexte, drei weitere
 Beispiel-Flows und ein für Erstnutzer neu gegliedertes README mit
-`CONTRIBUTING.md`. Paket, Lockfile und CHANGELOG tragen `1.2.0` mit Datum
-29.12.2026. Nachweise, Tarball-Prüfsummen, das Testpaket `1.2.0-rc.1` und
-der Test des Maintainers vom 29.12.2026 stehen im
+`CONTRIBUTING.md`; Laufzeitanforderungen und Mindestversionen wie 1.1.2. Alle
+Zuordnungen stehen im
+[Release-Nachweis 1.2.0](.github/maintainer/RELEASE_1_2_0_DE.md). Der Test des
+Maintainers mit dem Testpaket `1.2.0-rc.1` steht im
 [RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md):
 Upgrade, Fehlertext, `move` in einen vorhandenen Ordner, Beispiele und Hilfe
-erfolgreich. Wird an einem anderen Tag veröffentlicht, sind das Datum im
-CHANGELOG und in `docs/RELEASE_DE.md` anzupassen. Tag, npm-Veröffentlichung,
-GitHub-Release und
-Katalog-Refresh brauchen eigene Freigaben; die Freigaben für 1.1.2 gelten
-nicht für 1.2.0.
+erfolgreich; ACK `copy`, `flag` und `delete` mit dieser Version nicht geprüft.
+Der Node-RED-Katalog zeigt `1.2.0`; der Release ist abgeschlossen. Offen ist
+der Dependabot-PR #34 zur ImapFlow-Untergrenze. Die Freigaben für 1.2.0 gelten
+nicht für spätere Releases.
 
-Stand 28.12.2026: Version `1.1.2` ist auf npm als `latest` veröffentlicht,
-Tag `v1.1.2` und GitHub-Release sind öffentlich, die Installation aus der
-Registry ist geprüft. Inhalt: Mail-Parsing in einem Worker-Thread mit Zeit-,
+Stand 28.12.2026: Version `1.1.2` wurde auf npm veröffentlicht (damals
+`latest`), Tag `v1.1.2` und GitHub-Release sind öffentlich, die Installation
+aus der Registry ist geprüft. Inhalt: Mail-Parsing in einem Worker-Thread mit Zeit-,
 Heap- und Startgrenze, Standardgrenze 50 MB für die Nachrichtengröße neuer
 Input-Nodes, STARTTLS-Pflicht für Accounts ohne TLS mit der neuen Option
 `Unencrypted` und Laufzeitanforderung Mailparser `^3.15.11` wegen der
@@ -54,9 +54,11 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
-- [RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md): Nachweise
-  des vorbereiteten Stands 1.2.0, Testpaket, Test des Maintainers und offene
-  Release-Voraussetzungen.
+- [Release-Nachweis 1.2.0](.github/maintainer/RELEASE_1_2_0_DE.md): verbindliche
+  Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
+  Registry-Installation, GitHub-Release und Katalog.
+- [RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md): lokale
+  Nachweise, Testpaket `1.2.0-rc.1` und Test des Maintainers.
 - [Release-Nachweis 1.1.2](.github/maintainer/RELEASE_1_1_2_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog-Refresh.
@@ -194,10 +196,10 @@ Konfigurierbare Flags:
 - Neue Laufzeit- oder Node-RED-Anforderungen nur nach Begründung einführen.
 - Die Entwicklungsfassung begann mit Version 0.1.0.
 - Version 0.2.0 dokumentiert die Pre-1.0-Kompatibilitätsumstellung auf Node.js >=22.0.0 und Node-RED >=4.0.0.
-- Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1 und 1.1.2 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
+- Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1, 1.1.2 und 1.2.0 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht).
-- Version 1.2.0 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Fehlermeldungen mit Servertext, weitere Beispiele, neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
+- Version 1.2.0 (29.12.2026) bringt Fehlermeldungen mit Servertext, weitere Beispiele und ein neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
 
 ## package.json-Regeln
 
@@ -296,4 +298,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1 und 1.1.2 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.2.0.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2 und 1.2.0 erlauben keine weiteren Veröffentlichungen.
