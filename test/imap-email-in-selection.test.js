@@ -658,6 +658,31 @@ test("imap email in successful output contract stays stable", async () => {
   assert.equal(stats.parseErrors, 0);
 });
 
+async function readSingleMail(headers) {
+  const source = [...headers, "", "Body"].join("\r\n");
+  const message = { ...createMessage(1), source, size: Buffer.byteLength(source) };
+  const { node } = createCursorTestNode({}, [
+    { exists: 1, uidValidity: "uidv-headers", front: [message], messages: [message] }
+  ]);
+  const outputs = [];
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+  const mail = outputs.find((output) => output[0]);
+  assert.ok(mail, "expected one success output");
+  return mail[0].email;
+}
+
+test("imap email in joins repeated address headers instead of dropping them", async () => {
+  const email = await readSingleMail([
+    "From: sender@example.test",
+    "To: first@example.test",
+    "To: \"Second\" <second@example.test>"
+  ]);
+
+  assert.equal(email.from, "sender@example.test");
+  assert.equal(email.to, 'first@example.test, "Second" <second@example.test>');
+  assert.equal(email.cc, "");
+});
+
 test("imap email in marks a message that was not ACKed in time as redelivered", async (t) => {
   t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-29T10:00:00Z") });
   const good = createMessage(1, "Good");

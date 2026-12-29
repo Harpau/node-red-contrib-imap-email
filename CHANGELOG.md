@@ -12,6 +12,11 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   for single messages on output 2. The count is kept in memory only and starts
   over after a restart. The ACK token is unchanged.
 
+### Fixed
+
+- `msg.email.to`, `cc` and `bcc` contain all addresses of a message that repeats
+  the header. The field was `undefined` for such a message.
+
 ### Documentation
 
 - The README's links to its section on connection security also work on

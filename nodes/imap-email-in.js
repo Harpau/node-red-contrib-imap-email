@@ -40,6 +40,12 @@ const DEFAULT_MAX_MESSAGE_BYTES = 50 * 1024 * 1024;
 const DEFAULT_SCAN_TIME_LIMIT_MS = 10000;
 const DEFAULT_CLOSE_TIMEOUT_MS = 10000;
 
+// The address headers as display text. The parser returns a list when a message
+// repeats a header such as To, which RFC 5322 forbids but real mail contains.
+function addressText(header) {
+  return [].concat(header || []).map((part) => part.text).filter(Boolean).join(", ");
+}
+
 // Node-RED calls this with RED only. The second argument lets tests replace
 // the parser host.
 module.exports = function registerImapEmailIn(RED, internals = {}) {
@@ -1206,10 +1212,10 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                 topic: parsed.subject || "",
                 messageId: parsed.messageId || "",
                 date: parsed.date || imapMessage.internalDate,
-                from: parsed.from ? parsed.from.text : "",
-                to: parsed.to ? parsed.to.text : "",
-                cc: parsed.cc ? parsed.cc.text : "",
-                bcc: parsed.bcc ? parsed.bcc.text : "",
+                from: addressText(parsed.from),
+                to: addressText(parsed.to),
+                cc: addressText(parsed.cc),
+                bcc: addressText(parsed.bcc),
                 text: parsed.text || "",
                 html: parsed.html || undefined,
                 header: headersToObject(parsed.headers)
