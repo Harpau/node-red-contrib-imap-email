@@ -6,16 +6,19 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 29.12.2026, in Arbeit: Version `1.3.0` ist ein unveröffentlichter
-Kandidat; npm `latest` bleibt `1.2.0`. Inhalt: Kennzeichen für erneut
+Stand 30.12.2026, in Arbeit: Version `1.3.0` ist ein unveröffentlichter
+Kandidat (PR #38); npm `latest` bleibt `1.2.0`. Inhalt: Kennzeichen für erneut
 ausgegebene Nachrichten (`msg.imap.delivery.redelivered`, `attempt`),
 strukturierte Adressen (`msg.email.addresses`), gegliederte Editor-Dialoge mit
 Hinweisen zu Wertebereichen und Prüfung von Zielordner und Flags, eine
 Korrektur für mehrfach vorhandene Adress-Header und README-Verweise, die auch
 auf flows.nodered.org funktionieren. Laufzeitanforderungen und Mindestversionen
-wie 1.2.0. Paket, Lockfile und CHANGELOG tragen `1.3.0` ohne Release-Datum. Ein
-RC-Prüfprotokoll und ein Abschnitt in `docs/RELEASE_DE.md` fehlen noch.
-Provider-Abnahme, Tag, npm-Veröffentlichung, GitHub-Release und
+wie 1.2.0. Paket, Lockfile und CHANGELOG tragen `1.3.0` ohne Release-Datum.
+Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.0-rc.1` stehen im
+[RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md). Der
+Maintainer hat seinen Test am 30.12.2026 als erfolgreich gemeldet, ohne den
+Umfang zu nennen. Release-Datum und der Abschnitt in `docs/RELEASE_DE.md`
+folgen mit dem Release-Commit. Tag, npm-Veröffentlichung, GitHub-Release und
 Katalog-Refresh brauchen eigene Freigaben. Eine OAuth2-Token-Quelle zur Laufzeit
 ist nicht enthalten; darüber entscheidet der Nutzer gesondert.
 
@@ -67,6 +70,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md): Nachweise
+  des unveröffentlichten Kandidaten 1.3.0, Testpaket, Test des Maintainers und
+  offene Release-Voraussetzungen.
 - [Release-Nachweis 1.2.0](.github/maintainer/RELEASE_1_2_0_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
