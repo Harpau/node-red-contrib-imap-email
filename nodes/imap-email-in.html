@@ -69,6 +69,8 @@
           $('#node-input-' + name).val(node._def.defaults[name].value);
         }
       });
+
+      RED.nodes.getType('imap-email account').prepareNumberFields(node, 'node-input');
     }
   });
 })();
@@ -87,32 +89,7 @@
     <label for="node-input-mailbox"><i class="fa fa-inbox"></i> Mailbox</label>
     <input type="text" id="node-input-mailbox" placeholder="INBOX">
   </div>
-  <hr>
-  <div class="form-row">
-    <label for="node-input-batchSize">Batch size</label>
-    <input type="number" id="node-input-batchSize">
-  </div>
-  <div class="form-row">
-    <label for="node-input-frontWindowSize">Front window</label>
-    <input type="number" id="node-input-frontWindowSize">
-  </div>
-  <div class="form-row">
-    <label for="node-input-maxInflight">Max inflight</label>
-    <input type="number" id="node-input-maxInflight">
-  </div>
-  <div class="form-row">
-    <label for="node-input-retryAfterMs">Retry after ms</label>
-    <input type="number" id="node-input-retryAfterMs">
-  </div>
-  <div class="form-row">
-    <label for="node-input-scanTimeLimitMs">Scan time ms</label>
-    <input type="number" id="node-input-scanTimeLimitMs">
-  </div>
-  <div class="form-row">
-    <label for="node-input-maxUidPerCommand">UIDs/command</label>
-    <input type="number" id="node-input-maxUidPerCommand">
-  </div>
-  <hr>
+  <h4 class="imap-email-section">Selection</h4>
   <div class="form-row">
     <label for="node-input-deletedSelection">Deleted</label>
     <select id="node-input-deletedSelection">
@@ -120,6 +97,15 @@
       <option value="require">Only with flag</option>
       <option value="exclude">Only without flag</option>
     </select>
+  </div>
+  <div class="form-row form-row-expunge-deleted">
+    <label for="node-input-expungeDeletedFront">Expunge window</label>
+    <input type="checkbox" id="node-input-expungeDeletedFront" style="display:inline-block; width:auto; vertical-align:top;">
+    <span>Permanently remove mail marked as deleted</span>
+  </div>
+  <div class="form-row form-row-expunge-deleted">
+    <label for="node-input-expungeDeletedFrontLimit">Expunge limit</label>
+    <input type="number" id="node-input-expungeDeletedFrontLimit" data-min="0" data-max="10000">
   </div>
   <div class="form-row">
     <label for="node-input-seenSelection">Seen</label>
@@ -145,32 +131,20 @@
       <option value="exclude">Only without flag</option>
     </select>
   </div>
-  <div class="form-row form-row-expunge-deleted">
-    <label for="node-input-expungeDeletedFront">Expunge window</label>
-    <input type="checkbox" id="node-input-expungeDeletedFront" style="display:inline-block; width:auto; vertical-align:top;">
-  </div>
-  <div class="form-row form-row-expunge-deleted">
-    <label for="node-input-expungeDeletedFrontLimit">Expunge limit</label>
-    <input type="number" id="node-input-expungeDeletedFrontLimit">
-  </div>
-  <hr>
+  <h4 class="imap-email-section">Delivery</h4>
   <div class="form-row">
-    <label for="node-input-maxMessageBytes">Max bytes</label>
-    <input type="number" id="node-input-maxMessageBytes">
+    <label for="node-input-batchSize">Batch size</label>
+    <input type="number" id="node-input-batchSize" data-min="1" data-max="5000">
   </div>
   <div class="form-row">
-    <label for="node-input-downloadChunkSize">Chunk bytes</label>
-    <input type="number" id="node-input-downloadChunkSize">
+    <label for="node-input-maxInflight">Max inflight</label>
+    <input type="number" id="node-input-maxInflight" data-min="1" data-max="100000">
   </div>
   <div class="form-row">
-    <label for="node-input-parseTimeoutMs">Parse time ms</label>
-    <input type="number" id="node-input-parseTimeoutMs">
+    <label for="node-input-retryAfterMs">Retry after ms</label>
+    <input type="number" id="node-input-retryAfterMs" data-min="1000" data-max="604800000">
   </div>
-  <div class="form-row">
-    <label for="node-input-parseMemoryMb">Parse memory MB</label>
-    <input type="number" id="node-input-parseMemoryMb">
-  </div>
-  <hr>
+  <h4 class="imap-email-section">Output</h4>
   <div class="form-row">
     <label for="node-input-includeAttachments">Attachments</label>
     <input type="checkbox" id="node-input-includeAttachments" style="display:inline-block; width:auto; vertical-align:top;">
@@ -181,7 +155,6 @@
     <input type="checkbox" id="node-input-emitRaw" style="display:inline-block; width:auto; vertical-align:top;">
     <span>Include raw source in msg.raw</span>
   </div>
-  <hr>
   <div class="form-row">
     <label for="node-input-diagnostics">Diagnostics</label>
     <select id="node-input-diagnostics">
@@ -190,6 +163,37 @@
       <option value="debug">debug - stats plus redacted node.debug</option>
     </select>
   </div>
+  <details>
+    <summary class="imap-email-section">Limits</summary>
+    <div class="form-row">
+      <label for="node-input-frontWindowSize">Front window</label>
+      <input type="number" id="node-input-frontWindowSize" data-min="1" data-max="100000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-scanTimeLimitMs">Scan time ms</label>
+      <input type="number" id="node-input-scanTimeLimitMs" data-min="0" data-max="600000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-maxUidPerCommand">UIDs/command</label>
+      <input type="number" id="node-input-maxUidPerCommand" data-min="1" data-max="5000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-maxMessageBytes">Max bytes</label>
+      <input type="number" id="node-input-maxMessageBytes" data-min="0">
+    </div>
+    <div class="form-row">
+      <label for="node-input-downloadChunkSize">Chunk bytes</label>
+      <input type="number" id="node-input-downloadChunkSize" data-min="1024" data-max="16777216">
+    </div>
+    <div class="form-row">
+      <label for="node-input-parseTimeoutMs">Parse time ms</label>
+      <input type="number" id="node-input-parseTimeoutMs" data-min="1000" data-max="600000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-parseMemoryMb">Parse memory MB</label>
+      <input type="number" id="node-input-parseMemoryMb" data-min="64" data-max="4096">
+    </div>
+  </details>
 </script>
 
 <script type="text/html" data-help-name="imap-email in">
@@ -228,24 +232,35 @@
     <dd>Required <b>imap email account</b> configuration.</dd>
     <dt>Mailbox <span class="property-type">string</span></dt>
     <dd>IMAP mailbox to read from, usually <code>INBOX</code>. Nested folders use the hierarchy delimiter of the server, usually <code>/</code> or <code>.</code>, for example <code>Archive/2026</code> or <code>INBOX.Archive</code>. A mailbox that does not exist is reported with the server's answer, it is not created.</dd>
-    <dt>Batch size <span class="property-type">number</span></dt>
-    <dd>Maximum number of mails emitted per trigger.</dd>
-    <dt>Front window <span class="property-type">number</span></dt>
-    <dd>Maximum number of messages to inspect per bounded window. A trigger may read multiple bounded windows until batch size, inflight capacity, mailbox end, or Scan time ms stops the cycle. The node does not scan the whole mailbox.</dd>
-    <dt>Max inflight <span class="property-type">number</span></dt>
-    <dd>Maximum number of emitted but not-yet-ACKed messages kept active in memory.</dd>
-    <dt>Retry after ms <span class="property-type">number</span></dt>
-    <dd>Time after which an un-ACKed inflight message may be emitted again.</dd>
-    <dt>Scan time ms <span class="property-type">number</span></dt>
-    <dd>Soft time budget for the initial <code>cursor-window</code> phase. The node checks the limit after each fully read window. <code>0</code> reads exactly one cursor window.</dd>
-    <dt>UIDs/command <span class="property-type">number</span></dt>
-    <dd>Maximum number of UIDs per IMAP command/range chunk, including new-UID priority fetches.</dd>
     <dt>Deleted / Seen / Answered / Flagged <span class="property-type">selection</span></dt>
     <dd>Select <code>Any</code>, <code>Only with flag</code>, or <code>Only without flag</code> for each IMAP flag. The filters are applied only inside bounded windows; the node does not scan the whole mailbox to fill a batch.</dd>
     <dt>Expunge window <span class="property-type">boolean</span></dt>
     <dd>Permanently remove already-<code>\Deleted</code> messages skipped by <code>Deleted = Only without flag</code> in the current cursor window. Requires <code>UIDPLUS</code>. Cleanup confirms the flag update, delete result and a successful empty search restricted to UIDs in the same bounded chunk while checking the connection and selected mailbox identity. Partial results or connection failures abort the current fetch cycle; unconfirmed UIDs are not counted as expunged or removed from the registry. Earlier flag changes or deletions are not rolled back. A later trigger can attempt cleanup again.</dd>
     <dt>Expunge limit <span class="property-type">number</span></dt>
     <dd>Maximum number of already-<code>\Deleted</code> messages expunged per fetch cycle.</dd>
+    <dt>Batch size <span class="property-type">number</span></dt>
+    <dd>Maximum number of mails emitted per trigger.</dd>
+    <dt>Max inflight <span class="property-type">number</span></dt>
+    <dd>Maximum number of emitted but not-yet-ACKed messages kept active in memory.</dd>
+    <dt>Retry after ms <span class="property-type">number</span></dt>
+    <dd>Time after which an un-ACKed inflight message may be emitted again. The repeat is marked in <code>msg.imap.delivery</code>.</dd>
+    <dt>Attachments <span class="property-type">boolean</span></dt>
+    <dd>Include parsed attachments in <code>msg.email.attachments</code>. When disabled, attachment streams are drained without buffering. No top-level <code>msg.attachments</code> is emitted.</dd>
+    <dt>Raw source <span class="property-type">boolean</span></dt>
+    <dd>Include the raw RFC822 message in <code>msg.raw</code>. This buffers the message and can be large.</dd>
+    <dt>Diagnostics <span class="property-type">off | stats | debug</span></dt>
+    <dd><code>off</code> emits no stats; <code>stats</code> emits output 3; <code>debug</code> also writes redacted debug summaries to the runtime log.</dd>
+  </dl>
+
+  <h3>Limits</h3>
+  <p>A number outside its allowed range is replaced by the nearest allowed number; the edit dialog shows which one is used.</p>
+  <dl class="message-properties">
+    <dt>Front window <span class="property-type">number</span></dt>
+    <dd>Maximum number of messages to inspect per bounded window. A trigger may read multiple bounded windows until batch size, inflight capacity, mailbox end, or Scan time ms stops the cycle. The node does not scan the whole mailbox.</dd>
+    <dt>Scan time ms <span class="property-type">number</span></dt>
+    <dd>Soft time budget for the initial <code>cursor-window</code> phase. The node checks the limit after each fully read window. <code>0</code> reads exactly one cursor window.</dd>
+    <dt>UIDs/command <span class="property-type">number</span></dt>
+    <dd>Maximum number of UIDs per IMAP command/range chunk, including new-UID priority fetches.</dd>
     <dt>Max bytes <span class="property-type">number</span></dt>
     <dd>Maximum RFC822 message bytes to download and parse. Larger messages are rejected on output 2 with <code>msg.error.code = "IMAP_EMAIL_MESSAGE_TOO_LARGE"</code> and an ACK token. New nodes default to <code>52428800</code> (50 MB). <code>0</code> means unlimited and is not recommended: a single very large message can then exhaust memory.</dd>
     <dt>Chunk bytes <span class="property-type">number</span></dt>
@@ -254,12 +269,6 @@
     <dd>Time limit for parsing one message, counted from the end of its download and from the moment the parser thread is ready, whichever is later. Default <code>30000</code>, allowed <code>1000</code> to <code>600000</code>; an empty field means the default. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_TIMEOUT"</code> and an ACK token; the fetch cycle continues with the next message. Starting the parser thread does not count; it has its own fixed limit of 30 seconds and is reported with <code>IMAP_EMAIL_PARSE_FAILED</code>.</dd>
     <dt>Parse memory MB <span class="property-type">number</span></dt>
     <dd>Heap limit of the parser thread in megabytes. Default <code>256</code>, allowed <code>64</code> to <code>4096</code>; an empty field means the default. A message that exceeds it is reported on output 2 with <code>msg.error.code = "IMAP_EMAIL_PARSE_MEMORY"</code> and an ACK token. The limit covers parsed text and HTML; attachment bytes are bounded by Max bytes.</dd>
-    <dt>Attachments <span class="property-type">boolean</span></dt>
-    <dd>Include parsed attachments in <code>msg.email.attachments</code>. When disabled, attachment streams are drained without buffering. No top-level <code>msg.attachments</code> is emitted.</dd>
-    <dt>Raw source <span class="property-type">boolean</span></dt>
-    <dd>Include the raw RFC822 message in <code>msg.raw</code>. This buffers the message and can be large.</dd>
-    <dt>Diagnostics <span class="property-type">off | stats | debug</span></dt>
-    <dd><code>off</code> emits no stats; <code>stats</code> emits output 3; <code>debug</code> also writes redacted debug summaries to the runtime log.</dd>
   </dl>
 
   <h3>Output 1 message</h3>
@@ -274,6 +283,8 @@
     <dd>Parsed text and HTML body. <code>html</code> is absent when the mail has no HTML part.</dd>
     <dt>msg.email.from / to / cc / bcc <span class="property-type">string</span></dt>
     <dd>Address headers as display text, for example <code>"Ada Example" &lt;ada@example.test&gt;</code>; several addresses are separated by commas. An empty string when the header is missing.</dd>
+    <dt>msg.email.addresses <span class="property-type">object</span></dt>
+    <dd>The same headers as lists: <code>from</code>, <code>to</code>, <code>cc</code>, <code>bcc</code> and <code>replyTo</code>, each an array of <code>{ name, address }</code>, for example <code>msg.email.addresses.from[0].address</code>. A list is empty when the header is missing; <code>name</code> or <code>address</code> is an empty string when an entry has none. Members of an address group also have <code>group</code>, the name of the group.</dd>
     <dt>msg.email.messageId <span class="property-type">string</span></dt>
     <dd><code>Message-ID</code> header, or an empty string.</dd>
     <dt>msg.email.date <span class="property-type">Date</span></dt>
@@ -295,7 +306,7 @@
     <dt>msg.imap.flagState <span class="property-type">object</span></dt>
     <dd>Convenience booleans for <code>deleted</code>, <code>seen</code>, <code>answered</code> and <code>flagged</code>.</dd>
     <dt>msg.imap.delivery <span class="property-type">object</span></dt>
-    <dd><code>{ mode: "at-least-once", duplicatePossible: true }</code>.</dd>
+    <dd><code>mode</code> is always <code>"at-least-once"</code> and <code>duplicatePossible</code> always <code>true</code>. <code>redelivered</code> is <code>true</code> when the message was emitted before and not ACKed within <b>Retry after ms</b>; <code>attempt</code> counts its deliveries on output 1 and 2, starting at 1. The count is kept in memory only: after a restart of Node-RED it starts over, so <code>redelivered: false</code> does not prove a first delivery.</dd>
   </dl>
   <p>Everything in <code>msg.payload</code>, <code>msg.topic</code>, <code>msg.email</code> and <code>msg.raw</code> comes from the sender and is untrusted. Do not show <code>msg.email.html</code> in a dashboard or web page without sanitizing it, do not use attachment file names as file paths, and do not trust address or header values for decisions that matter.</p>
 

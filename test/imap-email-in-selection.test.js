@@ -645,7 +645,9 @@ test("imap email in successful output contract stays stable", async () => {
   assert.equal(msg.imap.size, Buffer.byteLength(source));
   assert.deepEqual(msg.imap.delivery, {
     mode: "at-least-once",
-    duplicatePossible: true
+    duplicatePossible: true,
+    redelivered: false,
+    attempt: 1
   });
   assert.equal(msg.imap.ackToken.version, 2);
   assert.equal(msg.imap.ackToken.queueKey, node.queueKey);
@@ -654,6 +656,102 @@ test("imap email in successful output contract stays stable", async () => {
   const stats = collectStats(outputs)[0];
   assert.equal(stats.emitted, 1);
   assert.equal(stats.parseErrors, 0);
+});
+
+async function readSingleMail(headers) {
+  const source = [...headers, "", "Body"].join("\r\n");
+  const message = { ...createMessage(1), source, size: Buffer.byteLength(source) };
+  const { node } = createCursorTestNode({}, [
+    { exists: 1, uidValidity: "uidv-headers", front: [message], messages: [message] }
+  ]);
+  const outputs = [];
+  await node.runFetchCycle({}, (output) => outputs.push(output));
+  const mail = outputs.find((output) => output[0]);
+  assert.ok(mail, "expected one success output");
+  return mail[0].email;
+}
+
+test("imap email in joins repeated address headers instead of dropping them", async () => {
+  const email = await readSingleMail([
+    "From: sender@example.test",
+    "To: first@example.test",
+    "To: \"Second\" <second@example.test>"
+  ]);
+
+  assert.equal(email.from, "sender@example.test");
+  assert.equal(email.to, 'first@example.test, "Second" <second@example.test>');
+  assert.equal(email.cc, "");
+  assert.deepEqual(email.addresses.to, [
+    { name: "", address: "first@example.test" },
+    { name: "Second", address: "second@example.test" }
+  ]);
+});
+
+test("imap email in outputs address headers as lists of name and address", async () => {
+  const email = await readSingleMail([
+    'From: "Ada Example" <ada@example.test>',
+    "Reply-To: =?utf-8?Q?J=C3=BCrgen?= <reply@example.test>",
+    'To: Team: bob@example.test, "Carol C" <carol@example.test>;, dave@example.test',
+    'Cc: "No address"'
+  ]);
+
+  assert.deepEqual(email.addresses, {
+    from: [{ name: "Ada Example", address: "ada@example.test" }],
+    to: [
+      { name: "", address: "bob@example.test", group: "Team" },
+      { name: "Carol C", address: "carol@example.test", group: "Team" },
+      { name: "", address: "dave@example.test" }
+    ],
+    cc: [{ name: "No address", address: "" }],
+    bcc: [],
+    replyTo: [{ name: "Jürgen", address: "reply@example.test" }]
+  });
+  assert.equal(email.from, '"Ada Example" <ada@example.test>', "the display text stays as it was");
+  assert.equal(email.to, '"Team": bob@example.test, "Carol C" <carol@example.test>;, dave@example.test');
+  assert.deepEqual(JSON.parse(JSON.stringify(email.addresses)), email.addresses);
+});
+
+test("imap email in outputs empty address lists for missing headers and empty groups", async () => {
+  const email = await readSingleMail(["Subject: no addresses", "To: undisclosed-recipients:;"]);
+
+  assert.deepEqual(email.addresses, { from: [], to: [], cc: [], bcc: [], replyTo: [] });
+  assert.equal(email.from, "");
+});
+
+test("imap email in marks a message that was not ACKed in time as redelivered", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-29T10:00:00Z") });
+  const good = createMessage(1, "Good");
+  const tooLarge = { ...createMessage(2, "Too large"), size: 5000 };
+  const mailbox = { exists: 2, uidValidity: "uidv-redelivery", front: [good, tooLarge], messages: [good, tooLarge] };
+  const { node } = createCursorTestNode({ retryAfterMs: 60000, maxMessageBytes: 1000 }, [mailbox]);
+
+  async function deliveries() {
+    const outputs = [];
+    await node.runFetchCycle({}, (output) => outputs.push(output));
+    return {
+      mail: outputs.filter((output) => output[0]).map((output) => output[0].imap),
+      error: outputs.filter((output) => output[1]).map((output) => output[1].imap)
+    };
+  }
+
+  const first = await deliveries();
+  const firstDelivery = { mode: "at-least-once", duplicatePossible: true, redelivered: false, attempt: 1 };
+  assert.deepEqual(first.mail.map((imap) => imap.delivery), [firstDelivery]);
+  assert.deepEqual(first.error.map((imap) => imap.delivery), [firstDelivery]);
+
+  t.mock.timers.tick(59000);
+  const early = await deliveries();
+  assert.deepEqual([early.mail.length, early.error.length], [0, 0]);
+
+  for (const attempt of [2, 3]) {
+    t.mock.timers.tick(60000);
+    const again = await deliveries();
+    const redelivery = { ...firstDelivery, redelivered: true, attempt };
+    assert.deepEqual(again.mail.map((imap) => imap.delivery), [redelivery]);
+    assert.deepEqual(again.error.map((imap) => imap.delivery), [redelivery]);
+    assert.notEqual(again.mail[0].ackToken.nonce, first.mail[0].ackToken.nonce, "every delivery has its own token");
+    assert.deepEqual(Object.keys(again.mail[0].ackToken), Object.keys(first.mail[0].ackToken));
+  }
 });
 
 test("imap email in reads one bounded cursor window per trigger when scanTimeLimitMs is zero", async () => {

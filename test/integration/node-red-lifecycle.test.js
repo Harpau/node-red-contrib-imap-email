@@ -409,6 +409,9 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     const message = harness.collectedSince(workMark, "output")[0];
     assert.ok(message.imap.ackToken.signature);
     assert.match(message.payload, /Synthetic body/);
+    assert.deepEqual(message.email.addresses.from, [{ name: "Sender", address: "sender@example.test" }]);
+    assert.equal(message.imap.delivery.redelivered, false);
+    assert.equal(message.imap.delivery.attempt, 1);
     harness.node("ack-main").receive(message);
     await waitFor(() => harness.collectedSince(workMark, "ack").length === 1, "real ACK completion");
     await settled(server);

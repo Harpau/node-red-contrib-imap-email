@@ -1,6 +1,6 @@
 {
   "name": "@compeso/node-red-contrib-imap-email",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Node-RED nodes that read IMAP mailboxes reliably: bounded fetch for large mailboxes and at-least-once processing with explicit ACK actions (delete, move, copy, flag).",
   "license": "MIT",
   "author": "compeso",

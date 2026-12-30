@@ -1,4 +1,78 @@
 <script type="text/javascript">
+(function () {
+  // The checks below mark a node invalid that the runtime refuses to start:
+  // they follow lib/imap-ack-actions.js. Other fields only matter for some
+  // actions, so the checks need the action. While a node is being edited, its
+  // properties still have the stored values and the dialog has the new ones.
+  var editedNode = null;
+  var systemFlags = ['seen', 'answered', 'flagged', 'deleted', 'draft'];
+
+  function setting(node, name) {
+    var input = node === editedNode ? $('#node-input-' + name) : [];
+    return String((input.length ? input.val() : node[name]) || '');
+  }
+
+  function hasTarget(node) {
+    return ['move', 'copy'].indexOf(setting(node, 'actionMode')) !== -1;
+  }
+
+  function hasFlags(node) {
+    return hasTarget(node) || setting(node, 'actionMode') === 'flag';
+  }
+
+  function splitFlags(text) {
+    return text.split(/[,\s]+/).filter(Boolean);
+  }
+
+  function flagIdentity(flag) {
+    return flag.replace(/^\\+/, '').toLowerCase();
+  }
+
+  function isValidFlag(flag) {
+    var name = flagIdentity(flag);
+    if (systemFlags.indexOf(name) !== -1) {
+      return true;
+    }
+    return flag.charAt(0) !== '\\' && name !== 'recent' && !/[\x00-\x20\x7f(){%*"\\\],]/.test(flag);
+  }
+
+  // The flags that the settings of the other direction change.
+  function changedFlags(node, action, listName) {
+    var flags = splitFlags(setting(node, listName)).map(flagIdentity);
+    ['seen', 'answered', 'flagged'].forEach(function (name) {
+      if (setting(node, name + 'Action') === action) {
+        flags.push(name);
+      }
+    });
+    return flags;
+  }
+
+  function validateTarget(value, opt) {
+    if (!hasTarget(this) || String(value || '').trim() !== '') {
+      return true;
+    }
+    return opt ? 'Target folder: required for move and copy' : false;
+  }
+
+  function flagListValidator(label, oppositeAction, oppositeList) {
+    return function (value, opt) {
+      if (!hasFlags(this)) {
+        return true;
+      }
+      var flags = splitFlags(String(value || ''));
+      var invalid = flags.filter(function (flag) { return !isValidFlag(flag); });
+      if (invalid.length) {
+        return opt ? label + ': ' + invalid[0] + ' is not a valid flag' : false;
+      }
+      var opposite = changedFlags(this, oppositeAction, oppositeList);
+      var conflicts = flags.filter(function (flag) { return opposite.indexOf(flagIdentity(flag)) !== -1; });
+      if (conflicts.length) {
+        return opt ? label + ': ' + conflicts[0] + ' is both set and cleared' : false;
+      }
+      return true;
+    };
+  }
+
   RED.nodes.registerType('imap-email ack', {
     category: 'network',
     color: '#c4e3f3',
@@ -6,12 +80,12 @@
       name: { value: '' },
       account: { value: '', type: 'imap-email account', required: true },
       actionMode: { value: 'delete' },
-      targetMailbox: { value: '' },
+      targetMailbox: { value: '', validate: validateTarget },
       seenAction: { value: 'ignore' },
       answeredAction: { value: 'ignore' },
       flaggedAction: { value: 'ignore' },
-      flagAdd: { value: '' },
-      flagRemove: { value: '' },
+      flagAdd: { value: '', validate: flagListValidator('Flags to set', 'clear', 'flagRemove') },
+      flagRemove: { value: '', validate: flagListValidator('Flags to clear', 'set', 'flagAdd') },
       batchSize: { value: 100, required: true, validate: RED.validators.number() },
       flushMs: { value: 500, required: true, validate: RED.validators.number() },
       maxUidPerCommand: { value: 500, required: true, validate: RED.validators.number() },
@@ -27,6 +101,8 @@
       return this.name || 'imap email ack';
     },
     oneditprepare: function () {
+      editedNode = this;
+
       function updateActionRows() {
         var mode = $('#node-input-actionMode').val();
         $('.form-row-target-mailbox').toggle(mode === 'move' || mode === 'copy');
@@ -34,8 +110,16 @@
       }
       $('#node-input-actionMode').on('change', updateActionRows);
       updateActionRows();
+      RED.nodes.getType('imap-email account').prepareNumberFields(this, 'node-input');
+    },
+    oneditsave: function () {
+      editedNode = null;
+    },
+    oneditcancel: function () {
+      editedNode = null;
     }
   });
+})();
 </script>
 
 <script type="text/html" data-template-name="imap-email ack">
@@ -47,6 +131,7 @@
     <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
     <input type="text" id="node-input-account">
   </div>
+  <h4 class="imap-email-section">Action</h4>
   <div class="form-row">
     <label for="node-input-actionMode">Mode</label>
     <select id="node-input-actionMode">
@@ -93,24 +178,7 @@
     <label for="node-input-flagRemove">Flags to clear</label>
     <input type="text" id="node-input-flagRemove" placeholder="$Todo">
   </div>
-  <hr>
-  <div class="form-row">
-    <label for="node-input-batchSize">Batch size</label>
-    <input type="number" id="node-input-batchSize">
-  </div>
-  <div class="form-row">
-    <label for="node-input-flushMs">Flush ms</label>
-    <input type="number" id="node-input-flushMs">
-  </div>
-  <div class="form-row">
-    <label for="node-input-maxUidPerCommand">UIDs/command</label>
-    <input type="number" id="node-input-maxUidPerCommand">
-  </div>
-  <div class="form-row">
-    <label for="node-input-maxBatchesPerFlush">Batches/flush</label>
-    <input type="number" id="node-input-maxBatchesPerFlush">
-  </div>
-  <hr>
+  <h4 class="imap-email-section">Output</h4>
   <div class="form-row">
     <label for="node-input-diagnostics">Diagnostics</label>
     <select id="node-input-diagnostics">
@@ -119,6 +187,25 @@
       <option value="debug">debug - stats plus redacted node.debug</option>
     </select>
   </div>
+  <details>
+    <summary class="imap-email-section">Limits</summary>
+    <div class="form-row">
+      <label for="node-input-batchSize">Batch size</label>
+      <input type="number" id="node-input-batchSize" data-min="1" data-max="10000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-flushMs">Flush ms</label>
+      <input type="number" id="node-input-flushMs" data-min="1" data-max="60000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-maxUidPerCommand">UIDs/command</label>
+      <input type="number" id="node-input-maxUidPerCommand" data-min="1" data-max="5000">
+    </div>
+    <div class="form-row">
+      <label for="node-input-maxBatchesPerFlush">Batches/flush</label>
+      <input type="number" id="node-input-maxBatchesPerFlush" data-min="1" data-max="1000">
+    </div>
+  </details>
 </script>
 
 <script type="text/html" data-help-name="imap-email ack">
@@ -167,6 +254,13 @@
     <dd>Optional IMAP flag changes for <code>flag</code>, <code>move</code> and <code>copy</code>. With <code>move</code>, flags are changed on the source message before the move. With <code>copy</code>, the copy is created first and the configured flag changes are then applied only to the source message.</dd>
     <dt>Flags to set / Flags to clear <span class="property-type">string</span></dt>
     <dd>Optional comma- or whitespace-separated IMAP system flags and custom keywords for <code>flag</code>, <code>move</code> and <code>copy</code>, for example <code>\Draft</code> or <code>$Processed</code>. Use <code>delete</code> to delete mail; setting <code>\Deleted</code> as a raw flag is an advanced flag operation and does not replace the delete action.</dd>
+    <dt>Diagnostics <span class="property-type">off | stats | debug</span></dt>
+    <dd><code>off</code> emits no stats; <code>stats</code> emits output 3; <code>debug</code> also writes redacted debug summaries to the runtime log.</dd>
+  </dl>
+
+  <h3>Limits</h3>
+  <p>A number outside its allowed range is replaced by the nearest allowed number; the edit dialog shows which one is used.</p>
+  <dl class="message-properties">
     <dt>Batch size <span class="property-type">number</span></dt>
     <dd>Number of ACKs to collect before flushing immediately.</dd>
     <dt>Flush ms <span class="property-type">number</span></dt>
@@ -175,8 +269,6 @@
     <dd>Maximum number of UIDs per IMAP command/range chunk.</dd>
     <dt>Batches/flush <span class="property-type">number</span></dt>
     <dd>Maximum number of batches processed by one internal flush.</dd>
-    <dt>Diagnostics <span class="property-type">off | stats | debug</span></dt>
-    <dd><code>off</code> emits no stats; <code>stats</code> emits output 3; <code>debug</code> also writes redacted debug summaries to the runtime log.</dd>
   </dl>
 
   <h3>ACK result</h3>

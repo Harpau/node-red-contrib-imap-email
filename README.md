@@ -98,8 +98,8 @@ editor.
 
 Host, port, TLS, certificate verification and the credentials. Username,
 password and access token are stored as Node-RED credentials, not in the flow.
-See [Connection Security](#connection-security) for TLS, STARTTLS and the
-`Unencrypted` option.
+See [Connection Security](https://github.com/Harpau/node-red-contrib-imap-email/blob/main/README.md#connection-security)
+for TLS, STARTTLS and the `Unencrypted` option.
 
 ### imap email in
 
@@ -108,19 +108,28 @@ Each input message starts one bounded fetch cycle.
 ```text
 Mailbox          mailbox to read, usually INBOX
 Batch size       maximum messages emitted per trigger
-Front window     maximum messages inspected per bounded window
 Max inflight     maximum emitted but not-yet-ACKed messages tracked in memory
 Retry after ms   time after which an un-ACKed message may be emitted again
+Attachments      include attachments in msg.email.attachments
+Raw source       include the complete message in msg.raw
+Diagnostics      off | stats | debug
+```
+
+The section `Limits` of the edit dialog is closed at first. Its defaults suit
+most mailboxes:
+
+```text
+Front window     maximum messages inspected per bounded window
 Scan time ms     initial cursor-window soft time budget; 0 means exactly one cursor window
 UIDs/command     maximum UID count per IMAP command chunk
 Max bytes        maximum RFC822 bytes per message, default 50 MB, 0 means unlimited
 Chunk bytes      streamed IMAP download chunk size
 Parse time ms    time limit for parsing one message, default 30000
 Parse memory MB  heap limit of the parser thread, default 256
-Attachments      include attachments in msg.email.attachments
-Raw source       include the complete message in msg.raw
-Diagnostics      off | stats | debug
 ```
+
+A number outside its allowed range is replaced by the nearest allowed number;
+the dialog shows which one is used.
 
 Selection settings:
 
@@ -164,7 +173,9 @@ already existed on the source message. Use `delete` to delete mail; setting
 delete action.
 
 The target folder of `move` and `copy` is created if it does not exist, so a
-misspelled name creates a new folder.
+misspelled name creates a new folder. The editor marks an ACK node as invalid
+when `move` or `copy` has no target folder, or when a flag is not valid or both
+set and cleared. Such a node does not process messages.
 
 ## Message Reference
 
@@ -178,6 +189,7 @@ msg.email.text               text body
 msg.email.html               HTML body, absent when the mail has none
 msg.email.from / to / cc / bcc
                              address headers as display text, "" when missing
+msg.email.addresses          the same headers and Reply-To as lists, see below
 msg.email.messageId          Message-ID header or ""
 msg.email.date               Date header, or the server's arrival time
 msg.email.header             all headers as an object
@@ -191,8 +203,30 @@ msg.imap.size                RFC822 size in bytes
 msg.imap.flags               for example ["\\Seen", "\\Flagged"]
 msg.imap.flagState           { deleted: false, seen: true, answered: false, flagged: true }
 msg.imap.ackToken            opaque token for imap email ack; pass it on unchanged
-msg.imap.delivery            { mode: "at-least-once", duplicatePossible: true }
+msg.imap.delivery            { mode: "at-least-once", duplicatePossible: true,
+                               redelivered: false, attempt: 1 }
 ```
+
+`msg.email.addresses` always has the lists `from`, `to`, `cc`, `bcc` and
+`replyTo`; a list is empty when the header is missing:
+
+```js
+msg.email.addresses = {
+  from: [{ name: "Ada Example", address: "ada@example.test" }],
+  to: [
+    { name: "", address: "bob@example.test" },
+    { name: "Carol", address: "carol@example.test", group: "Team" }
+  ],
+  cc: [],
+  bcc: [],
+  replyTo: []
+};
+```
+
+`name` is `""` when the header has none, and `address` is `""` when an entry has
+no usable address. Members of an address group carry its name in `group`. The
+sender chooses all of these values: a `from` address is not proof of who sent
+the mail.
 
 `msg.email.header` is a JSON-serializable object without an `Object` prototype.
 Use `Object.hasOwn(msg.email.header, key)` instead of
@@ -291,6 +325,24 @@ Exactly once         = not guaranteed
 ```
 
 The inflight registry is volatile process memory. If Node-RED restarts after a message was emitted but before it was ACKed, the message remains in the mailbox and may be emitted again.
+
+A message that was not ACKed within `Retry after ms` is emitted again with a new
+token. `msg.imap.delivery` tells the two apart: `redelivered` is `true` and
+`attempt` counts the deliveries of the message, starting at 1. Use it, for
+example, to move a message to an error folder after the third attempt:
+
+```js
+if (msg.imap.delivery.attempt > 3) {
+  return [null, msg];   // second output: imap email ack with an error folder
+}
+return [msg, null];
+```
+
+The count includes deliveries on output 2 and deliveries whose ACK failed. A
+successful ACK ends it. `redelivered: false` is no proof of a first delivery:
+the count is kept in memory only, so it starts over when Node-RED restarts, and
+it is dropped for a message that does not come back within 7 days.
+`duplicatePossible` therefore stays `true`.
 
 Completion guards for successfully ACKed inflight generations are also kept
 only in process memory and are bounded by a per-queue TTL and hard cap. After
@@ -507,7 +559,7 @@ commonly surprises.
 | Symptom | What to check |
 | --- | --- |
 | Status `authentication failed` | Username, password or app password. Many providers reject the account password when two-step verification is on. |
-| `TLS connection error` right after disabling `TLS` | The server offers no `STARTTLS` on that port. Use port 993 with `TLS`, or see [Connection Security](#connection-security). |
+| `TLS connection error` right after disabling `TLS` | The server offers no `STARTTLS` on that port. Use port 993 with `TLS`, or see [Connection Security](https://github.com/Harpau/node-red-contrib-imap-email/blob/main/README.md#connection-security). |
 | `Command failed: NO ...` | The server rejected a command; the text after `NO` is the server's reason, for example a mailbox that does not exist or a quota that is exceeded. |
 | Nothing is emitted | The node only runs when triggered. Check the selection: with `Seen = Only without flag`, mail that was already read is skipped. |
 | The same mail arrives again | It was not ACKed within `Retry after ms`, or Node-RED restarted before the ACK. Duplicates are part of at-least-once delivery. |
@@ -519,7 +571,6 @@ commonly surprises.
 
 - OAuth2 token acquisition and refresh are not implemented. The account node supports username/password and an optional static access token field.
 - Inflight state and the scan cursor are kept in memory and start fresh after a restart of Node-RED.
-- Address headers are provided as display text, not as structured address lists.
 
 ## Security
 

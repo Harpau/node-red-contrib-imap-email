@@ -2,6 +2,48 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## 1.3.0 - Unpublished release candidate
+
+Package and lockfile version: `1.3.0`. This compatible feature release is being
+prepared as a local candidate and has not been published. No release date is
+assigned. External provider testing, the release records and publication
+approval remain pending; the entries below do not certify release readiness.
+The latest published version remains `1.2.0`.
+
+### Added
+
+- `msg.email.addresses` of `imap email in` provides the address headers as lists
+  of `{ name, address }`: `from`, `to`, `cc`, `bcc` and `replyTo`. Members of an
+  address group also carry its name in `group`. The display texts in
+  `msg.email.from`, `to`, `cc` and `bcc` stay.
+- `msg.imap.delivery` of `imap email in` tells a repeated delivery from a first
+  one. `redelivered` is `true` when the message was emitted before and not ACKed
+  within `Retry after ms`, and `attempt` counts its deliveries, on output 1 and
+  for single messages on output 2. The count is kept in memory only and starts
+  over after a restart. The ACK token is unchanged.
+
+### Changed
+
+- The edit dialogs group related settings under headings. Limits and timeouts
+  that rarely need a change are in a section that is closed at first and opens
+  when one of its fields needs attention.
+- The editor shows which number a node uses when an entry is outside the
+  allowed range. The runtime already used the nearest allowed number; nodes with
+  such an entry stay valid.
+- The editor marks an `imap email ack` node as invalid when `move` or `copy` has
+  no target folder, or when a flag is not valid or both set and cleared. The
+  runtime already rejected these settings, but only after the deploy.
+
+### Fixed
+
+- `msg.email.to`, `cc` and `bcc` contain all addresses of a message that repeats
+  the header. The field was `undefined` for such a message.
+
+### Documentation
+
+- The README's links to its section on connection security also work on
+  flows.nodered.org, where headings are no link targets.
+
 ## 1.2.0 - 2026-12-29
 
 ### Changed

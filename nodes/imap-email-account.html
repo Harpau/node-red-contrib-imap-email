@@ -1,4 +1,58 @@
+<style>
+  .imap-email-section {
+    margin: 18px 0 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--red-ui-secondary-border-color);
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 20px;
+  }
+  summary.imap-email-section {
+    display: list-item;
+    cursor: pointer;
+  }
+  .imap-email-hint {
+    margin: 4px 0 0 104px;
+    font-size: 12px;
+  }
+</style>
+
 <script type="text/javascript">
+(function () {
+  // Used by the edit dialogs of all three nodes, which find it in this
+  // definition. The runtime does not reject a number outside the allowed range,
+  // it uses the nearest allowed one. The dialog says so and leaves the node
+  // valid, because a node that an earlier version saved has to stay valid. The
+  // ranges are the data-min and data-max attributes of the fields. min and max
+  // would make the browser show the field as an error.
+  function prepareNumberFields(node, prefix) {
+    Object.keys(node._def.defaults).forEach(function (name) {
+      var input = $('#' + prefix + '-' + name);
+      if (input.attr('data-min') === undefined) {
+        return;
+      }
+      var min = Number(input.attr('data-min'));
+      var max = input.attr('data-max') === undefined ? Infinity : Number(input.attr('data-max'));
+      var hint = $('<div class="imap-email-hint"></div>').insertAfter(input);
+
+      function updateHint() {
+        var text = String(input.val() || '');
+        var used = Math.min(max, Math.max(min, Number(text)));
+        var outside = text !== '' && !isNaN(used) && used !== Number(text);
+        var range = max === Infinity ? min + ' or more' : min + ' to ' + max;
+        hint.text(outside ? 'Allowed: ' + range + '. The node uses ' + used + '.' : '').toggle(outside);
+        return outside;
+      }
+
+      input.on('input change', updateHint);
+      // Do not hide a field that needs attention in a closed section. A number
+      // field is empty when the stored value is missing or not a number.
+      if (updateHint() || !input.val()) {
+        input.closest('details').prop('open', true);
+      }
+    });
+  }
+
   RED.nodes.registerType('imap-email account', {
     category: 'config',
     defaults: {
@@ -20,14 +74,17 @@
     label: function () {
       return this.name || this.host || 'imap account';
     },
+    prepareNumberFields: prepareNumberFields,
     oneditprepare: function () {
       function updateUnencryptedRow() {
         $('.form-row-allow-unencrypted').toggle(!$('#node-config-input-secure').is(':checked'));
       }
       $('#node-config-input-secure').on('change', updateUnencryptedRow);
       updateUnencryptedRow();
+      prepareNumberFields(this, 'node-config-input');
     }
   });
+})();
 </script>
 
 <script type="text/html" data-template-name="imap-email account">
@@ -35,13 +92,14 @@
     <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
     <input type="text" id="node-config-input-name" placeholder="imap email account">
   </div>
+  <h4 class="imap-email-section">Server</h4>
   <div class="form-row">
     <label for="node-config-input-host"><i class="fa fa-server"></i> Host</label>
     <input type="text" id="node-config-input-host" placeholder="imap.example.test">
   </div>
   <div class="form-row">
     <label for="node-config-input-port"><i class="fa fa-plug"></i> Port</label>
-    <input type="number" id="node-config-input-port" placeholder="993">
+    <input type="number" id="node-config-input-port" placeholder="993" data-min="1" data-max="65535">
   </div>
   <div class="form-row">
     <label for="node-config-input-secure"><i class="fa fa-lock"></i> TLS</label>
@@ -58,6 +116,7 @@
     <input type="checkbox" id="node-config-input-tlsRejectUnauthorized" style="display:inline-block; width:auto; vertical-align:top;">
     <span>Reject unauthorized TLS certificates</span>
   </div>
+  <h4 class="imap-email-section">Sign-in</h4>
   <div class="form-row">
     <label for="node-config-input-username"><i class="fa fa-user"></i> Username</label>
     <input type="text" id="node-config-input-username">
@@ -70,18 +129,21 @@
     <label for="node-config-input-accessToken"><i class="fa fa-key"></i> Access token</label>
     <input type="password" id="node-config-input-accessToken" placeholder="optional OAuth2 token">
   </div>
-  <div class="form-row">
-    <label for="node-config-input-connectionTimeout">Connect ms</label>
-    <input type="number" id="node-config-input-connectionTimeout">
-  </div>
-  <div class="form-row">
-    <label for="node-config-input-greetingTimeout">Greeting ms</label>
-    <input type="number" id="node-config-input-greetingTimeout">
-  </div>
-  <div class="form-row">
-    <label for="node-config-input-socketTimeout">Socket ms</label>
-    <input type="number" id="node-config-input-socketTimeout">
-  </div>
+  <details>
+    <summary class="imap-email-section">Timeouts</summary>
+    <div class="form-row">
+      <label for="node-config-input-connectionTimeout">Connect ms</label>
+      <input type="number" id="node-config-input-connectionTimeout" data-min="1000" data-max="300000">
+    </div>
+    <div class="form-row">
+      <label for="node-config-input-greetingTimeout">Greeting ms</label>
+      <input type="number" id="node-config-input-greetingTimeout" data-min="1000" data-max="300000">
+    </div>
+    <div class="form-row">
+      <label for="node-config-input-socketTimeout">Socket ms</label>
+      <input type="number" id="node-config-input-socketTimeout" data-min="1000" data-max="3600000">
+    </div>
+  </details>
 </script>
 
 <script type="text/html" data-help-name="imap-email account">
@@ -110,6 +172,11 @@
     <dd>IMAP password. Many providers require an app password instead of the account password when two-step verification is enabled.</dd>
     <dt>Access token <span class="property-type">credential</span></dt>
     <dd>Optional static OAuth2 access token. This package does not yet implement automatic OAuth2 token acquisition or refresh. Access tokens are short-lived, often about an hour, so a static token is not suitable for unattended operation.</dd>
+  </dl>
+
+  <h3>Timeouts</h3>
+  <p>A number outside its allowed range is replaced by the nearest allowed number; the edit dialog shows which one is used.</p>
+  <dl class="message-properties">
     <dt>Connect ms <span class="property-type">number</span></dt>
     <dd>Connection timeout in milliseconds.</dd>
     <dt>Greeting ms <span class="property-type">number</span></dt>

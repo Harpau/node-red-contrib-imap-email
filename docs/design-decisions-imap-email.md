@@ -464,6 +464,14 @@ oder Cap-Trim darf eine extrem alte Fetch-Generation wieder markieren. Das ist
 ein bewusster Speicher-Sicherheits-Tradeoff passend zur ebenfalls
 prozesslokalen Inflight-Semantik; es ersetzt keine Exactly-once-Garantie.
 
+Laeuft die Inflight-Frist ohne ACK ab, entfernt der naechste Abruf den Eintrag.
+Ein prozesslokaler Merker behaelt dabei die Zahl der Zustellungen, damit
+`msg.imap.delivery` die Wiederholung ausweist (`redelivered`, `attempt`). Der
+Merker ist bounded/best-effort: TTL 7 Tage ab dem Abruf, der den Ablauf
+feststellt, und hoechstens 120000 Eintraege pro Queue. Ein erfolgreicher ACK
+beendet die Zaehlung. Das ACK-Token enthaelt die Zahl nicht; sein Vertrag ist
+unveraendert.
+
 ### 5.2 `msg.imap.flags`
 
 `msg.imap.flags` ist ein Array von IMAP-Flag-Strings:
@@ -494,7 +502,15 @@ Objekt ohne `Object`-Prototyp. Nutzer sollen `Object.hasOwn(...)` statt
 `constructor` und `prototype` werden unter neutralisierten, kollisionsfreien
 Namen ausgegeben, damit downstream kein Prototype-Pollution-Risiko entsteht.
 
-### 5.4 `msg.imap.ackAction`
+### 5.4 `msg.email.addresses`
+
+`msg.email.addresses` enthaelt `from`, `to`, `cc`, `bcc` und `replyTo` als Listen
+von `{ name, address }`; fehlt ein Header, ist die Liste leer. Mitglieder einer
+Adressgruppe tragen zusaetzlich den Gruppennamen in `group`. Die Listen
+entstehen im Parser-Worker. Die Textfelder `msg.email.from`, `to`, `cc` und
+`bcc` bleiben daneben unveraendert bestehen.
+
+### 5.5 `msg.imap.ackAction`
 
 Im Modus `set by msg.imap.ackAction` wird fest `msg.imap.ackAction` gelesen. Der
 Property-Pfad ist nicht konfigurierbar.
@@ -521,7 +537,7 @@ Flags fuer `flag`, `move` und `copy`. Die benannten Flag-Aktionen sind auf
 Das Objekt wird durch den internen Normalizer validiert. Eine externe
 JSON-Schema-Validierung ist nicht vorgesehen.
 
-### 5.4 `msg.imapAck`
+### 5.6 `msg.imapAck`
 
 Erfolg:
 

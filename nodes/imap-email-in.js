@@ -40,6 +40,12 @@ const DEFAULT_MAX_MESSAGE_BYTES = 50 * 1024 * 1024;
 const DEFAULT_SCAN_TIME_LIMIT_MS = 10000;
 const DEFAULT_CLOSE_TIMEOUT_MS = 10000;
 
+// The address headers as display text. The parser returns a list when a message
+// repeats a header such as To, which RFC 5322 forbids but real mail contains.
+function addressText(header) {
+  return [].concat(header || []).map((part) => part.text).filter(Boolean).join(", ");
+}
+
 // Node-RED calls this with RED only. The second argument lets tests replace
 // the parser host.
 module.exports = function registerImapEmailIn(RED, internals = {}) {
@@ -312,7 +318,20 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
       }, node.closeTimeoutMs);
     }
 
-    function buildImapMeta(uid, uidValidity, imapMessage, ackToken) {
+    // The inflight entry of this delivery counts the deliveries of the message
+    // that were not acknowledged. Without an entry nothing was delivered.
+    function buildDelivery(inflightEntry) {
+      return {
+        mode: "at-least-once",
+        duplicatePossible: true,
+        ...(inflightEntry ? {
+          redelivered: inflightEntry.attempts > 1,
+          attempt: inflightEntry.attempts
+        } : {})
+      };
+    }
+
+    function buildImapMeta(uid, uidValidity, imapMessage, ackToken, inflightEntry) {
       return {
         accountId: node.account.id,
         mailbox: node.mailbox,
@@ -322,10 +341,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
         flags: flagsToArray(imapMessage && imapMessage.flags),
         flagState: flagsToState(imapMessage && imapMessage.flags),
         ackToken,
-        delivery: {
-          mode: "at-least-once",
-          duplicatePossible: true
-        }
+        delivery: buildDelivery(inflightEntry)
       };
     }
 
@@ -1083,9 +1099,10 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
           const messageSize = Number(imapMessage.size);
           if (node.maxMessageBytes > 0 && Number.isFinite(messageSize) && messageSize > node.maxMessageBytes) {
             const err = buildTooLargeError(node.maxMessageBytes);
-            if (!markInflightForFetch(ackToken, {
+            const inflightEntry = markInflightForFetch(ackToken, {
               subject: imapMessage.envelope && imapMessage.envelope.subject
-            })) {
+            });
+            if (!inflightEntry) {
               continue;
             }
             stats.tooLarge += 1;
@@ -1093,7 +1110,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
               null,
               {
                 error: diagnostics.errorToObject(err),
-                imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken)
+                imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken, inflightEntry)
               },
               null
             ]);
@@ -1114,16 +1131,16 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
               break;
             }
 
-            const markedInflight = markInflightForFetch(ackToken, {
+            const inflightEntry = markInflightForFetch(ackToken, {
               subject: imapMessage.envelope && imapMessage.envelope.subject
             });
-            if (markedInflight) {
+            if (inflightEntry) {
               stats.parseErrors += 1;
               sendIfOpen([
                 null,
                 {
                   error: diagnostics.errorToObject(err),
-                  imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken)
+                  imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken, inflightEntry)
                 },
                 null
               ]);
@@ -1142,9 +1159,10 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
           }
 
           if (!download || !download.content) {
-            if (!markInflightForFetch(ackToken, {
+            const inflightEntry = markInflightForFetch(ackToken, {
               subject: imapMessage.envelope && imapMessage.envelope.subject
-            })) {
+            });
+            if (!inflightEntry) {
               continue;
             }
             stats.missingSource += 1;
@@ -1156,7 +1174,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                   message: "IMAP message source is missing",
                   code: "IMAP_EMAIL_MISSING_SOURCE"
                 },
-                imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken)
+                imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken, inflightEntry)
               },
               null
             ]);
@@ -1179,10 +1197,11 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
               break;
             }
 
-            if (!markInflightForFetch(ackToken, {
+            const inflightEntry = markInflightForFetch(ackToken, {
               messageId: parsed.messageId,
               subject: parsed.subject
-            })) {
+            });
+            if (!inflightEntry) {
               continue;
             }
 
@@ -1193,10 +1212,11 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                 topic: parsed.subject || "",
                 messageId: parsed.messageId || "",
                 date: parsed.date || imapMessage.internalDate,
-                from: parsed.from ? parsed.from.text : "",
-                to: parsed.to ? parsed.to.text : "",
-                cc: parsed.cc ? parsed.cc.text : "",
-                bcc: parsed.bcc ? parsed.bcc.text : "",
+                from: addressText(parsed.from),
+                to: addressText(parsed.to),
+                cc: addressText(parsed.cc),
+                bcc: addressText(parsed.bcc),
+                addresses: parsed.addresses,
                 text: parsed.text || "",
                 html: parsed.html || undefined,
                 header: headersToObject(parsed.headers)
@@ -1211,10 +1231,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                 internalDate: imapMessage.internalDate,
                 size: imapMessage.size,
                 ackToken,
-                delivery: {
-                  mode: "at-least-once",
-                  duplicatePossible: true
-                }
+                delivery: buildDelivery(inflightEntry)
               }
             };
 
@@ -1235,11 +1252,11 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
               break;
             }
 
-            const markedInflight = markInflightForFetch(ackToken, {
+            const inflightEntry = markInflightForFetch(ackToken, {
               subject: imapMessage.envelope && imapMessage.envelope.subject
             });
 
-            if (markedInflight) {
+            if (inflightEntry) {
               if (isTooLargeError(err)) {
                 stats.tooLarge += 1;
               } else {
@@ -1250,7 +1267,7 @@ module.exports = function registerImapEmailIn(RED, internals = {}) {
                 null,
                 {
                   error: diagnostics.errorToObject(err),
-                  imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken)
+                  imap: buildImapMeta(fetchedUid, uidValidity, imapMessage, ackToken, inflightEntry)
                 },
                 null
               ]);

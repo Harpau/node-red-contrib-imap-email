@@ -32,30 +32,88 @@ function numberValidator(blankAllowed) {
   };
 }
 
-function createJquery() {
-  const values = new Map();
-  const $ = (selector) => ({
-    on() { return this; },
-    toggle() { return this; },
-    prop() { return false; },
-    val(value) {
-      if (arguments.length === 0) {
-        return values.get(selector);
-      }
-      values.set(selector, value);
-      return this;
+function readNodeHtml(file) {
+  return fs.readFileSync(path.join(root, "nodes", file), "utf8");
+}
+
+// The fields of an edit dialog with their attributes, and the section that can
+// be closed when they are in one.
+function readFields(file) {
+  const [, template] = readNodeHtml(file).match(/<script type="text\/html" data-template-name="[^"]+">([\s\S]*?)<\/script>/);
+  const fields = new Map();
+  let details = null;
+  for (const [tag, name, attributes] of template.matchAll(/<(\/?[a-z0-9]+)([^>]*)>/g)) {
+    if (name === "details") {
+      details = { open: / open\b/.test(tag) };
+    } else if (name === "/details") {
+      details = null;
+    } else if (name === "input" || name === "select") {
+      const attrs = Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map((match) => [match[1], match[2]]));
+      fields.set(attrs.id.replace(/^node-(?:config-)?input-/, ""), { attrs, details, value: "", handlers: [], hint: null });
     }
-  });
+  }
+  return fields;
+}
+
+// The part of jQuery that the edit dialogs use. Without fields it only records
+// the values that the dialog sets.
+function createJquery(fields = new Map()) {
+  const values = new Map();
+  const visible = new Map();
+  const byId = new Map([...fields.values()].map((field) => [`#${field.attrs.id}`, field]));
+
+  const $ = (selector) => {
+    const field = byId.get(selector) || (selector.startsWith("<") ? { attrs: {}, text: "", handlers: [] } : undefined);
+    return {
+      length: field ? 1 : 0,
+      on(events, handler) {
+        if (field) field.handlers.push(handler);
+        return this;
+      },
+      toggle(shown) {
+        if (field) field.visible = shown;
+        else visible.set(selector, shown);
+        return this;
+      },
+      prop() { return false; },
+      is() { return Boolean(field && field.value); },
+      attr(name) { return field && field.attrs[name]; },
+      insertAfter(target) {
+        target.field.hint = field;
+        return this;
+      },
+      closest() {
+        return { prop(name, value) { if (field.details) field.details[name] = value; } };
+      },
+      text(value) {
+        field.text = value;
+        return this;
+      },
+      val(value) {
+        if (arguments.length === 0) {
+          return field ? field.value : values.get(selector);
+        }
+        values.set(selector, value);
+        if (field) field.value = String(value);
+        return this;
+      },
+      field
+    };
+  };
   $.values = values;
+  $.visible = visible;
   return $;
 }
 
 function loadEditorDefinitions(file, $ = createJquery()) {
-  const html = fs.readFileSync(path.join(root, "nodes", file), "utf8");
+  const html = readNodeHtml(file);
   const definitions = {};
   const RED = {
     _: (key) => key,
-    nodes: { registerType(type, definition) { definitions[type] = definition; } },
+    nodes: {
+      registerType(type, definition) { definitions[type] = definition; },
+      getType(type) { return definitions[type] || loadEditorDefinitions(editorFiles[type], $)[type]; }
+    },
     validators: {
       number: numberValidator,
       regex: (re) => (v) => re.test(v),
@@ -95,6 +153,49 @@ function invalidProperties(definition, node) {
   return invalid;
 }
 
+// Opens the edit dialog of a node the way the editor does: it fills the fields
+// from the stored properties, calls oneditprepare and validates what the fields
+// contain, with the node still having its stored properties.
+function openDialog(type, node) {
+  const fields = readFields(editorFiles[type]);
+  const $ = createJquery(fields);
+  const definition = loadEditorDefinitions(editorFiles[type], $)[type];
+  node._def = definition;
+
+  for (const [name, field] of fields) {
+    const value = node[name];
+    // A browser drops text that is not a number from a number field.
+    const dropped = field.attrs.type === "number" && Number.isNaN(Number(value));
+    field.value = field.attrs.type === "checkbox" ? value : dropped ? "" : String(value ?? "");
+  }
+  definition.oneditprepare.call(node);
+
+  return {
+    definition,
+    fields,
+    visible: $.visible,
+    set(name, value) {
+      fields.get(name).value = value;
+      fields.get(name).handlers.forEach((handler) => handler());
+    },
+    hint(name) {
+      const { hint } = fields.get(name);
+      return hint && hint.visible ? hint.text : "";
+    },
+    sectionIsOpen(name) {
+      return fields.get(name).details.open;
+    },
+    errors() {
+      const errors = {};
+      for (const [name, spec] of Object.entries(definition.defaults)) {
+        const result = spec.validate ? spec.validate.call(node, fields.get(name).value, {}) : true;
+        if (result !== true) errors[name] = result;
+      }
+      return errors;
+    }
+  };
+}
+
 const editorFiles = {
   "imap-email account": "imap-email-account.html",
   "imap-email in": "imap-email-in.html",
@@ -104,6 +205,8 @@ const editorFiles = {
 module.exports = {
   editorFiles,
   createJquery,
+  readFields,
+  openDialog,
   loadEditorDefinitions,
   invalidProperties
 };
