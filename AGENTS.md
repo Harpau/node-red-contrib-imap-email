@@ -6,6 +6,21 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
+Stand 31.12.2026, in Arbeit: Version `1.3.2` ist ein unveröffentlichter
+Kandidat (PR #44); npm `latest` bleibt `1.3.1`. Inhalt: Laufzeitanforderung
+ImapFlow `^2.15.2` statt `^2.9.1`. ImapFlow vor 2.15.2 baut aus einer kurzen
+Serverantwort, die Milliarden Nachrichten nennt, eine UID-Liste auf; eine
+solche Antwort auf ACK `copy` oder `move` blockierte den Node-RED-Prozess für
+Sekunden oder beendete ihn (nachgestellt mit ImapFlow 2.9.1 und 2.15.0). Ein
+Update ersetzt jetzt ein älteres ImapFlow; frühere Updates behielten es.
+`nodes/` und `lib/` wie 1.3.1; Mailparser `^3.15.11` und die Mindestversionen
+bleiben. Paket, Lockfile und CHANGELOG tragen `1.3.2` ohne Release-Datum.
+Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.2-rc.1` stehen im
+[RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md). Der Test
+des Maintainers steht aus. Release-Datum und der Abschnitt in
+`docs/RELEASE_DE.md` folgen mit dem Release-Commit. Tag, npm-Veröffentlichung,
+GitHub-Release und Katalog-Refresh brauchen eigene Freigaben.
+
 Stand 31.12.2026: Version `1.3.1` ist auf npm als `latest` veröffentlicht,
 Tag `v1.3.1` und GitHub-Release sind öffentlich, die Installation aus der
 Registry ist geprüft. Inhalt: Die Dialoge zeigen und behalten eine
@@ -16,10 +31,10 @@ Mindestversionen wie 1.3.0. Alle Zuordnungen stehen im
 Maintainer hat seinen Test mit dem Testpaket `1.3.1-rc.1` als erfolgreich
 gemeldet, ohne den Umfang zu nennen (siehe
 [RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md)). Der
-Node-RED-Katalog zeigt `1.3.1`; der Release ist abgeschlossen. Offen sind der
-Dependabot-PR #34 zur ImapFlow-Untergrenze und die Entscheidung über eine
-OAuth2-Token-Quelle zur Laufzeit. Die Freigaben für 1.3.1 gelten nicht für
-spätere Releases.
+Node-RED-Katalog zeigt `1.3.1`; der Release ist abgeschlossen. Der
+Dependabot-PR #34 (Lockfile auf ImapFlow 2.15.2) ist seit dem 31.12.2026
+gemergt. Offen ist die Entscheidung über eine OAuth2-Token-Quelle zur Laufzeit.
+Die Freigaben für 1.3.1 gelten nicht für spätere Releases.
 
 Stand 31.12.2026: Version `1.3.0` wurde auf npm veröffentlicht (damals
 `latest`), Tag `v1.3.0` und GitHub-Release sind öffentlich, die Installation
@@ -83,6 +98,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md): Nachweise
+  des unveröffentlichten Kandidaten 1.3.2, Nachstellung, Upgrade-Test und
+  Testpaket `1.3.2-rc.1`.
 - [Release-Nachweis 1.3.1](.github/maintainer/RELEASE_1_3_1_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -241,6 +259,7 @@ Konfigurierbare Flags:
 - Version 1.2.0 (29.12.2026) bringt Fehlermeldungen mit Servertext, weitere Beispiele und ein neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
 - Version 1.3.0 (31.12.2026) bringt Wiederzustellungs-Kennzeichen, strukturierte Adressen und gegliederte, prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
 - Version 1.3.1 (31.12.2026) behält Umgebungsvariablen in Zahlenfeldern beim Schließen eines Dialogs; Laufzeit, Laufzeitanforderungen und Mindestversionen wie 1.3.0.
+- Version 1.3.2 ist ein unveröffentlichter Kandidat: Laufzeitanforderung ImapFlow ^2.15.2 bei unverändertem Mailparser ^3.15.11 und unveränderten Mindestversionen; Laufzeitcode wie 1.3.1.
 
 ## package.json-Regeln
 
@@ -342,4 +361,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0 und 1.3.1 erlauben keine weiteren Veröffentlichungen.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0 und 1.3.1 erlauben keine weiteren Veröffentlichungen, auch nicht für den Kandidaten 1.3.2.

@@ -1,0 +1,144 @@
+# Lokale Abnahme: Version 1.3.2
+
+Stand: 31. Dezember 2026. Paket:
+`@compeso/node-red-contrib-imap-email@1.3.2`, Commit `716fab8` auf dem Branch
+`claude/imapflow-min-2.15.2`
+([PR #44](https://github.com/Harpau/node-red-contrib-imap-email/pull/44)). Die
+Version ist ein unveröffentlichter Kandidat ohne Release-Datum, nicht getaggt.
+Eine lesende npm-Abfrage am 31.12.2026 ergab `1.3.1` als neueste Version und
+Dist-Tag `latest`; `1.3.2` war unbenutzt.
+
+## Anlass
+
+Dependabot-PR #34 hob das Lockfile von ImapFlow 2.15.0 auf 2.15.2 und wurde am
+31.12.2026 gemergt (Merge-Commit `d934e79`). Die dort zitierten Release-Notes
+nennen ImapFlow 2.15.2 ein Sicherheits-Release: Ein IMAP-Server konnte den
+Prozess mit kurzen Antworten, die Millionen Nachrichten nennen (VANISHED,
+COPYUID, ESEARCH), blockieren oder beenden. Das Changelog im Paket ImapFlow
+2.15.2 nennt den Fix „bound what short server responses can cost“.
+
+Eine Advisory ist dazu nicht veröffentlicht: Die GitHub-Advisory-Datenbank hatte
+am 31.12.2026 keinen Eintrag für ImapFlow, und `npm audit` meldet für ImapFlow
+2.15.0 nichts.
+
+Das Lockfile wird nicht ausgeliefert. Die deklarierte Anforderung `^2.9.1` ließ
+ältere Versionen zu, und ein Update des Pakets ersetzt ein installiertes
+ImapFlow nicht, solange es zur Anforderung passt. In der Installation des
+Maintainers lag bei der lesenden Kontrolle am 31.12.2026 ImapFlow 2.9.1, die
+niedrigste erlaubte Version.
+
+## Nachstellung
+
+Der synthetische IMAP-Server der Tests beantwortet `UID COPY` oder `UID MOVE`
+mit der einen Zeile `OK [COPYUID 123 1:4294967295 1:4294967295] completed`. Je
+Lauf ein eigener Prozess, Node.js 26.12.1, `messageCopy()` und `messageMove()`
+direkt aufgerufen:
+
+| ImapFlow | Heap-Grenze | Ergebnis |
+| --- | --- | --- |
+| 2.9.1 | 512 MB | Prozess endet mit „JavaScript heap out of memory“, bei copy und bei move |
+| 2.15.0 | 512 MB | wie 2.9.1 |
+| 2.15.0 | Standard | copy kehrt nach 14,5 s zurück; 2,5 GB Heap, UID-Map mit 16 777 216 Einträgen. So lange ist der Prozess blockiert. |
+| 2.15.2 | 512 MB | Antwort nach 1 ms, keine UID-Map, 13 MB Heap, bei copy und bei move |
+| 2.16.0 | 512 MB | wie 2.15.2 |
+
+Das Paket liest die UID-Map nicht. ACK `copy` und `move` werten nur aus, ob der
+Aufruf gelingt; mit ImapFlow 2.15.2 und 2.16.0 gelingen beide.
+
+Nicht belegt: Eine unaufgeforderte Zeile `* VANISHED 1:4294967295` beim Abruf
+verhielt sich mit 2.9.1, 2.15.0 und 2.15.2 gleich (2 bis 3 Sekunden,
+16 777 216 `expunge`-Ereignisse, Abruf erfolgreich). Dieser Versuch zeigt keinen
+Unterschied. ESEARCH wurde nicht nachgestellt.
+
+## Änderungen und zugehörige Commits
+
+| Commit | Inhalt |
+| --- | --- |
+| `990130a` | ImapFlow `^2.15.2` statt `^2.9.1`, Version `1.3.2` in Paket und Lockfile, Metadaten-Test, neuer Bibliotheksvertragstest für die übergroße COPYUID-Antwort |
+| `716fab8` | Changelog-Abschnitt `1.3.2` ohne Release-Datum; `docs/KNOWN_ISSUES.md` nennt die neue Anforderung und die ImapFlow-Version des Lockfiles |
+
+Gegenüber dem Tag `v1.3.1` sind `nodes/`, `lib/`, `examples/` und `README.md`
+unverändert. Mailparser `^3.15.11`, Node.js `>=22.0.0` und Node-RED `>=4.0.0`
+bleiben. ImapFlow 2.15.2 und 2.16.0 verlangen Node.js `>=20.0.0`. Das Paket hat
+weiterhin 30 Dateien.
+
+Das Lockfile löst ImapFlow 2.15.2 auf, die neue Untergrenze. Die Unit-Tests
+laufen damit auf der niedrigsten erlaubten Version; die Integration installiert
+das Paket ohne Lockfile und läuft auf der neuesten.
+
+## Automatische Prüfung des Stands
+
+Umgebung: Node.js 26.12.1, macOS. Die ersten vier Zeilen liefen im exportierten
+Commit `716fab8`.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm ci --engine-strict --no-audit --no-fund` | Erfolgreich; ImapFlow 2.15.2, Mailparser 3.15.15, Nodemailer 11.4.1 |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm test` | 386/386 Tests bestanden (vorher 385), keine übersprungenen |
+| `npm run pack:check` | 30 Dateien |
+| Neuer Vertragstest mit ImapFlow 2.15.2 | bestanden in 56 ms |
+| Neuer Vertragstest gegen ImapFlow 2.15.0 in einer Arbeitskopie | hängt; nach mehr als 6 Minuten beendet |
+| Tarball `1.3.2` als Verbraucher ohne Repository-Lockfile mit `--engine-strict` | Erfolgreich; Auflösung ImapFlow 2.16.0, Mailparser 3.15.17, Nodemailer 11.4.1; alle 30 Dateien identisch; Produktions-Audit ohne Befund |
+| Isolierte Integration mit dem Tarball `1.3.2`, Node-RED 4.1.18 und 5.0.10 | je 21/21 Tests bestanden, mit ImapFlow 2.16.0 |
+| Isolierte Integration mit dem Testpaket `1.3.2-rc.1`, Node-RED 4.1.18 und 5.0.10 | je 21/21 Tests bestanden, mit ImapFlow 2.16.0 |
+
+## Upgrade einer bestehenden Installation
+
+Nachgebaut in einem leeren Verzeichnis mit den npm-Argumenten, die Node-RED für
+die Installation eines Moduls verwendet (`--save --save-prefix=~ --omit=dev
+--engine-strict`):
+
+| Schritt | Paket | Installiertes ImapFlow |
+| --- | --- | --- |
+| Ausgangsstand: `1.1.1` aus der Registry, ImapFlow nur als Abhängigkeit des Pakets | `1.1.1` | 2.9.1 |
+| Update auf das veröffentlichte `1.3.1` | `1.3.1` | 2.9.1, unverändert |
+| Installation des Testpakets aus der Datei | `1.3.2-rc.1` | 2.16.0 |
+
+Nach dem letzten Schritt sind alle 30 installierten Dateien identisch zum
+Testpaket, und der Produktions-Audit ist ohne Befund.
+
+## Tarballs
+
+Stand aus `716fab8`, nicht abgelegt und mit `npm pack` reproduzierbar; zweimal
+gepackt, beide Male dieselbe Prüfsumme:
+`e73d947c6092f9629ed4654e8684b91d7adbff728db6e23eb3b271c0ef4bb83c`
+
+Testpaket, Datei `compeso-node-red-contrib-imap-email-1.3.2-rc.1.tgz`,
+unversioniert im Wurzelverzeichnis, gebaut aus dem exportierten Commit
+`716fab8`:
+`bd5fad6ab9208689fc2f3d871df93ea6cf5841b2fb2b010a1ff9530e0f484da2`
+
+Beide haben 30 Dateien, 93 590 und 93 596 Bytes komprimiert. Sie unterscheiden
+sich nur in der Versionsnummer in `package.json`. Dieses Protokoll und
+`AGENTS.md` werden nicht ausgeliefert.
+
+Der Release-Commit setzt das Datum im Changelog und ergänzt
+`docs/RELEASE_DE.md`; das ändert Tarball und Prüfsumme.
+
+## Nicht geprüft
+
+- Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
+- Anmeldung, Empfang und ACK-Aktionen an einem echten Postfach mit ImapFlow
+  2.15.2 oder neuer. Der Test des Maintainers steht aus.
+- Der Upload über den Paletten-Manager einer laufenden Node-RED-Instanz. Das
+  Upgrade ist mit den npm-Argumenten von Node-RED nachgebaut.
+- Der echte Editor; `nodes/` ist gegenüber `1.3.1` unverändert.
+- Die Änderungen in ImapFlow zwischen 2.9.1 und 2.16.0 im Einzelnen. Nachweis
+  sind die Vertragstests mit 2.15.2 und die Integration mit 2.16.0.
+- VANISHED- und ESEARCH-Antworten, siehe Nachstellung.
+
+## Offene Release-Voraussetzungen
+
+1. Merge von PR #44 nach `main` mit grünem Check `Required checks`.
+2. Test des Maintainers mit `1.3.2-rc.1`. Vorgesehen sind in Abschnitt 5 der
+   [Release-Checkliste](../../docs/RELEASE_DE.md) gültige und falsche Anmeldung,
+   Deploy, Empfang sowie ACK `flag`, `copy`, `move` und `delete`. Zusätzlich für
+   diese Version: Nach dem Upload liegt in der Installation ImapFlow 2.15.2
+   oder neuer.
+3. Release-Commit mit Datum im Changelog und dem Abschnitt in
+   `docs/RELEASE_DE.md`.
+4. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach
+   Prüfung der Registry-Installation, Katalog-Refresh und Release-Nachweis.
+
+Die Freigaben für frühere Releases gelten nicht für `1.3.2`.
