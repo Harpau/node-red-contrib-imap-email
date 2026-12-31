@@ -73,7 +73,10 @@ Die GitHub-CI hat die Korrektur geprüft, erfolgreich auf Node.js 22.0.0, 22.x,
   [52993870068](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52993870068)
   auf dem Merge-Commit `d2ae614`
 
-Der Release-Commit `4fc402b` wird mit dem Pull Request dieses Branches geprüft.
+Der vorbereitete Stand `bdb4325` mit dem Release-Commit `4fc402b` wurde im
+[PR #42](https://github.com/Harpau/node-red-contrib-imap-email/pull/42) auf
+denselben Versionen erfolgreich geprüft, Lauf
+[52994694254](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52994694254).
 
 ## Update und Prüfung im echten Editor
 
@@ -101,6 +104,20 @@ unter 5.0.10 (Zahl über die Variable, danach wieder eine Variable) sowie die
 Übernahme (Deploy) in beiden Versionen; `flows.json` enthielt danach alle
 Variablen.
 
+## Test des Maintainers mit dem Testpaket (31. Dezember 2026)
+
+Der Maintainer hat das Testpaket in seiner lokalen Node-RED-Installation unter
+`~/.node-red` installiert und am 31. Dezember 2026 „Test erfolgreich“ gemeldet.
+**Welche Punkte er geprüft hat, hat er nicht angegeben**; einzelne Funktionen
+gelten durch diese Meldung nicht als nachgewiesen. Die übrigen Angaben wurden
+am selben Tag lesend an der Installation festgestellt.
+
+| Punkt | Nachweis |
+| --- | --- |
+| Laufzeit | Node-RED 5.0.11 (global installiert), Node.js 26.12.1; Neustart nach der Installation des Pakets |
+| Installierter Stand | `1.3.1-rc.1`; die abgelegte Paketdatei hat die Prüfsumme des Testpakets, alle 30 installierten Dateien sind bytegleich zu seinem Inhalt |
+| Aufgelöste Abhängigkeiten | ImapFlow 2.9.1 (niedrigste erlaubte Version), Mailparser 3.15.15, Nodemailer 11.4.1 |
+
 ## Tarballs
 
 Release-Stand aus `4fc402b`, nicht abgelegt und mit `npm pack` reproduzierbar;
@@ -122,8 +139,9 @@ Wird an einem anderen Tag veröffentlicht, ist das Datum im Changelog und in
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
-- Ein Test des Maintainers mit `1.3.1-rc.1` liegt noch nicht vor.
-- Anmeldung, Empfang und ACK-Aktionen bei einem Provider mit diesem Paket.
+- Anmeldung, Empfang und ACK-Aktionen bei einem Provider mit diesem Paket gelten
+  nicht als nachgewiesen, solange der Maintainer den Umfang seines Tests nicht
+  nennt.
 
 Bekannt und nicht geändert:
 
@@ -135,10 +153,12 @@ Bekannt und nicht geändert:
 
 ## Offene Release-Voraussetzungen
 
-1. Pull Request dieses Branches mit grünem Check `Required checks` nach `main`.
-2. Test des Maintainers mit `1.3.1-rc.1` oder seine Entscheidung, darauf zu
-   verzichten; vorgesehen ist der Umfang aus Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md).
+1. Merge von PR #42 nach `main` mit grünem Check `Required checks`.
+2. Erledigt: Test des Maintainers mit `1.3.1-rc.1`, am 31. Dezember 2026 als
+   erfolgreich gemeldet. Den Umfang hat er nicht angegeben. Vorgesehen sind in
+   Abschnitt 5 der [Release-Checkliste](../../docs/RELEASE_DE.md) gültige und
+   falsche Anmeldung, Deploy, Empfang sowie ACK `flag`, `copy`, `move` und
+   `delete`.
 3. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach
    Prüfung der Registry-Installation, Katalog-Refresh und Release-Nachweis.
 

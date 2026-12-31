@@ -13,8 +13,9 @@ Inhalt: Die Dialoge zeigen und behalten eine Umgebungsvariable wie
 leeren Wert (PR #41). Laufzeit, Laufzeitanforderungen und Mindestversionen wie
 1.3.0. Paket, Lockfile und CHANGELOG tragen `1.3.1` mit Datum 31.12.2026.
 Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.1-rc.1` stehen im
-[RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md); ein Test
-des Maintainers liegt noch nicht vor. Wird an einem anderen Tag veröffentlicht,
+[RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md). Der
+Maintainer hat seinen Test mit diesem Paket am 31.12.2026 als erfolgreich
+gemeldet, ohne den Umfang zu nennen. Wird an einem anderen Tag veröffentlicht,
 sind das Datum im CHANGELOG und in `docs/RELEASE_DE.md` anzupassen. Tag,
 npm-Veröffentlichung, GitHub-Release und Katalog-Refresh brauchen eigene
 Freigaben.
@@ -83,8 +84,8 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 Vor neuen Änderungen lesen:
 
 - [RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md): Nachweise
-  des vorbereiteten Stands 1.3.1, Testpaket `1.3.1-rc.1` und offene
-  Release-Voraussetzungen.
+  des vorbereiteten Stands 1.3.1, Testpaket `1.3.1-rc.1`, Test des Maintainers
+  und offene Release-Voraussetzungen.
 - [Release-Nachweis 1.3.0](.github/maintainer/RELEASE_1_3_0_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.

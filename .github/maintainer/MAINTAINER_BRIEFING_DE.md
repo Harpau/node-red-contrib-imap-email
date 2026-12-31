@@ -52,8 +52,9 @@ Stand 31.12.2026: Version `1.3.1` ist fuer die Veroeffentlichung vorbereitet,
 aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.3.0`. Sie
 behebt einen Datenverlust im Editor: Eine Umgebungsvariable in einem Zahlenfeld
 wurde beim Schliessen des Dialogs ueberschrieben. Nachweise und Testpaket stehen
-im [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md). Test des Maintainers,
-Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+im [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md), ebenso die
+Erfolgsmeldung des Maintainers (Umfang nicht genannt). Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
