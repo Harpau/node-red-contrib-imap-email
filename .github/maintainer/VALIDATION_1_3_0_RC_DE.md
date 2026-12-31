@@ -9,6 +9,11 @@ Changelog-Abschnitt heißt „Unpublished release candidate“. Eine lesende
 npm-Abfrage am 30.12.2026 ergab `1.2.0` als neueste Version und Dist-Tag
 `latest`; `1.3.0` war unbenutzt.
 
+Ergänzt am 31. Dezember 2026: PR #38 ist mit Merge-Commit `b3cdb83` in `main`,
+und der Release-Commit `2bd66dd` setzt das Release-Datum 31.12.2026. Der daraus
+entstehende Release-Stand steht im Abschnitt „Release-Stand vom
+31. Dezember 2026“; die Abschnitte davor beschreiben den Kandidaten.
+
 ## Anlass
 
 Die lesende Revision vom 22. Dezember 2026 nannte als drittes Paket den Komfort.
@@ -77,7 +82,12 @@ nicht ausgeführt.
 Die GitHub-CI hat `29c55dc` geprüft: PR-Lauf
 [52622100020](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52622100020),
 erfolgreich auf Node.js 22.0.0, 22.x, 24.x und 26.x sowie in der isolierten
-Integration gegen Node-RED 4.1.18 und 5.0.10.
+Integration gegen Node-RED 4.1.18 und 5.0.10. Ebenso erfolgreich waren der
+PR-Lauf
+[52830719210](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52830719210)
+auf `6a66677` (nur dieses Protokoll und `AGENTS.md` geändert) und der Main-Lauf
+[52865571936](https://github.com/Harpau/node-red-contrib-imap-email/actions/runs/52865571936)
+auf `b3cdb83`.
 
 ## Prüfung im echten Editor
 
@@ -124,6 +134,36 @@ am selben Tag lesend an der Installation festgestellt.
 | Installierter Stand | `1.3.0-rc.1`; die abgelegte Paketdatei hat die Prüfsumme des Testpakets, alle 30 installierten Dateien sind bytegleich zu seinem Inhalt |
 | Aufgelöste Abhängigkeiten | ImapFlow 2.9.1 (niedrigste erlaubte Version), Mailparser 3.15.15, Nodemailer 11.4.1 |
 
+## Release-Stand vom 31. Dezember 2026
+
+Der Maintainer hat am 31.12.2026 die Vorbereitung des Release beauftragt. Der
+Release-Commit `2bd66dd` setzt die Überschrift des Changelog-Eintrags auf
+`1.3.0 - 2026-12-31`, entfernt dort den Kandidatenhinweis und ergänzt in
+`docs/RELEASE_DE.md` den Abschnitt „Release 1.3.0“ sowie einen Verweis in
+Abschnitt 5. Sonst ändert sich keine ausgelieferte Datei.
+
+Release-Stand mit diesem Datum, Tarball nicht abgelegt und mit `npm pack`
+reproduzierbar; zweimal gepackt, beide Male dieselbe Prüfsumme:
+`9944b89068c6d1031b8e5e6e7966604c1e4be3c4a50e83cc7d8665417a4f4400`
+
+30 Dateien, 91 927 Bytes komprimiert, 347,3 kB entpackt. Dieser Stand ersetzt
+den Kandidaten-Stand `eea1fc3…`. Vom getesteten Testpaket `1.3.0-rc.1`
+unterscheidet er sich in drei Dateien: der Versionsnummer in `package.json`, der
+Überschrift und dem entfernten Kandidatenhinweis in `CHANGELOG.md` und den
+genannten Ergänzungen in `docs/RELEASE_DE.md`. Die übrigen 27 Dateien, darunter
+alles in `nodes/`, `lib/` und `examples/` sowie das README, sind bytegleich.
+
+| Prüfung dieses Stands | Ergebnis |
+| --- | --- |
+| `npm ci --engine-strict` und `npm test` im exportierten Commit | 378/378 Tests bestanden, keine übersprungenen |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm run pack:check` | 30 Dateien |
+| Tarball als Verbraucher ohne Repository-Lockfile mit `--engine-strict` | Erfolgreich; Auflösung ImapFlow 2.15.3, Mailparser 3.15.17, Nodemailer 11.4.1; alle 30 Dateien identisch; Produktions-Audit ohne Befund |
+| Isolierte Node-RED-4.1.18- und -5.0.10-Integration mit diesem Tarball | je 20/20 Tests bestanden |
+
+Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
+ändert Tarball und Prüfsumme wieder.
+
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
@@ -140,12 +180,17 @@ Das Feld hat denselben Eingabetyp wie in `1.2.0`.
 
 ## Offene Release-Voraussetzungen
 
-1. PR #38 nach `main` mergen.
-2. Umfang des Maintainer-Tests festhalten und entscheiden, ob er als
+1. Erledigt: PR #38 ist in `main` gemergt (Merge-Commit `b3cdb83`), der
+   Release-Commit `2bd66dd` ist erstellt.
+2. Offen: Release-Commit über einen Pull Request mit grünem Check
+   `Required checks` nach `main` bringen.
+3. Offen: Umfang des Maintainer-Tests festhalten und entscheiden, ob er als
    Provider-Abnahme nach Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md) genügt.
-3. Release-Commit mit Datum im Changelog und Abschnitt in `docs/RELEASE_DE.md`.
-4. Tag, npm-Veröffentlichung und GitHub-Release, jeweils mit eigener Freigabe;
-   danach Katalog-Refresh und Release-Nachweis.
+   [Release-Checkliste](../../docs/RELEASE_DE.md) genügt. Vorgesehen sind dort
+   gültige und falsche Anmeldung, Deploy, Empfang sowie ACK `flag`, `copy`,
+   `move` und `delete`.
+4. Offen: Tag `v1.3.0`, npm-Veröffentlichung und GitHub-Release, jeweils mit
+   eigener Freigabe; danach Kontrolle der Registry-Installation,
+   Katalog-Refresh und Release-Nachweis.
 
 Die Freigaben für frühere Releases gelten nicht für `1.3.0`.
