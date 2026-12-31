@@ -483,6 +483,29 @@ test("installed package in actual Node-RED: deploy, credentials and lifecycle", 
     assert.ok(statuses.every(status => status.fill === "red" && !["connected", "checking connection"].includes(status.text)));
   });
 
+  await scenario("a number setting takes its value from an environment variable", {}, async server => {
+    const mark = harness.mark();
+    let flows = baseFlow(server, { ack: true });
+    flows = change(flows, "flow-main", { env: [
+      { name: "LIMIT", value: "7", type: "num" },
+      { name: "TOO_LARGE", value: "999999", type: "str" },
+      { name: "NOT_A_NUMBER", value: "soon", type: "str" }
+    ] });
+    flows = change(flows, "input-main", { batchSize: "${LIMIT}", maxInflight: "$(LIMIT)", maxUidPerCommand: "${TOO_LARGE}" });
+    flows = change(flows, "ack-main", { batchSize: "${NOT_A_NUMBER}", maxUidPerCommand: "${IMAP_EMAIL_TEST_UNSET}" });
+    await harness.deploy(flows);
+    await harness.waitStatus(mark, "input-main", "connected");
+    await settled(server);
+
+    const inputNode = harness.node("input-main");
+    assert.equal(inputNode.batchSize, 7);
+    assert.equal(inputNode.maxInflight, 7);
+    assert.equal(inputNode.maxUidPerCommand, 5000, "the allowed range applies to the value of the variable");
+    const ackNode = harness.node("ack-main");
+    assert.equal(ackNode.batchSize, 100, "the default applies when the value is not a number");
+    assert.equal(ackNode.maxUidPerCommand, 500, "the default applies when the variable is not set");
+  });
+
   await scenario("a fresh Node-RED process loads persisted flows and credentials and probes without deploy or trigger", {}, async server => {
     const mark = harness.mark();
     await harness.deploy(baseFlow(server, { ack: true }));
