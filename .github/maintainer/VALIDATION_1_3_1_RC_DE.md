@@ -2,9 +2,15 @@
 
 Stand: 31. Dezember 2026. Paket:
 `@compeso/node-red-contrib-imap-email@1.3.1`, Release-Commit `4fc402b` auf dem
-Branch `claude/release-1.3.1`. Die Version ist vorbereitet, aber nicht getaggt
-und nicht veröffentlicht. Eine lesende npm-Abfrage am 31.12.2026 ergab `1.3.0`
-als neueste Version und Dist-Tag `latest`; `1.3.1` war unbenutzt.
+Branch `claude/release-1.3.1`. Bei der Vorbereitung ergab eine lesende
+npm-Abfrage am 31.12.2026 `1.3.0` als neueste Version und Dist-Tag `latest`;
+`1.3.1` war unbenutzt.
+
+Veröffentlicht am 31. Dezember 2026: Version `1.3.1` ist mit Tag `v1.3.1` auf
+npm als `latest` verfügbar, der GitHub-Release ist öffentlich, und der Eintrag
+im Node-RED-Katalog zeigt `1.3.1`. Den veröffentlichten Stand ordnet der
+[Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) zu; dieses Protokoll beschreibt
+den Prüfstand davor.
 
 ## Anlass
 
@@ -153,13 +159,20 @@ Bekannt und nicht geändert:
 
 ## Offene Release-Voraussetzungen
 
-1. Merge von PR #42 nach `main` mit grünem Check `Required checks`.
+1. Erledigt: PR #41 (Merge-Commit `d2ae614`) und PR #42 (Merge-Commit
+   `100e869`) sind in `main`; die GitHub-Actions-Läufe auf dem PR-Stand, auf
+   `main` und für den Tag waren erfolgreich.
 2. Erledigt: Test des Maintainers mit `1.3.1-rc.1`, am 31. Dezember 2026 als
    erfolgreich gemeldet. Den Umfang hat er nicht angegeben. Vorgesehen sind in
    Abschnitt 5 der [Release-Checkliste](../../docs/RELEASE_DE.md) gültige und
    falsche Anmeldung, Deploy, Empfang sowie ACK `flag`, `copy`, `move` und
    `delete`.
-3. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach
-   Prüfung der Registry-Installation, Katalog-Refresh und Release-Nachweis.
+3. Erledigt: Der Maintainer hat Tag `v1.3.1` und GitHub-Release jeweils
+   gesondert freigegeben und die npm-Veröffentlichung selbst ausgeführt. Die
+   Registry-Installation ist geprüft.
+4. Erledigt: Der Eintrag im Node-RED-Katalog zeigte bei der lesenden Kontrolle
+   um 17:24 UTC `1.3.1`; der [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) ist
+   angelegt.
 
-Die Freigaben für frühere Releases gelten nicht für `1.3.1`.
+Die Freigaben für frühere Releases galten nicht für `1.3.1`; die Freigaben für
+`1.3.1` gelten nicht für spätere Releases.
