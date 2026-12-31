@@ -6,6 +6,20 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
+Stand 31.12.2026: Version `1.3.1` ist für die Veröffentlichung vorbereitet,
+aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.3.0`.
+Inhalt: Die Dialoge zeigen und behalten eine Umgebungsvariable wie
+`${BATCH_SIZE}` in einem Zahlenfeld; vorher überschrieb „Fertig“ sie mit einem
+leeren Wert (PR #41). Laufzeit, Laufzeitanforderungen und Mindestversionen wie
+1.3.0. Paket, Lockfile und CHANGELOG tragen `1.3.1` mit Datum 31.12.2026.
+Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.1-rc.1` stehen im
+[RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md). Der
+Maintainer hat seinen Test mit diesem Paket am 31.12.2026 als erfolgreich
+gemeldet, ohne den Umfang zu nennen. Wird an einem anderen Tag veröffentlicht,
+sind das Datum im CHANGELOG und in `docs/RELEASE_DE.md` anzupassen. Tag,
+npm-Veröffentlichung, GitHub-Release und Katalog-Refresh brauchen eigene
+Freigaben.
+
 Stand 31.12.2026: Version `1.3.0` ist auf npm als `latest` veröffentlicht,
 Tag `v1.3.0` und GitHub-Release sind öffentlich, die Installation aus der
 Registry ist geprüft. Inhalt: Kennzeichen für erneut ausgegebene Nachrichten
@@ -69,6 +83,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.3.1](.github/maintainer/VALIDATION_1_3_1_RC_DE.md): Nachweise
+  des vorbereiteten Stands 1.3.1, Testpaket `1.3.1-rc.1`, Test des Maintainers
+  und offene Release-Voraussetzungen.
 - [Release-Nachweis 1.3.0](.github/maintainer/RELEASE_1_3_0_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -221,6 +238,7 @@ Konfigurierbare Flags:
 - Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht).
 - Version 1.2.0 (29.12.2026) bringt Fehlermeldungen mit Servertext, weitere Beispiele und ein neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
 - Version 1.3.0 (31.12.2026) bringt Wiederzustellungs-Kennzeichen, strukturierte Adressen und gegliederte, prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
+- Version 1.3.1 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Umgebungsvariablen in Zahlenfeldern bleiben beim Schließen eines Dialogs erhalten; Laufzeit, Laufzeitanforderungen und Mindestversionen wie 1.3.0.
 
 ## package.json-Regeln
 
@@ -272,7 +290,7 @@ Tests müssen insbesondere abdecken:
 - Parser-Worker: Zeit-, Heap- und Startgrenze, Frist erst nach Download-Ende und Bereitmeldung, kein Laden von Mailparser im Node-RED-Thread
 - Standardgrenze für die Nachrichtengröße und Fehlerausgabe mit ACK-Token bei überschrittenen Grenzen
 - STARTTLS-Pflicht für Accounts ohne TLS und die Option Unencrypted
-- Editor-Dialoge: Wertebereiche und Flag-Regeln stimmen mit der Laufzeit überein; eine Zahl außerhalb des Bereichs erzeugt nur einen Hinweis und macht den Node nicht ungültig
+- Editor-Dialoge: Wertebereiche und Flag-Regeln stimmen mit der Laufzeit überein; eine Zahl außerhalb des Bereichs erzeugt nur einen Hinweis und macht den Node nicht ungültig; eine Umgebungsvariable in einem Zahlenfeld wird angezeigt, bleibt beim Schließen erhalten und gilt als gültig
 - Wiederzustellungs-Kennzeichen: Zählung über abgelaufene Inflight-Einträge hinweg, begrenzt nach Zeit und Anzahl, Ende mit erfolgreichem ACK, unverändertes ACK-Token
 - Strukturierte Adressen: Aufbau im Parser-Worker, Gruppen, mehrfache und fehlende Header
 - Upgrade bestehender Flows: Nodes, die eine frühere Version gespeichert hat, bleiben im Editor gültig; neue Einstellungen akzeptieren fehlende und leere Werte und verwenden dann ihren Standardwert
@@ -322,4 +340,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0 und 1.3.0 erlauben keine weiteren Veröffentlichungen.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0 und 1.3.0 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.3.1.

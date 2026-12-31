@@ -137,14 +137,40 @@ mit dem Testpaket `1.3.0-rc.1` sind im Quellrepository dokumentiert:
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.3.0` ist abgeschlossen: PR #39 ist gemergt, `v1.3.0` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.0` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.3.0` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom getesteten Testpaket in der Versionsnummer, der Changelog-Ueberschrift
 und diesem Abschnitt der Checkliste; die automatischen Pruefungen wurden fuer
-ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.0`. Die
+ihn wiederholt. Der Node-RED-Katalog zeigte `1.3.0`. Die
 ausdrueckliche menschliche Freigabe galt fuer diesen Release. Spaetere
 Aenderungen dieser Checkliste im Repository sind kein Bestandteil des
 veroeffentlichten Tarballs.
+
+## Release 1.3.1 am 31. Dezember 2026
+
+Kompatible Fehlerbehebung im Editor: Steht in einem Zahlenfeld eine
+Umgebungsvariable wie `${BATCH_SIZE}`, zeigen die drei Dialoge sie an und
+behalten sie beim Schliessen mit `Fertig`. Vorher war das Feld leer, und
+`Fertig` ueberschrieb die Variable mit einem leeren Wert. Dasselbe gilt fuer
+andere gespeicherte Werte, die der Browser nicht als Zahl annimmt. Hilfe und
+README beschreiben Umgebungsvariablen in Zahlenfeldern. Dateien in `lib/` und
+`nodes/*.js`, ImapFlow `^2.9.1`, Mailparser `^3.15.11` und die Mindestversionen
+Node.js `>=22.0.0` / Node-RED `>=4.0.0` sind gegenueber `1.3.0` unveraendert.
+
+Fuer Bestandsnutzer: Das Update stellt eine bereits ueberschriebene Variable
+nicht wieder her. In ein Feld, das leer ist oder eine Zahl enthaelt, laesst der
+Browser keine Variable eintippen; sie kommt ueber einen Import oder die
+Flow-Datei in den Node.
+
+Lokale Pruefungen, CI-Laeufe und das Testpaket `1.3.1-rc.1` sind im
+Quellrepository dokumentiert:
+
+- `.github/maintainer/VALIDATION_1_3_1_RC_DE.md`
+
+Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
+nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
+keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
+gelten dafuer nicht.
 
 ## 1. Stand und Voraussetzungen
 
@@ -331,7 +357,8 @@ des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
 dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
 `1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0, der mit
-`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0. Fehlt die
+`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0. Den Pruefstand von
+`1.3.1` nennt das RC-Pruefprotokoll 1.3.1. Fehlt die
 externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 

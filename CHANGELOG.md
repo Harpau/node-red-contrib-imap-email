@@ -2,7 +2,7 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
-## Unreleased
+## 1.3.1 - 2026-12-31
 
 ### Fixed
 
@@ -10,8 +10,9 @@ All notable changes to `@compeso/node-red-contrib-imap-email` are documented her
   in a number setting. The field was empty, and closing the dialog with `Done`
   overwrote the variable with an empty value. The same applies to any other
   stored value that the browser does not accept as a number, for example `0x10`.
-  Versions 1.2.0 and 1.3.0 were checked and are affected; a flow that such a
-  dialog already saved needs the variable entered again.
+  Versions 1.2.0 and 1.3.0 were checked and are affected. The update does not
+  bring back a variable that such a dialog already overwrote; restore it by
+  importing the flow or editing the flow file.
 
 ### Documentation
 

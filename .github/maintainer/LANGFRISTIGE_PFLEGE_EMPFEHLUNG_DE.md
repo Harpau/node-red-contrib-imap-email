@@ -96,6 +96,11 @@ zeigt `1.3.0`. Nachweise: [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) und
 [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md). Die Freigaben gelten nicht
 fuer spaetere Veroeffentlichungen.
 
+Stand 31.12.2026: Patch-Release `1.3.1` (Umgebungsvariablen in Zahlenfeldern der
+Editor-Dialoge bleiben erhalten) ist vorbereitet, aber nicht getaggt und nicht
+veroeffentlicht. Nachweise und offene Schritte:
+[RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
+
 ## 4. Pull-Request-Pruefung
 
 Jeder PR sollte beantworten:
