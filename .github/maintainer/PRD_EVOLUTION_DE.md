@@ -23,6 +23,11 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigt `1.2.0`
 [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) und im
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md).
 
+Stand 31.12.2026: Version `1.3.0` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht (siehe Abschnitt 5). Nachweise
+stehen im [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md); die
+Veroeffentlichungsfreigabe ist offen.
+
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -182,7 +187,23 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) und im
   [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md).
 
+### Vorbereitete Version 1.3.0 (unveroeffentlicht)
+
+- `msg.imap.delivery` kennzeichnet eine erneut ausgegebene Nachricht mit
+  `redelivered` und zaehlt mit `attempt` die Zustellungen. Die Zaehlung liegt
+  nur im Speicher; das ACK-Token ist unveraendert.
+- `msg.email.addresses` liefert die Adress-Header als Listen von Name und
+  Adresse. Die Textfelder enthalten alle Adressen, wenn ein Header mehrfach
+  vorkommt.
+- Editor-Dialoge mit Abschnitten, Hinweis auf den verwendeten Wert bei Zahlen
+  ausserhalb des Bereichs, Pruefung von Zielordner und Flags im ACK-Node.
+- Paket und Lockfile tragen `1.3.0`, das Changelog das Datum 31.12.2026; nicht
+  getaggt, nicht veroeffentlicht. Nachweise und offene Voraussetzungen im
+  [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md).
+
 ### Spaetere Ideen ohne Versionszusage
+
+- OAuth2-Token-Quelle zur Laufzeit; Umsetzung nicht entschieden
 
 - zusaetzliche sichere ACK-Varianten nur mit klarer IMAP-Bestaetigung
 - bessere Flow-Beispiele fuer typische Verarbeitungspfade

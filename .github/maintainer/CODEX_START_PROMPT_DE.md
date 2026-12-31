@@ -26,6 +26,8 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/VALIDATION_1_1_2_RC_DE.md`
 - `.github/maintainer/RELEASE_1_1_2_DE.md`
 - `.github/maintainer/VALIDATION_1_2_0_RC_DE.md`
+- `.github/maintainer/RELEASE_1_2_0_DE.md`
+- `.github/maintainer/VALIDATION_1_3_0_RC_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -80,6 +82,18 @@ das Testpaket `1.2.0-rc.1` und den Test des Maintainers (Upgrade, Fehlertext,
 ACK `move` in einen vorhandenen Ordner, Beispiele, Hilfe; ACK `copy`, `flag`
 und `delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigt
 `1.2.0`. Offen ist der Dependabot-PR #34 zur ImapFlow-Untergrenze.
+
+Stand 31.12.2026: **Version `1.3.0` ist fuer die Veroeffentlichung
+vorbereitet, aber nicht getaggt und nicht veroeffentlicht**; npm `latest`
+bleibt `1.2.0`. Enthalten sind ein Kennzeichen fuer erneut ausgegebene
+Nachrichten (`msg.imap.delivery.redelivered`, `attempt`), strukturierte
+Adressen (`msg.email.addresses`), gegliederte Editor-Dialoge mit Hinweisen zu
+Wertebereichen und Pruefung von Zielordner und Flags sowie eine Korrektur fuer
+mehrfach vorhandene Adress-Header. Paket, Lockfile und Changelog tragen `1.3.0`
+mit Datum 31.12.2026. Nachweise, Testpaket und der Test des Maintainers stehen
+im [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md). Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene, noch
+nicht erteilte Schritte, sofern der aktuelle Chat nichts anderes festhaelt.
 
 Vor Beginn des neuen Auftrags:
 
