@@ -110,6 +110,34 @@ ihn wiederholt. Der Node-RED-Katalog zeigt `1.2.0`. Die ausdrueckliche
 menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
 Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
+## Release 1.3.0 am 31. Dezember 2026
+
+Kompatibles Funktionsrelease: `msg.imap.delivery` kennzeichnet mit
+`redelivered` und `attempt` eine Nachricht, die nach abgelaufener
+`Retry after ms` erneut ausgegeben wird. `msg.email.addresses` liefert die
+Adress-Header als Listen von Name und Adresse; die Textfelder bleiben und
+enthalten jetzt auch dann alle Adressen, wenn ein Header mehrfach vorkommt. Die
+Dialoge sind in Abschnitte gegliedert und nennen bei einer Zahl ausserhalb des
+Bereichs den verwendeten Wert. ImapFlow `^2.9.1`, Mailparser `^3.15.11` und die
+Mindestversionen Node.js `>=22.0.0` / Node-RED `>=4.0.0` sind gegenueber `1.2.0`
+unveraendert, ebenso das ACK-Token.
+
+Aenderung fuer Bestandsnutzer: Der Editor markiert einen `imap email ack` Node
+als ungueltig, wenn bei `move` oder `copy` der Zielordner fehlt oder wenn Flags
+ungueltig oder widerspruechlich sind. Die Laufzeit hat diese Einstellungen schon
+vorher abgelehnt. Die Zustellzahl liegt nur im Speicher und beginnt nach einem
+Neustart von Node-RED neu; `redelivered: false` beweist keine Erstzustellung.
+
+Die lokale Abnahme, die GitHub-CI und der Test des Maintainers vom 30.12.2026
+mit dem Testpaket `1.3.0-rc.1` sind im Quellrepository dokumentiert:
+
+- `.github/maintainer/VALIDATION_1_3_0_RC_DE.md`
+
+Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
+nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
+keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
+gelten dafuer nicht.
+
 ## 1. Stand und Voraussetzungen
 
 - Version in Paket, Lockfile, Changelog und Dokumentation konsistent halten.
@@ -294,7 +322,8 @@ Dieser alte Test bestaetigt keine spaeteren Aenderungen. Die Provider-Abnahme
 des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
 dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
-`1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0. Fehlt die
+`1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0, der mit
+`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0. Fehlt die
 externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 

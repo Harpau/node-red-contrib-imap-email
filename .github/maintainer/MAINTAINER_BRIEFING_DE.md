@@ -37,6 +37,14 @@ Nachweise, Testpaket und den Test des Maintainers (ACK `copy`, `flag` und
 `delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigt
 `1.2.0`.
 
+Stand 31.12.2026: Version `1.3.0` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.2.0`. Sie
+bringt ein Kennzeichen fuer erneut ausgegebene Nachrichten, strukturierte
+Adressen, gegliederte und pruefende Editor-Dialoge und eine Korrektur fuer
+mehrfach vorhandene Adress-Header. Nachweise, Testpaket und der Test des
+Maintainers stehen im [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md). Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -68,6 +76,7 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
+Vorbereitet:   1.3.0, unveroeffentlicht (Nachweise: VALIDATION_1_3_0_RC_DE.md)
 Release:       1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
 Vorherige:     1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
                1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)

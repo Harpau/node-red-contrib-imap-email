@@ -88,6 +88,12 @@ Registryinstallation geprueft, der Node-RED-Katalog zeigt `1.2.0`. Nachweise:
 Dependabot-PR #34 zur ImapFlow-Untergrenze. Die Freigaben gelten nicht fuer
 spaetere Veroeffentlichungen.
 
+Stand 31.12.2026: Version `1.3.0` (Kennzeichen fuer Wiederzustellungen,
+strukturierte Adressen, gegliederte und pruefende Editor-Dialoge) ist fuer die
+Veroeffentlichung vorbereitet und im
+[RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) dokumentiert. Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene Schritte.
+
 ## 4. Pull-Request-Pruefung
 
 Jeder PR sollte beantworten:
