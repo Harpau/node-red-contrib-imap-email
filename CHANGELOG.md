@@ -2,6 +2,41 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## 1.3.2 - Unpublished release candidate
+
+Package and lockfile version: `1.3.2`. This compatible maintenance release is
+being prepared as a local candidate and has not been published. No release date
+is assigned. The maintainer's test, the release records and publication
+approval remain pending; the entries below do not certify release readiness.
+The latest published version remains `1.3.1`.
+
+### Security
+
+- Require ImapFlow `^2.15.2` instead of `^2.9.1`. ImapFlow before `2.15.2`
+  expands a short server answer that names billions of messages. One such
+  answer to the COPY or MOVE of `imap email ack` blocked the Node-RED process
+  for seconds and took gigabytes of memory, or ended the process when memory
+  ran out. This was reproduced with ImapFlow `2.9.1` and `2.15.0` and no longer
+  happens with `2.15.2`. The ImapFlow release notes call `2.15.2` a security
+  release and also name VANISHED and ESEARCH answers; no advisory has been
+  published for it.
+- Updating to this version replaces an older ImapFlow. Earlier updates kept the
+  installed ImapFlow as long as it satisfied `^2.9.1`, so an installation that
+  started with `1.1.1` can still run ImapFlow `2.9.1`. A new installation
+  already resolved a current ImapFlow.
+
+### Changed
+
+- Mailparser `^3.15.11`, Node.js `>=22.0.0` and Node-RED `>=4.0.0` stay. The
+  files in `nodes/` and `lib/` are the same as in `1.3.1`.
+- The library contract tests check that an oversized COPYUID answer builds no
+  UID map and that ACK `copy` and `move` still succeed.
+
+### Documentation
+
+- [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) names the new ImapFlow range and
+  the ImapFlow version of the repository lockfile.
+
 ## 1.3.1 - 2026-12-31
 
 ### Fixed
