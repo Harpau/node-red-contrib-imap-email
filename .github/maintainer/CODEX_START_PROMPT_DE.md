@@ -98,6 +98,15 @@ Quelle, der Node-RED-Katalog zeigt `1.3.0`; das
 das Testpaket `1.3.0-rc.1` und die Erfolgsmeldung des Maintainers, der den
 Umfang seines Tests nicht genannt hat.
 
+Stand 31.12.2026: Version `1.3.1` ist fuer die Veroeffentlichung **vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht**; npm `latest` bleibt `1.3.0`.
+Enthalten ist die Korrektur fuer Umgebungsvariablen in Zahlenfeldern der
+Editor-Dialoge (PR #41); Laufzeit, Laufzeitanforderungen und Mindestversionen
+wie `1.3.0`. Das [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt
+lokale Nachweise, das Testpaket `1.3.1-rc.1` und die offenen
+Release-Voraussetzungen. Tag, npm-Veroeffentlichung, GitHub-Release und
+Katalog-Refresh brauchen eigene Freigaben.
+
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und

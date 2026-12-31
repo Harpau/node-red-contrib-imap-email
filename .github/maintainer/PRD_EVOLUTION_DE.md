@@ -29,6 +29,10 @@ die Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) und im
 [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md).
 
+Stand 31.12.2026: Version `1.3.1` ist vorbereitet, aber nicht getaggt und nicht
+veroeffentlicht (siehe Abschnitt 5). Nachweise stehen im
+[RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
+
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -202,6 +206,14 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im
   [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) und im
   [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md).
+
+### Release 1.3.1 (vorbereitet)
+
+- Die Dialoge zeigen und behalten eine Umgebungsvariable in einem Zahlenfeld.
+  Vorher war das Feld leer, und `Fertig` ueberschrieb sie. Hilfe und README
+  beschreiben Umgebungsvariablen in Zahlenfeldern.
+- Noch nicht veroeffentlicht; Nachweise und offene Schritte im
+  [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 
