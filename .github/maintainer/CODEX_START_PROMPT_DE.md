@@ -29,6 +29,8 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/RELEASE_1_2_0_DE.md`
 - `.github/maintainer/VALIDATION_1_3_0_RC_DE.md`
 - `.github/maintainer/RELEASE_1_3_0_DE.md`
+- `.github/maintainer/VALIDATION_1_3_1_RC_DE.md`
+- `.github/maintainer/RELEASE_1_3_1_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -86,32 +88,34 @@ und `delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigte
 `1.2.0`. Offen ist der Dependabot-PR #34 zur ImapFlow-Untergrenze.
 
 Stand 31.12.2026: **Release `1.3.0` ist abgeschlossen und veroeffentlicht**
-(npm `latest`, Tag `v1.3.0`, GitHub-Release; Registry-Installation geprueft). Enthalten sind ein
+(damals npm `latest`, Tag `v1.3.0`, GitHub-Release; Registry-Installation
+geprueft). Enthalten sind ein
 Kennzeichen fuer erneut ausgegebene Nachrichten
 (`msg.imap.delivery.redelivered`, `attempt`), strukturierte Adressen
 (`msg.email.addresses`), gegliederte Editor-Dialoge mit Hinweisen zu
 Wertebereichen und Pruefung von Zielordner und Flags sowie eine Korrektur fuer
 mehrfach vorhandene Adress-Header; Laufzeitanforderungen und Mindestversionen
 wie `1.2.0`. Der [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) ist die zentrale
-Quelle, der Node-RED-Katalog zeigt `1.3.0`; das
+Quelle, der Node-RED-Katalog zeigte `1.3.0`; das
 [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) enthaelt lokale Nachweise,
 das Testpaket `1.3.0-rc.1` und die Erfolgsmeldung des Maintainers, der den
 Umfang seines Tests nicht genannt hat.
 
-Stand 31.12.2026: Version `1.3.1` ist fuer die Veroeffentlichung **vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht**; npm `latest` bleibt `1.3.0`.
+Stand 31.12.2026: **Release `1.3.1` ist abgeschlossen und veroeffentlicht**
+(npm `latest`, Tag `v1.3.1`, GitHub-Release; Registry-Installation geprueft).
 Enthalten ist die Korrektur fuer Umgebungsvariablen in Zahlenfeldern der
 Editor-Dialoge (PR #41); Laufzeit, Laufzeitanforderungen und Mindestversionen
-wie `1.3.0`. Das [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt
-lokale Nachweise, das Testpaket `1.3.1-rc.1`, die Erfolgsmeldung des
-Maintainers (Umfang nicht genannt) und die offenen Release-Voraussetzungen. Tag, npm-Veroeffentlichung, GitHub-Release und
-Katalog-Refresh brauchen eigene Freigaben.
+wie `1.3.0`. Der [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) ist die zentrale
+Quelle, der Node-RED-Katalog zeigt `1.3.1`; das
+[RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt lokale Nachweise,
+das Testpaket `1.3.1-rc.1` und die Erfolgsmeldung des Maintainers, der den
+Umfang seines Tests nicht genannt hat.
 
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und
-   `git rev-parse 'v1.3.0^{}'` lesen. Der Release-Tag zeigt auf
-   `f62af85d47ab1ec9c0c720f88da4fb3e144db86e`; ein neuerer Arbeitsbaum kann
+   `git rev-parse 'v1.3.1^{}'` lesen. Der Release-Tag zeigt auf
+   `100e869b50edf2a4d456757b98644b43a9b7bf9d`; ein neuerer Arbeitsbaum kann
    zusaetzliche Uebergabedokumentation oder spaetere Aenderungen enthalten.
 2. Die bisherigen RC-, Deploy- und Provider-Protokolle als datierte historische
    Nachweise lesen. Ihre damaligen offenen Freigabe-/CI-/Publish-Punkte sind
@@ -121,8 +125,8 @@ Vor Beginn des neuen Auftrags:
    und Runtime, aber aelterer Dokumentation. Nicht ungeprueft den finalen
    Registry-Tarball als dort installiert annehmen.
 4. Den neuen Nutzerauftrag bestimmen. Die Releases `1.1.0`, `1.1.1`, `1.1.2`,
-   `1.2.0` und `1.3.0` sind abgeschlossen und brauchen keine weiteren Schritte.
-   Vor
+   `1.2.0`, `1.3.0` und `1.3.1` sind abgeschlossen und brauchen keine weiteren
+   Schritte. Vor
    jedem Release-Schritt einer neuen Version pruefen, ob ihr Tag und ihre
    npm-Version bereits existieren.
    Die dazu erteilten Freigaben gelten nicht pauschal fuer spaetere Releases;

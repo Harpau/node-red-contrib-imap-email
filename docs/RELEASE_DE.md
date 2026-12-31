@@ -162,15 +162,22 @@ nicht wieder her. In ein Feld, das leer ist oder eine Zahl enthaelt, laesst der
 Browser keine Variable eintippen; sie kommt ueber einen Import oder die
 Flow-Datei in den Node.
 
-Lokale Pruefungen, CI-Laeufe und das Testpaket `1.3.1-rc.1` sind im
-Quellrepository dokumentiert:
+Die lokale Abnahme, die GitHub-CI und der Test des Maintainers vom 31.12.2026
+mit dem Testpaket `1.3.1-rc.1` sind im Quellrepository dokumentiert:
 
-- `.github/maintainer/VALIDATION_1_3_1_RC_DE.md`
+- `.github/maintainer/VALIDATION_1_3_1_RC_DE.md`: lokale Pruefungen,
+  CI-Laeufe, Testpaket `1.3.1-rc.1` und Test des Maintainers.
+- `.github/maintainer/RELEASE_1_3_1_DE.md`: finaler Release-Stand, Tarball und
+  tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
-nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
-keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
-gelten dafuer nicht.
+Release `1.3.1` ist abgeschlossen: PR #42 ist gemergt, `v1.3.1` und der
+GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.1` und die
+Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
+sich vom getesteten Testpaket nur in der Versionsnummer; die automatischen
+Pruefungen wurden fuer ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.1`. Die
+ausdrueckliche menschliche Freigabe galt fuer diesen Release. Spaetere
+Aenderungen dieser Checkliste im Repository sind kein Bestandteil des
+veroeffentlichten Tarballs.
 
 ## 1. Stand und Voraussetzungen
 
@@ -357,8 +364,8 @@ des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
 dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
 `1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0, der mit
-`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0. Den Pruefstand von
-`1.3.1` nennt das RC-Pruefprotokoll 1.3.1. Fehlt die
+`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0 und der mit
+`1.3.1-rc.1` vom 2026-12-31 im RC-Pruefprotokoll 1.3.1. Fehlt die
 externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 

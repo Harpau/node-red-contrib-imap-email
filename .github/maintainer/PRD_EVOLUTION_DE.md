@@ -24,13 +24,15 @@ Registryinstallation ist geprueft; der Node-RED-Katalog zeigte `1.2.0`
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md).
 
 Stand 31.12.2026: Release `1.3.0` ist abgeschlossen. PR #38 und #39 sind
-gemergt, Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.0` und
+gemergt, Tag und GitHub-Release sind oeffentlich, npm `latest` zeigte `1.3.0` und
 die Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) und im
 [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md).
 
-Stand 31.12.2026: Version `1.3.1` ist vorbereitet, aber nicht getaggt und nicht
-veroeffentlicht (siehe Abschnitt 5). Nachweise stehen im
+Stand 31.12.2026: Release `1.3.1` ist abgeschlossen. PR #41 und #42 sind
+gemergt, Tag und GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.1` und
+die Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
+[Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) und im
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
 
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
@@ -202,18 +204,20 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   vorkommt.
 - Editor-Dialoge mit Abschnitten, Hinweis auf den verwendeten Wert bei Zahlen
   ausserhalb des Bereichs, Pruefung von Zielordner und Flags im ACK-Node.
-- Am 31.12.2026 als `1.3.0` veroeffentlicht; der Katalog zeigt `1.3.0`.
+- Am 31.12.2026 als `1.3.0` veroeffentlicht; der Katalog zeigte `1.3.0`.
   Nachweise im
   [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) und im
   [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md).
 
-### Release 1.3.1 (vorbereitet)
+### Release 1.3.1
 
 - Die Dialoge zeigen und behalten eine Umgebungsvariable in einem Zahlenfeld.
   Vorher war das Feld leer, und `Fertig` ueberschrieb sie. Hilfe und README
   beschreiben Umgebungsvariablen in Zahlenfeldern.
-- Noch nicht veroeffentlicht; Nachweise und offene Schritte im
-  [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
+- Am 31.12.2026 als `1.3.1` veroeffentlicht; der Katalog zeigt `1.3.1`.
+  Nachweise im
+  [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) und im
+  [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 
