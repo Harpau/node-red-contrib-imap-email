@@ -102,7 +102,7 @@ mit dem Testpaket `1.2.0-rc.1` sind im Quellrepository dokumentiert:
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.2.0` ist abgeschlossen: PR #36 ist gemergt, `v1.2.0` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.2.0` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.2.0` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom getesteten Testpaket in der Versionsnummer, der Changelog-Ueberschrift
 und diesem Abschnitt der Checkliste; die automatischen Pruefungen wurden fuer
@@ -131,12 +131,20 @@ Neustart von Node-RED neu; `redelivered: false` beweist keine Erstzustellung.
 Die lokale Abnahme, die GitHub-CI und der Test des Maintainers vom 30.12.2026
 mit dem Testpaket `1.3.0-rc.1` sind im Quellrepository dokumentiert:
 
-- `.github/maintainer/VALIDATION_1_3_0_RC_DE.md`
+- `.github/maintainer/VALIDATION_1_3_0_RC_DE.md`: lokale Pruefungen,
+  CI-Laeufe, Testpaket `1.3.0-rc.1` und Test des Maintainers.
+- `.github/maintainer/RELEASE_1_3_0_DE.md`: finaler Release-Stand, Tarball und
+  tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
-nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
-keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
-gelten dafuer nicht.
+Release `1.3.0` ist abgeschlossen: PR #39 ist gemergt, `v1.3.0` und der
+GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.0` und die
+Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
+sich vom getesteten Testpaket in der Versionsnummer, der Changelog-Ueberschrift
+und diesem Abschnitt der Checkliste; die automatischen Pruefungen wurden fuer
+ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.0`. Die
+ausdrueckliche menschliche Freigabe galt fuer diesen Release. Spaetere
+Aenderungen dieser Checkliste im Repository sind kein Bestandteil des
+veroeffentlichten Tarballs.
 
 ## 1. Stand und Voraussetzungen
 
