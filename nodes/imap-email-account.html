@@ -19,6 +19,12 @@
 
 <script type="text/javascript">
 (function () {
+  // ${NAME} or $(NAME): Node-RED replaces it with the environment variable when
+  // the node starts, so the dialog does not know the number.
+  function isReference(value) {
+    return /^\$(\{\S+\}|\(\S+\))$/.test(value);
+  }
+
   // Used by the edit dialogs of all three nodes, which find it in this
   // definition. The runtime does not reject a number outside the allowed range,
   // it uses the nearest allowed one. The dialog says so and leaves the node
@@ -35,19 +41,31 @@
       var max = input.attr('data-max') === undefined ? Infinity : Number(input.attr('data-max'));
       var hint = $('<div class="imap-email-hint"></div>').insertAfter(input);
 
+      // The browser leaves a number field empty when the stored value is not a
+      // number, such as ${BATCH}, and closing the dialog would then store the
+      // empty value. A text field shows and keeps it.
+      var stored = node[name] === undefined || node[name] === null ? '' : String(node[name]);
+      if (stored.trim() !== '' && !input.val()) {
+        input.attr('type', 'text').val(stored);
+      }
+
+      function enteredNumber() {
+        var text = String(input.val() || '').trim();
+        return text !== '' && isFinite(text) ? Number(text) : NaN;
+      }
+
       function updateHint() {
-        var text = String(input.val() || '');
-        var used = Math.min(max, Math.max(min, Number(text)));
-        var outside = text !== '' && !isNaN(used) && used !== Number(text);
+        var number = enteredNumber();
+        var used = Math.min(max, Math.max(min, number));
+        var outside = !isNaN(number) && used !== number;
         var range = max === Infinity ? min + ' or more' : min + ' to ' + max;
         hint.text(outside ? 'Allowed: ' + range + '. The node uses ' + used + '.' : '').toggle(outside);
         return outside;
       }
 
       input.on('input change', updateHint);
-      // Do not hide a field that needs attention in a closed section. A number
-      // field is empty when the stored value is missing or not a number.
-      if (updateHint() || !input.val()) {
+      // Do not hide a field that needs attention in a closed section.
+      if (updateHint() || (isNaN(enteredNumber()) && !isReference(input.val()))) {
         input.closest('details').prop('open', true);
       }
     });
@@ -176,6 +194,7 @@
 
   <h3>Timeouts</h3>
   <p>A number outside its allowed range is replaced by the nearest allowed number; the edit dialog shows which one is used.</p>
+  <p>Every number setting can also contain an environment variable, for example <code>${IMAP_PORT}</code>, from an imported flow or an edited flow file. The dialog shows and keeps it. Node-RED inserts the value when the node starts; the allowed range then applies without a hint in the dialog. If the variable is not set or not a number, the default is used.</p>
   <dl class="message-properties">
     <dt>Connect ms <span class="property-type">number</span></dt>
     <dd>Connection timeout in milliseconds.</dd>

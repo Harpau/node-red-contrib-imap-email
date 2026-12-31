@@ -96,7 +96,58 @@ for (const type of Object.keys(editorFiles)) {
       assert.equal(dialog.hint(name), "");
     }
   });
+
+  test(`the ${type} dialog shows and keeps an environment variable in a number field`, () => {
+    for (const [name, { attrs, details }] of numberFields(type)) {
+      for (const reference of ["${IMAP_LIMIT}", "$(IMAP_LIMIT)"]) {
+        const node = editorNode(type, { [name]: reference });
+        const dialog = openDialog(type, node);
+
+        assert.equal(dialog.entry(name), reference, `${name}: closing the dialog must not change the setting`);
+        assert.equal(dialog.hint(name), "", `${name}: the dialog does not know the number`);
+        assert.deepEqual(dialog.errors(), {});
+        assert.deepEqual(invalidProperties(dialog.definition, node), []);
+        if (details) {
+          assert.equal(dialog.sectionIsOpen(name), false, `${name}: nothing to correct`);
+        }
+
+        dialog.set(name, String(Number(attrs["data-min"]) - 1));
+        assert.match(dialog.hint(name), /^Allowed: /, `${name}: a number in place of the variable is checked again`);
+      }
+    }
+  });
+
+  test(`the ${type} dialog keeps number fields for numbers and blank settings`, () => {
+    for (const [name, { attrs }] of numberFields(type)) {
+      for (const value of [Number(attrs["data-min"]), "1500", "", "  ", undefined, null]) {
+        const dialog = openDialog(type, editorNode(type, { [name]: value }));
+        assert.equal(dialog.fields.get(name).attrs.type, "number", `${name}: ${value}`);
+      }
+    }
+  });
 }
+
+test("a number field shows a stored value that the browser does not accept as a number", () => {
+  const cases = [
+    ["soon", { errors: ["flushMs"], hint: "" }],
+    ["Infinity", { errors: [], hint: "" }],
+    ["0x10", { errors: [], hint: "" }],
+    ["0x0", { errors: [], hint: "Allowed: 1 to 60000. The node uses 1." }],
+    [" 70000 ", { errors: [], hint: "Allowed: 1 to 60000. The node uses 60000." }]
+  ];
+  for (const [value, expected] of cases) {
+    const node = editorNode("imap-email ack", { flushMs: value });
+    const dialog = openDialog("imap-email ack", node);
+    assert.equal(dialog.entry("flushMs"), value);
+    assert.deepEqual(Object.keys(dialog.errors()), expected.errors, value);
+    assert.equal(dialog.hint("flushMs"), expected.hint, value);
+
+    const [, used] = expected.hint.match(/uses (\d+)/) || [];
+    if (used) {
+      assert.equal(runtimeNode("imap-email ack", node).flushMs, Number(used), `${value}: the hint names the number of the runtime`);
+    }
+  }
+});
 
 test("a closed section opens when one of its fields needs attention", () => {
   const cases = [

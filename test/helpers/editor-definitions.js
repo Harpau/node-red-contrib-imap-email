@@ -55,6 +55,14 @@ function readFields(file) {
   return fields;
 }
 
+// What a field contains after a value was put into it. A browser leaves a number
+// field empty when the text is not a number as HTML defines it.
+function fieldValue(field, value) {
+  const text = String(value ?? "");
+  const isNumber = /^-?(\d+(\.\d+)?|\.\d+)([eE][+-]?\d+)?$/.test(text);
+  return field.attrs.type === "number" && !isNumber ? "" : text;
+}
+
 // The part of jQuery that the edit dialogs use. Without fields it only records
 // the values that the dialog sets.
 function createJquery(fields = new Map()) {
@@ -77,7 +85,13 @@ function createJquery(fields = new Map()) {
       },
       prop() { return false; },
       is() { return Boolean(field && field.value); },
-      attr(name) { return field && field.attrs[name]; },
+      attr(name, value) {
+        if (arguments.length === 1) {
+          return field && field.attrs[name];
+        }
+        field.attrs[name] = value;
+        return this;
+      },
       insertAfter(target) {
         target.field.hint = field;
         return this;
@@ -94,7 +108,7 @@ function createJquery(fields = new Map()) {
           return field ? field.value : values.get(selector);
         }
         values.set(selector, value);
-        if (field) field.value = String(value);
+        if (field) field.value = fieldValue(field, value);
         return this;
       },
       field
@@ -128,13 +142,21 @@ function loadEditorDefinitions(file, $ = createJquery()) {
   return definitions;
 }
 
-// The rules of validateNodeProperty in the Node-RED editor: a required
-// property must not be the empty string, and a validator sees the stored
-// value as it is, which is undefined for a property the flow does not have.
+// The rules of validateNodeProperty in the Node-RED editor: the name of an
+// environment variable is valid for every property, a required property must not
+// be the empty string, and a validator sees the stored value as it is, which is
+// undefined for a property the flow does not have.
+function isEnvironmentVariable(value) {
+  return /^\$(\([a-zA-Z_][a-zA-Z0-9_]*\)|\{[a-zA-Z_][a-zA-Z0-9_]*\})$/.test(value);
+}
+
 function invalidProperties(definition, node) {
   const invalid = [];
   for (const [property, spec] of Object.entries(definition.defaults)) {
     const value = node[property];
+    if (isEnvironmentVariable(value)) {
+      continue;
+    }
     let valid = true;
     if (spec.required) {
       valid = value !== "";
@@ -163,10 +185,7 @@ function openDialog(type, node) {
   node._def = definition;
 
   for (const [name, field] of fields) {
-    const value = node[name];
-    // A browser drops text that is not a number from a number field.
-    const dropped = field.attrs.type === "number" && Number.isNaN(Number(value));
-    field.value = field.attrs.type === "checkbox" ? value : dropped ? "" : String(value ?? "");
+    field.value = field.attrs.type === "checkbox" ? node[name] : fieldValue(field, node[name]);
   }
   definition.oneditprepare.call(node);
 
@@ -175,8 +194,13 @@ function openDialog(type, node) {
     fields,
     visible: $.visible,
     set(name, value) {
-      fields.get(name).value = value;
-      fields.get(name).handlers.forEach((handler) => handler());
+      const field = fields.get(name);
+      field.value = field.attrs.type === "checkbox" ? value : fieldValue(field, value);
+      field.handlers.forEach((handler) => handler());
+    },
+    // What closing the dialog with Done stores for a setting.
+    entry(name) {
+      return fields.get(name).value;
     },
     hint(name) {
       const { hint } = fields.get(name);
@@ -188,7 +212,8 @@ function openDialog(type, node) {
     errors() {
       const errors = {};
       for (const [name, spec] of Object.entries(definition.defaults)) {
-        const result = spec.validate ? spec.validate.call(node, fields.get(name).value, {}) : true;
+        const { value } = fields.get(name);
+        const result = spec.validate && !isEnvironmentVariable(value) ? spec.validate.call(node, value, {}) : true;
         if (result !== true) errors[name] = result;
       }
       return errors;

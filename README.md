@@ -131,6 +131,12 @@ Parse memory MB  heap limit of the parser thread, default 256
 A number outside its allowed range is replaced by the nearest allowed number;
 the dialog shows which one is used.
 
+Every number setting of the three nodes can also contain an environment
+variable, for example `${BATCH_SIZE}`, from an imported flow or an edited flow
+file. The dialog shows and keeps it. Node-RED inserts the value when the node
+starts; the allowed range then applies without a hint in the dialog. If the
+variable is not set or not a number, the default is used.
+
 Selection settings:
 
 ```text
