@@ -81,18 +81,20 @@ spaetere Veroeffentlichungen.
 
 Stand 29.12.2026: Minor-Release `1.2.0` (Fehlermeldungen mit Servertext,
 weitere Beispiele, neu gegliedertes README) ist abgeschlossen: PR #36
-gemergt, Tag und GitHub-Release oeffentlich, npm `latest` zeigt `1.2.0`,
-Registryinstallation geprueft, der Node-RED-Katalog zeigt `1.2.0`. Nachweise:
+gemergt, Tag und GitHub-Release oeffentlich, npm `latest` zeigte `1.2.0`,
+Registryinstallation geprueft, der Node-RED-Katalog zeigte `1.2.0`. Nachweise:
 [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) und
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Offen ist der
 Dependabot-PR #34 zur ImapFlow-Untergrenze. Die Freigaben gelten nicht fuer
 spaetere Veroeffentlichungen.
 
-Stand 31.12.2026: Version `1.3.0` (Kennzeichen fuer Wiederzustellungen,
-strukturierte Adressen, gegliederte und pruefende Editor-Dialoge) ist fuer die
-Veroeffentlichung vorbereitet und im
-[RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) dokumentiert. Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind eigene Schritte.
+Stand 31.12.2026: Minor-Release `1.3.0` (Kennzeichen fuer Wiederzustellungen,
+strukturierte Adressen, gegliederte und pruefende Editor-Dialoge) ist
+abgeschlossen: PR #38 und #39 gemergt, Tag und GitHub-Release oeffentlich, npm
+`latest` zeigt `1.3.0`, Registryinstallation geprueft, der Node-RED-Katalog
+zeigt `1.3.0`. Nachweise: [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) und
+[RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md). Die Freigaben gelten nicht
+fuer spaetere Veroeffentlichungen.
 
 ## 4. Pull-Request-Pruefung
 

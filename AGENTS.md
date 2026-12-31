@@ -6,27 +6,25 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 31.12.2026: Version `1.3.0` ist für die Veröffentlichung vorbereitet,
-aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.2.0`. Der
-Code kam mit PR #38 nach `main`. Inhalt: Kennzeichen für erneut ausgegebene
-Nachrichten (`msg.imap.delivery.redelivered`, `attempt`), strukturierte
-Adressen (`msg.email.addresses`), gegliederte Editor-Dialoge mit Hinweisen zu
+Stand 31.12.2026: Version `1.3.0` ist auf npm als `latest` veröffentlicht,
+Tag `v1.3.0` und GitHub-Release sind öffentlich, die Installation aus der
+Registry ist geprüft. Inhalt: Kennzeichen für erneut ausgegebene Nachrichten
+(`msg.imap.delivery.redelivered`, `attempt`), strukturierte Adressen
+(`msg.email.addresses`), gegliederte Editor-Dialoge mit Hinweisen zu
 Wertebereichen und Prüfung von Zielordner und Flags, eine Korrektur für
-mehrfach vorhandene Adress-Header und README-Verweise, die auch auf
-flows.nodered.org funktionieren. Laufzeitanforderungen und Mindestversionen wie
-1.2.0. Paket, Lockfile und CHANGELOG tragen `1.3.0` mit Datum 31.12.2026.
-Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.0-rc.1` stehen im
-[RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md). Der
-Maintainer hat seinen Test am 30.12.2026 als erfolgreich gemeldet, ohne den
-Umfang zu nennen. Wird an einem anderen Tag veröffentlicht, sind das Datum im
-CHANGELOG und in `docs/RELEASE_DE.md` anzupassen. Tag, npm-Veröffentlichung,
-GitHub-Release und Katalog-Refresh brauchen eigene Freigaben. Eine
-OAuth2-Token-Quelle zur Laufzeit ist nicht enthalten; darüber entscheidet der
-Nutzer gesondert.
+mehrfach vorhandene Adress-Header; Laufzeitanforderungen und Mindestversionen
+wie 1.2.0. Alle Zuordnungen stehen im
+[Release-Nachweis 1.3.0](.github/maintainer/RELEASE_1_3_0_DE.md). Der
+Maintainer hat seinen Test mit dem Testpaket `1.3.0-rc.1` als erfolgreich
+gemeldet und als Provider-Abnahme anerkannt, ohne den Umfang zu nennen (siehe
+[RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md)). Der
+Node-RED-Katalog zeigt `1.3.0`; der Release ist abgeschlossen. Offen sind der
+Dependabot-PR #34 zur ImapFlow-Untergrenze und die Entscheidung über eine
+OAuth2-Token-Quelle zur Laufzeit. Die Freigaben für 1.3.0 gelten nicht für spätere Releases.
 
-Stand 29.12.2026: Version `1.2.0` ist auf npm als `latest` veröffentlicht,
-Tag `v1.2.0` und GitHub-Release sind öffentlich, die Installation aus der
-Registry ist geprüft. Inhalt: Fehlermeldungen mit der Antwort
+Stand 29.12.2026: Version `1.2.0` wurde auf npm veröffentlicht (damals
+`latest`), Tag `v1.2.0` und GitHub-Release sind öffentlich, die Installation
+aus der Registry ist geprüft. Inhalt: Fehlermeldungen mit der Antwort
 des Servers (`msg.error.responseStatus`, `responseText`,
 `serverResponseCode`), englische Token-Fehler, eine Korrektur für bereits
 vorhandene Zielordner bei `move` und `copy`, ergänzte Hilfetexte, drei weitere
@@ -38,8 +36,7 @@ Maintainers mit dem Testpaket `1.2.0-rc.1` steht im
 [RC-Prüfprotokoll 1.2.0](.github/maintainer/VALIDATION_1_2_0_RC_DE.md):
 Upgrade, Fehlertext, `move` in einen vorhandenen Ordner, Beispiele und Hilfe
 erfolgreich; ACK `copy`, `flag` und `delete` mit dieser Version nicht geprüft.
-Der Node-RED-Katalog zeigt `1.2.0`; der Release ist abgeschlossen. Offen ist
-der Dependabot-PR #34 zur ImapFlow-Untergrenze. Die Freigaben für 1.2.0 gelten
+Der Node-RED-Katalog zeigte `1.2.0`; der Release ist abgeschlossen. Die Freigaben für 1.2.0 gelten
 nicht für spätere Releases.
 
 Stand 28.12.2026: Version `1.1.2` wurde auf npm veröffentlicht (damals
@@ -72,9 +69,11 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
-- [RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md): Nachweise
-  des vorbereiteten Stands 1.3.0, Testpaket, Test des Maintainers und offene
-  Release-Voraussetzungen.
+- [Release-Nachweis 1.3.0](.github/maintainer/RELEASE_1_3_0_DE.md): verbindliche
+  Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
+  Registry-Installation, GitHub-Release und Katalog.
+- [RC-Prüfprotokoll 1.3.0](.github/maintainer/VALIDATION_1_3_0_RC_DE.md): lokale
+  Nachweise, Testpaket `1.3.0-rc.1` und Test des Maintainers.
 - [Release-Nachweis 1.2.0](.github/maintainer/RELEASE_1_2_0_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -217,11 +216,11 @@ Konfigurierbare Flags:
 - Neue Laufzeit- oder Node-RED-Anforderungen nur nach Begründung einführen.
 - Die Entwicklungsfassung begann mit Version 0.1.0.
 - Version 0.2.0 dokumentiert die Pre-1.0-Kompatibilitätsumstellung auf Node.js >=22.0.0 und Node-RED >=4.0.0.
-- Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1, 1.1.2 und 1.2.0 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
+- Versionen 1.0.0, 1.0.1, 1.1.0, 1.1.1, 1.1.2, 1.2.0 und 1.3.0 sind veröffentlicht. Für künftige Releases gelten die aktuellen Prüfungen in docs/RELEASE_DE.md; historische Nachweise ersetzen keine neue Abnahme geänderter Laufzeit.
 - Version 1.1.1 (25.10.2026) hebt die Laufzeitanforderungen auf ImapFlow ^2.9.1 und Mailparser ^3.12.4 bei unveränderten Mindestversionen Node.js >=22.0.0 und Node-RED >=4.0.0.
 - Version 1.1.2 (28.12.2026) hebt die Laufzeitanforderung auf Mailparser ^3.15.11 bei unverändertem ImapFlow ^2.9.1 und unveränderten Mindestversionen. Sie ändert die Runtime (Parser-Worker, Größengrenze, STARTTLS-Pflicht).
 - Version 1.2.0 (29.12.2026) bringt Fehlermeldungen mit Servertext, weitere Beispiele und ein neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
-- Version 1.3.0 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Wiederzustellungs-Kennzeichen, strukturierte Adressen, gegliederte und prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
+- Version 1.3.0 (31.12.2026) bringt Wiederzustellungs-Kennzeichen, strukturierte Adressen und gegliederte, prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
 
 ## package.json-Regeln
 
@@ -323,4 +322,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2 und 1.2.0 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.3.0.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0 und 1.3.0 erlauben keine weiteren Veröffentlichungen.

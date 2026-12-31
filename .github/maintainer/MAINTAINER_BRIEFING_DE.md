@@ -25,7 +25,7 @@ Node-RED-Katalog zeigt nach dem Refresh `1.1.2`.
 
 Stand 29.12.2026: Release `1.2.0` ist abgeschlossen. PR #36 ist gemergt,
 `v1.2.0` und der oeffentliche GitHub-Release sind vorhanden, npm `latest`
-zeigt `1.2.0` und die Installation aus der Registry ist geprueft. Er
+zeigte `1.2.0` und die Installation aus der Registry ist geprueft. Er
 bringt Fehlermeldungen mit
 der Antwort des Servers, englische Token-Fehler, eine Korrektur fuer bereits
 vorhandene Zielordner bei `move` und `copy`, ergaenzte Hilfetexte, drei
@@ -34,16 +34,19 @@ weitere Beispiel-Flows und ein neu gegliedertes README. Der zentrale
 Tests und Veroeffentlichung zu; das
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) enthaelt lokale
 Nachweise, Testpaket und den Test des Maintainers (ACK `copy`, `flag` und
-`delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigt
+`delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigte
 `1.2.0`.
 
-Stand 31.12.2026: Version `1.3.0` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.2.0`. Sie
+Stand 31.12.2026: Release `1.3.0` ist abgeschlossen. PR #38 und #39 sind
+gemergt, `v1.3.0` und der oeffentliche GitHub-Release sind vorhanden, npm
+`latest` zeigt `1.3.0` und die Installation aus der Registry ist geprueft. Er
 bringt ein Kennzeichen fuer erneut ausgegebene Nachrichten, strukturierte
 Adressen, gegliederte und pruefende Editor-Dialoge und eine Korrektur fuer
-mehrfach vorhandene Adress-Header. Nachweise, Testpaket und der Test des
-Maintainers stehen im [RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md). Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+mehrfach vorhandene Adress-Header. Der zentrale
+[Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) ordnet Commit, Tarball, CI, Tests
+und Veroeffentlichung zu; der Node-RED-Katalog zeigt `1.3.0`. Das
+[RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) enthaelt lokale Nachweise,
+Testpaket und die Erfolgsmeldung des Maintainers (Umfang nicht genannt).
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
@@ -76,9 +79,9 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
-Vorbereitet:   1.3.0, unveroeffentlicht (Nachweise: VALIDATION_1_3_0_RC_DE.md)
-Release:       1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
-Vorherige:     1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
+Release:       1.3.0 (Nachweise: RELEASE_1_3_0_DE.md, VALIDATION_1_3_0_RC_DE.md)
+Vorherige:     1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
+               1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
                1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
                1.1.0 (Nachweise: RELEASE_1_1_0_DE.md)
 ```
@@ -263,6 +266,13 @@ vorhandener Zielordner wird auch ueber den Servertext erkannt. Einstellungen,
 Laufzeitanforderungen und Mindestversionen bleiben. Nachweise stehen im
 [RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md) und im
 [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md).
+Der Release `1.3.0` vom 31.12.2026 ergaenzt Nachrichtenfelder:
+`msg.imap.delivery` kennzeichnet Wiederzustellungen aus einem begrenzten Merker
+im Speicher, `msg.email.addresses` liefert die Adress-Header als Listen aus dem
+Parser-Worker. Die Dialoge pruefen Zielordner und Flags. ACK-Token,
+Laufzeitanforderungen und Mindestversionen bleiben. Nachweise stehen im
+[RC-Pruefprotokoll 1.3.0](VALIDATION_1_3_0_RC_DE.md) und im
+[Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,

@@ -14,6 +14,12 @@ und der Release-Commit `2bd66dd` setzt das Release-Datum 31.12.2026. Der daraus
 entstehende Release-Stand steht im Abschnitt „Release-Stand vom
 31. Dezember 2026“; die Abschnitte davor beschreiben den Kandidaten.
 
+Veröffentlicht am 31. Dezember 2026: Version `1.3.0` ist mit Tag `v1.3.0` auf
+npm als `latest` verfügbar, der GitHub-Release ist öffentlich, und der Eintrag
+im Node-RED-Katalog zeigt `1.3.0`. Den
+veröffentlichten Stand ordnet der [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md)
+zu; dieses Protokoll beschreibt den Prüfstand davor.
+
 ## Anlass
 
 Die lesende Revision vom 22. Dezember 2026 nannte als drittes Paket den Komfort.
@@ -172,7 +178,9 @@ Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
 - ACK-Aktionen und Anmeldung bei einem Provider mit diesem Paket, soweit der
   Maintainer sie nicht noch benennt.
 - Die README-Verweise auf npm und in der Node-RED Flow Library; sie zeigen sich
-  erst nach einer Veröffentlichung.
+  erst nach einer Veröffentlichung. Nachtrag nach der Veröffentlichung: Auf der
+  Katalogseite wurden sie am abgerufenen HTML geprüft (siehe Release-Nachweis),
+  auf der npm-Webseite nicht.
 
 Bekannt und nicht geändert: Steht in einem Zahlenfeld eine Umgebungsvariable wie
 `${BATCH}`, zeigt der Dialog das Feld leer, und „Fertig“ überschreibt den Wert.
@@ -180,17 +188,20 @@ Das Feld hat denselben Eingabetyp wie in `1.2.0`.
 
 ## Offene Release-Voraussetzungen
 
-1. Erledigt: PR #38 ist in `main` gemergt (Merge-Commit `b3cdb83`), der
-   Release-Commit `2bd66dd` ist erstellt.
-2. Offen: Release-Commit über einen Pull Request mit grünem Check
-   `Required checks` nach `main` bringen.
-3. Offen: Umfang des Maintainer-Tests festhalten und entscheiden, ob er als
-   Provider-Abnahme nach Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md) genügt. Vorgesehen sind dort
-   gültige und falsche Anmeldung, Deploy, Empfang sowie ACK `flag`, `copy`,
-   `move` und `delete`.
-4. Offen: Tag `v1.3.0`, npm-Veröffentlichung und GitHub-Release, jeweils mit
-   eigener Freigabe; danach Kontrolle der Registry-Installation,
-   Katalog-Refresh und Release-Nachweis.
+1. Erledigt: PR #38 (Merge-Commit `b3cdb83`) und der Release-Commit `2bd66dd`
+   mit PR #39 (Merge-Commit `f62af85`) sind in `main`; die GitHub-Actions-Läufe
+   auf dem PR-Stand, auf `main` und für den Tag waren erfolgreich.
+2. Entschieden: Der Maintainer hat am 31. Dezember 2026 festgelegt, dass sein
+   Test als Provider-Abnahme für `1.3.0` genügt. Welche Punkte er geprüft hat,
+   hat er weiterhin nicht angegeben. Vorgesehen sind in Abschnitt 5 der
+   [Release-Checkliste](../../docs/RELEASE_DE.md) gültige und falsche Anmeldung,
+   Deploy, Empfang sowie ACK `flag`, `copy`, `move` und `delete`.
+3. Erledigt: Der Maintainer hat Tag `v1.3.0` und GitHub-Release jeweils
+   gesondert freigegeben und die npm-Veröffentlichung selbst ausgeführt. Die
+   Registry-Installation ist geprüft.
+4. Erledigt: Der Eintrag im Node-RED-Katalog zeigte bei der lesenden Kontrolle
+   um 08:29 UTC `1.3.0`; der [Release-Nachweis 1.3.0](RELEASE_1_3_0_DE.md) ist
+   angelegt.
 
-Die Freigaben für frühere Releases gelten nicht für `1.3.0`.
+Die Freigaben für frühere Releases galten nicht für `1.3.0`; die Freigaben für
+`1.3.0` gelten nicht für spätere Releases.
