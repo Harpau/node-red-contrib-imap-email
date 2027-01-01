@@ -3,6 +3,7 @@
 const { ImapFlow } = require("imapflow");
 const { parseNumber, parseBoolean } = require("../lib/imap-utils");
 const { formatImapError } = require("../lib/imap-connection");
+const { createObservedClient } = require("../lib/imap-rejection");
 const { createConnectionChecker } = require("../lib/imap-connection-check");
 
 module.exports = function registerImapEmailAccount(RED) {
@@ -54,7 +55,7 @@ module.exports = function registerImapEmailAccount(RED) {
 
     const secure = options.secure !== undefined ? options.secure : this.secure;
 
-    const client = new ImapFlow({
+    const createImapClient = (logger) => new ImapFlow({
       host,
       port: options.port || this.port,
       secure,
@@ -65,7 +66,7 @@ module.exports = function registerImapEmailAccount(RED) {
       // account explicitly allows an unencrypted connection.
       ...(!secure && !this.allowUnencrypted ? { doSTARTTLS: true } : {}),
       auth,
-      logger: false,
+      logger,
       ...(options.verifyOnly === true ? { verifyOnly: true, includeMailboxes: false } : {}),
       connectionTimeout: this.connectionTimeout,
       greetingTimeout: this.greetingTimeout,
@@ -74,6 +75,7 @@ module.exports = function registerImapEmailAccount(RED) {
         rejectUnauthorized: this.tlsRejectUnauthorized
       }
     });
+    const client = options.verifyOnly === true ? createImapClient(false) : createObservedClient(createImapClient);
 
     const ownerNode = options.node || this;
     const context = options.context || "imap email client";

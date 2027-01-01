@@ -6,6 +6,13 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
+Kandidat `1.3.3`, Stand 01.01.2027, nicht veröffentlicht: Lehnt der Server eine
+ACK-Aktion ab, nennt `msg.imapAck.error` seinen Grund (PR #48, baut auf dem
+Prüf-Skill aus PR #47 auf). Der Maintainer hat mit dem Testpaket `1.3.3-rc.1`
+bestehende Nodes, Anmeldung, Abruf und die vier ACK-Aktionen erfolgreich
+geprüft; eine abgelehnte Aktion konnte er nicht prüfen (siehe
+[RC-Prüfprotokoll 1.3.3](.github/maintainer/VALIDATION_1_3_3_RC_DE.md)).
+
 Stand 01.01.2027: Version `1.3.2` ist auf npm als `latest` veröffentlicht,
 Tag `v1.3.2` und GitHub-Release sind öffentlich, die Installation aus der
 Registry ist geprüft. Inhalt: Laufzeitanforderung ImapFlow `^2.15.2` statt
@@ -101,6 +108,9 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 
 Vor neuen Änderungen lesen:
 
+- [RC-Prüfprotokoll 1.3.3](.github/maintainer/VALIDATION_1_3_3_RC_DE.md): lokale
+  Nachweise, Upgrade-Test, Testpaket `1.3.3-rc.1`, Test des Maintainers und
+  offene Punkte.
 - [Release-Nachweis 1.3.2](.github/maintainer/RELEASE_1_3_2_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -310,6 +320,7 @@ Tests müssen insbesondere abdecken:
 - UID-Range-/Chunking-Logik
 - Selektionslogik für Deleted, Seen, Answered und Flagged
 - Ack-Aktionsplanung
+- Abgelehnte ACK-Befehle (STORE, COPY, MOVE, EXPUNGE) nennen die Antwort des Servers; der dafür genutzte ImapFlow-Logger erhält weder Protokollverkehr noch Anmeldedaten
 - Batch-/Flush-Verhalten von imap email ack
 - Fehlerpfade ohne echte IMAP-Zugangsdaten
 - Startprüfung einschließlich geteilter Probe, Timeout, Close/Redeploy und Statuspriorität

@@ -6,6 +6,8 @@ const { ImapFlow } = require("imapflow");
 const { simpleParser } = require("mailparser");
 const { executeAckActionRange } = require("../lib/imap-ack-actions");
 const { deleteUidRange } = require("../lib/imap-delete");
+const { describeImapError } = require("../lib/imap-connection");
+const registerImapEmailAccount = require("../nodes/imap-email-account");
 const { startImapServer, DEFAULT_SOURCE } = require("./helpers/imap-server");
 
 async function fixture(t, serverOptions = {}, clientOptions = {}) {
@@ -204,6 +206,62 @@ test("real ImapFlow ACK failure values are rejected by the package action execut
       }), /(?:ACK|IMAP) .*(?:failed|not confirmed)/);
     }
     assert.equal(server.mailboxes.get("INBOX").length, 1);
+  } finally { lock.release(); }
+  await client.logout();
+});
+
+// ImapFlow answers a refused STORE, COPY, MOVE or EXPUNGE with false and hands the
+// server's answer only to its logger. The account node creates the client here.
+test("a refused ACK action names the server's answer", { timeout: 5000 }, async (t) => {
+  const server = await startImapServer();
+  t.after(() => server.close());
+  let Account;
+  registerImapEmailAccount({
+    nodes: {
+      createNode(node) { Object.assign(node, { on() {}, warn() {}, credentials: { username: "fixture-user", password: "fixture-password" } }); },
+      registerType(name, constructor) { Account = constructor; }
+    }
+  });
+  const account = new Account({ host: server.host, port: server.port, secure: false, allowUnencrypted: true });
+  const client = account.createClient();
+  t.after(() => client.close());
+  await client.connect();
+  const lock = await client.getMailboxLock("INBOX");
+  await client.mailboxCreate("SyntheticTarget");
+
+  const failure = async (action, operation, flags = {}) => {
+    server.options.failOperations = operation ? { [operation]: { status: "NO", text: "[OVERQUOTA] Quota exceeded" } } : {};
+    const plan = {
+      action, targetMailbox: ["copy", "move"].includes(action) ? "SyntheticTarget" : "",
+      disposition: action === "flag" ? "keep" : action, flags: { add: [], remove: [], ...flags }
+    };
+    try {
+      await executeAckActionRange({ client, plan, range: "1", mailbox: "INBOX", ensureTargetMailbox: false });
+    } catch (error) {
+      return error;
+    }
+    return assert.fail(`${action} must fail`);
+  };
+
+  try {
+    for (const [action, operation, flags, message] of [
+      ["flag", "UID STORE", { add: ["\\Seen"] }, "ACK flag add failed for 1"],
+      ["flag", "UID STORE", { remove: ["\\Seen"] }, "ACK flag remove failed for 1"],
+      ["copy", "UID COPY", {}, "ACK copy failed for 1"],
+      ["move", "UID MOVE", {}, "ACK move failed for 1"],
+      ["delete", "UID STORE", {}, "IMAP delete command was not confirmed for 1"],
+      ["delete", "UID EXPUNGE", {}, "IMAP delete command was not confirmed for 1"]
+    ]) {
+      const error = await failure(action, operation, flags);
+      assert.equal(error.message, message);
+      assert.equal(error.serverResponseCode, "OVERQUOTA");
+      assert.equal(describeImapError(error), `${message}: NO Quota exceeded`);
+    }
+
+    // An earlier answer must not explain a later failure of another kind.
+    await client.mailboxClose();
+    const unselected = await failure("copy", "");
+    assert.equal(describeImapError(unselected), "ACK copy failed for 1");
   } finally { lock.release(); }
   await client.logout();
 });

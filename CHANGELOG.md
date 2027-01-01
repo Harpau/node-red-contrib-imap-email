@@ -2,6 +2,19 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
+## Unreleased
+
+### Fixed
+
+- `msg.imapAck.error`, the stats and the warning of `imap email ack` name the
+  server's answer when the server rejects the flag update, COPY, MOVE or
+  deletion itself, for example `ACK move failed for 7: NO Quota exceeded`
+  instead of `ACK move failed for 7`. Since `1.2.0` only other rejected
+  commands, such as creating the target folder, had it. The same applies to the
+  warning when `Expunge window` of `imap email in` is rejected. The beginning of
+  the text is unchanged; a flow that compares the whole text has to match the
+  beginning instead.
+
 ## 1.3.2 - 2027-01-01
 
 ### Security

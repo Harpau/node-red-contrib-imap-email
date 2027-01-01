@@ -729,8 +729,8 @@ erzwingen. Die Startpruefung verwendet dieselbe Regel.
   ein tagged OK und kein Non-OK-Abschluss sind erforderlich. Dies faengt auch
   NO-Sonderfaelle ab, die die Bibliothek als erfolgreichen Methodenwert liefert.
   Der Helfer arbeitet auf dem exklusiven Arbeitsclient unter Mailbox-Lock;
-  der Listener wird in `finally` entfernt. Nur zwei Boolean-Werte bleiben
-  waehrend des Aufrufs im Speicher, keine Tags, Servertexte oder Raw-Logs.
+  der Listener wird in `finally` entfernt. Er haelt nur zwei Boolean-Werte
+  waehrend des Aufrufs, keine Tags, Servertexte oder Raw-Logs.
 - Eine unbrauchbare/geschlossene Verbindung, fehlende ausgewaehlte Mailbox oder
   Aenderung von Mailbox-Pfad/UIDVALIDITY verhindert eine Erfolgsbestaetigung.
 - Folgefehler nach bestaetigtem DELETE-STORE sind partiell. Inflight bleibt;
@@ -747,6 +747,13 @@ erzwingen. Die Startpruefung verwendet dieselbe Regel.
 - Rueckgaben `false` oder `undefined` von `messageFlagsAdd`,
   `messageFlagsRemove`, `messageMove`, `messageCopy` und `messageDelete`
   zaehlen als fehlgeschlagene IMAP-Aktion.
+- Den Grund einer Ablehnung gibt ImapFlow bei diesen Methoden nur an die
+  oeffentliche Option `logger` weiter. `lib/imap-rejection.js` nimmt dort
+  ausschliesslich NO-/BAD-Antworten an, solange ein solcher Aufruf laeuft:
+  Status, Antwortcode und Text der ersten Ablehnung, die danach nur am
+  geworfenen Fehler haengen. Es gibt keinen Protokollverkehr und keine
+  Anmeldedaten; die Startpruefung behaelt `logger: false`. Kuerzung und
+  Bereinigung des Textes bleiben in `describeImapError`.
 - Erfolgreiche Chunks entfernen nur exakt passende Inflight-Eintraege mit
   gleicher UID, UIDVALIDITY, Nonce, issuedAt und Signatur.
 - Fehlgeschlagene Chunks geben den Claim frei und behalten Inflight fuer die

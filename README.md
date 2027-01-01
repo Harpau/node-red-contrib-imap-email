@@ -293,7 +293,8 @@ Successful completions add `msg.imapAck` with fields such as `action`,
 `disposition`, `mailbox`, `targetMailbox`, `uid`, `uidValidity`, `flags`,
 `range` and `completed`. Failed completions carry the reason in
 `msg.imapAck.error`, including the server's answer when the server rejected a
-command, and may include `msg.imapAck.partial = true` when a state-changing
+command, for example `ACK move failed for 7: NO Quota exceeded` for UID 7, and
+may include `msg.imapAck.partial = true` when a state-changing
 IMAP step already succeeded before a later step failed. For `delete`, this
 includes failure after confirmed setting of `\Deleted`, even when final removal
 could not be confirmed. Retaining inflight cannot restore removed messages;

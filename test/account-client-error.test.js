@@ -33,8 +33,12 @@ test("verification client uses the same credentials, TLS and stage timeouts as w
   assert.equal(probe.options.logger, false);
   assert.equal(Object.hasOwn(work.options, "verifyOnly"), false);
   assert.equal(Object.hasOwn(work.options, "includeMailboxes"), false);
-  const { verifyOnly, includeMailboxes, ...probeOptions } = probe.options;
-  assert.deepEqual(probeOptions, work.options);
+  // A level that is missing here makes ImapFlow skip it; error and fatal would
+  // go to the console instead. No level that carries protocol traffic is allowed.
+  assert.deepEqual(Object.keys(work.options.logger).sort(), ["error", "fatal", "warn"]);
+  const { verifyOnly, includeMailboxes, logger, ...probeOptions } = probe.options;
+  const { logger: workLogger, ...workOptions } = work.options;
+  assert.deepEqual(probeOptions, workOptions);
   assert.equal(probe.options.port, 1993);
   assert.equal(probe.options.tls.rejectUnauthorized, false);
   assert.equal(probe.options.connectionTimeout, 12000);
