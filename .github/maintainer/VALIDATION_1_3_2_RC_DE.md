@@ -8,6 +8,12 @@ Version ist ein unveröffentlichter Kandidat ohne Release-Datum, nicht getaggt.
 Eine lesende npm-Abfrage am 31.12.2026 ergab `1.3.1` als neueste Version und
 Dist-Tag `latest`; `1.3.2` war unbenutzt.
 
+Ergänzt am 1. Januar 2027: PR #44 ist mit Merge-Commit `d63ceff` in `main`. Der
+Release-Commit `e085189` auf dem Branch `claude/release-1.3.2`
+([PR #45](https://github.com/Harpau/node-red-contrib-imap-email/pull/45)) setzt
+das Release-Datum 01.01.2027; siehe „Release-Stand vom 1. Januar 2027“. Eine
+lesende npm-Abfrage am selben Tag ergab weiter `1.3.1` als `latest`.
+
 ## Anlass
 
 Dependabot-PR #34 hob das Lockfile von ImapFlow 2.15.0 auf 2.15.2 und wurde am
@@ -136,7 +142,43 @@ sich nur in der Versionsnummer in `package.json`. Dieses Protokoll und
 `AGENTS.md` werden nicht ausgeliefert.
 
 Der Release-Commit setzt das Datum im Changelog und ergänzt
-`docs/RELEASE_DE.md`; das ändert Tarball und Prüfsumme.
+`docs/RELEASE_DE.md`; Tarball und Prüfsumme dieses Stands stehen im folgenden
+Abschnitt.
+
+## Release-Stand vom 1. Januar 2027
+
+Der Maintainer hat am 01.01.2027 die Vorbereitung des Release beauftragt. Der
+Release-Commit `e085189` setzt die Überschrift des Changelog-Eintrags auf
+`1.3.2 - 2027-01-01`, entfernt dort den Kandidatenhinweis und ergänzt in
+`docs/RELEASE_DE.md` den Abschnitt „Release 1.3.2“ sowie einen Verweis in
+Abschnitt 5; im Abschnitt „Release 1.3.1“ steht dort „zeigte“ statt „zeigt“.
+Sonst ändert sich keine ausgelieferte Datei.
+
+Release-Stand mit diesem Datum, Tarball nicht abgelegt und mit `npm pack`
+reproduzierbar; dreimal gepackt, jedes Mal dieselbe Prüfsumme:
+`d2b663f68bca4a2b811c23441f8f45cb4c2eda922b068753e7733437598ba343`
+
+30 Dateien, 93 887 Bytes komprimiert, 355,5 kB entpackt. Dieser Stand ersetzt
+den Stand `e73d947c…`. Vom getesteten Testpaket `1.3.2-rc.1` unterscheidet er
+sich in drei Dateien: der Versionsnummer in `package.json`, der Überschrift und
+dem entfernten Kandidatenhinweis in `CHANGELOG.md` und den genannten
+Ergänzungen in `docs/RELEASE_DE.md`. Die übrigen 27 Dateien sind bytegleich;
+`nodes/`, `lib/`, `examples/` und das README sind zudem identisch zum Tag
+`v1.3.1`.
+
+| Prüfung dieses Stands | Ergebnis |
+| --- | --- |
+| `npm ci --engine-strict` und `npm test` im exportierten Commit | 386/386 Tests bestanden, keine übersprungenen |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm run pack:check` | 30 Dateien |
+| Tarball als Verbraucher ohne Repository-Lockfile mit `--engine-strict` | Erfolgreich; Auflösung ImapFlow 2.16.0, Mailparser 3.15.17, Nodemailer 11.4.1; alle 30 Dateien identisch; Produktions-Audit ohne Befund; die drei Node-Dateien laden |
+| Isolierte Node-RED-4.1.18- und -5.0.10-Integration mit diesem Tarball | je 21/21 Tests bestanden, mit ImapFlow 2.16.0 |
+
+Ein echtes Postfach wurde mit dem Release-Stand selbst nicht geprüft; der Test
+des Maintainers lief mit dem Testpaket.
+
+Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
+ändert Tarball und Prüfsumme wieder.
 
 ## Nicht geprüft
 
@@ -151,16 +193,18 @@ Der Release-Commit setzt das Datum im Changelog und ergänzt
 
 ## Offene Release-Voraussetzungen
 
-1. Merge von PR #44 nach `main` mit grünem Check `Required checks`. Der
-   Maintainer hat den Merge am 1. Januar 2027 freigegeben.
+1. Erledigt: PR #44 ist mit Merge-Commit `d63ceff` in `main`; die
+   GitHub-Actions-Läufe auf dem PR-Stand `e32500e` und auf `main` waren
+   erfolgreich.
 2. Erledigt: Test des Maintainers mit `1.3.2-rc.1` am 1. Januar 2027, siehe
    oben: Upload, Anmeldung, Empfang sowie ACK `flag`, `copy`, `move` und
    `delete` erfolgreich; nach dem Upload liegt in der Installation ImapFlow
    2.16.0. Von den Punkten in Abschnitt 5 der
    [Release-Checkliste](../../docs/RELEASE_DE.md) ist die falsche Anmeldung
    nicht gemeldet.
-3. Release-Commit mit Datum im Changelog und dem Abschnitt in
-   `docs/RELEASE_DE.md`.
+3. Release-Commit `e085189` mit Datum 01.01.2027 und dem Abschnitt in
+   `docs/RELEASE_DE.md` liegt in PR #45 vor; offen ist der Merge nach `main`
+   mit grünem Check `Required checks`.
 4. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach
    Prüfung der Registry-Installation, Katalog-Refresh und Release-Nachweis.
 
