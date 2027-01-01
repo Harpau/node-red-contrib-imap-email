@@ -58,6 +58,16 @@ und Veroeffentlichung zu; der Node-RED-Katalog zeigt `1.3.1`. Das
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt lokale Nachweise,
 Testpaket und die Erfolgsmeldung des Maintainers (Umfang nicht genannt).
 
+Stand 01.01.2027: Version `1.3.2` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.3.1`. Sie
+hebt die Laufzeitanforderung auf ImapFlow `^2.15.2`: Aeltere Versionen liessen
+sich mit einer kurzen Serverantwort auf ACK `copy` oder `move` blockieren oder
+beenden, und ein Update des Pakets ersetzte sie bisher nicht. Nachstellung,
+Nachweise, Testpaket und der Test des Maintainers vom 01.01.2027 (Upload,
+Anmeldung, Abruf, ACK `flag`, `copy`, `move`, `delete`) stehen im
+[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md). Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -89,6 +99,7 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
+Vorbereitet:   1.3.2, unveroeffentlicht (Nachweise: VALIDATION_1_3_2_RC_DE.md)
 Release:       1.3.1 (Nachweise: RELEASE_1_3_1_DE.md, VALIDATION_1_3_1_RC_DE.md)
 Vorherige:     1.3.0 (Nachweise: RELEASE_1_3_0_DE.md, VALIDATION_1_3_0_RC_DE.md)
                1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
@@ -289,6 +300,10 @@ gespeicherter Wert, den der Browser in einem Zahlenfeld nicht anzeigt, erscheint
 in einem Textfeld und bleibt erhalten. Die Laufzeit ist unveraendert. Nachweise
 stehen im [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) und im
 [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md).
+Die vorbereitete Version `1.3.2` aendert nur die Laufzeitanforderung: ImapFlow
+`^2.15.2` statt `^2.9.1`. Der Laufzeitcode ist unveraendert; neu ist ein
+Bibliotheksvertragstest fuer eine uebergrosse COPYUID-Antwort. Nachweise stehen
+im [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,

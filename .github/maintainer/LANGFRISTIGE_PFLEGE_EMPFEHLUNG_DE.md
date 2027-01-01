@@ -104,6 +104,11 @@ Registryinstallation geprueft, der Node-RED-Katalog zeigt `1.3.1`. Nachweise:
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md). Die Freigaben gelten nicht
 fuer spaetere Veroeffentlichungen.
 
+Stand 01.01.2027: Patch-Release `1.3.2` (Laufzeitanforderung ImapFlow `^2.15.2`
+statt `^2.9.1`, damit eine kurze Serverantwort den Prozess nicht blockiert) ist
+vorbereitet, aber nicht getaggt und nicht veroeffentlicht. Nachweise und offene
+Schritte: [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
+
 ## 4. Pull-Request-Pruefung
 
 Jeder PR sollte beantworten:

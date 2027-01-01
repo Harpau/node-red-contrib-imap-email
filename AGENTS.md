@@ -6,22 +6,24 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 01.01.2027, in Arbeit: Version `1.3.2` ist ein unveröffentlichter
-Kandidat (PR #44); npm `latest` bleibt `1.3.1`. Inhalt: Laufzeitanforderung
-ImapFlow `^2.15.2` statt `^2.9.1`. ImapFlow vor 2.15.2 baut aus einer kurzen
-Serverantwort, die Milliarden Nachrichten nennt, eine UID-Liste auf; eine
-solche Antwort auf ACK `copy` oder `move` blockierte den Node-RED-Prozess für
-Sekunden oder beendete ihn (nachgestellt mit ImapFlow 2.9.1 und 2.15.0). Ein
-Update ersetzt jetzt ein älteres ImapFlow; frühere Updates behielten es.
-`nodes/` und `lib/` wie 1.3.1; Mailparser `^3.15.11` und die Mindestversionen
-bleiben. Paket, Lockfile und CHANGELOG tragen `1.3.2` ohne Release-Datum.
-Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.2-rc.1` stehen im
+Stand 01.01.2027: Version `1.3.2` ist für die Veröffentlichung vorbereitet,
+aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.3.1`.
+Inhalt: Laufzeitanforderung ImapFlow `^2.15.2` statt `^2.9.1` (PR #44).
+ImapFlow vor 2.15.2 baut aus einer kurzen Serverantwort, die Milliarden
+Nachrichten nennt, eine UID-Liste auf; eine solche Antwort auf ACK `copy` oder
+`move` blockierte den Node-RED-Prozess für Sekunden oder beendete ihn
+(nachgestellt mit ImapFlow 2.9.1 und 2.15.0). Ein Update ersetzt jetzt ein
+älteres ImapFlow; frühere Updates behielten es. `nodes/` und `lib/` wie 1.3.1;
+Mailparser `^3.15.11` und die Mindestversionen bleiben. Paket, Lockfile und
+CHANGELOG tragen `1.3.2` mit Datum 01.01.2027. Nachweise, Tarball-Prüfsummen
+und das Testpaket `1.3.2-rc.1` stehen im
 [RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md). Der
 Maintainer hat mit dem Testpaket am 01.01.2027 Upload, Anmeldung, Abruf sowie
 ACK `flag`, `copy`, `move` und `delete` erfolgreich geprüft; in seiner
-Installation liegt danach ImapFlow 2.16.0. Release-Datum und der Abschnitt in
-`docs/RELEASE_DE.md` folgen mit dem Release-Commit. Tag, npm-Veröffentlichung,
-GitHub-Release und Katalog-Refresh brauchen eigene Freigaben.
+Installation liegt danach ImapFlow 2.16.0. Wird an einem anderen Tag
+veröffentlicht, sind das Datum im CHANGELOG und in `docs/RELEASE_DE.md`
+anzupassen. Tag, npm-Veröffentlichung, GitHub-Release und Katalog-Refresh
+brauchen eigene Freigaben.
 
 Stand 31.12.2026: Version `1.3.1` ist auf npm als `latest` veröffentlicht,
 Tag `v1.3.1` und GitHub-Release sind öffentlich, die Installation aus der
@@ -101,8 +103,8 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 Vor neuen Änderungen lesen:
 
 - [RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md): Nachweise
-  des unveröffentlichten Kandidaten 1.3.2, Nachstellung, Upgrade-Test,
-  Testpaket `1.3.2-rc.1` und Test des Maintainers.
+  des vorbereiteten Stands 1.3.2, Nachstellung, Upgrade-Test, Testpaket
+  `1.3.2-rc.1`, Test des Maintainers und offene Release-Voraussetzungen.
 - [Release-Nachweis 1.3.1](.github/maintainer/RELEASE_1_3_1_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -261,7 +263,7 @@ Konfigurierbare Flags:
 - Version 1.2.0 (29.12.2026) bringt Fehlermeldungen mit Servertext, weitere Beispiele und ein neu gegliedertes README; Laufzeitanforderungen und Mindestversionen wie 1.1.2.
 - Version 1.3.0 (31.12.2026) bringt Wiederzustellungs-Kennzeichen, strukturierte Adressen und gegliederte, prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
 - Version 1.3.1 (31.12.2026) behält Umgebungsvariablen in Zahlenfeldern beim Schließen eines Dialogs; Laufzeit, Laufzeitanforderungen und Mindestversionen wie 1.3.0.
-- Version 1.3.2 ist ein unveröffentlichter Kandidat: Laufzeitanforderung ImapFlow ^2.15.2 bei unverändertem Mailparser ^3.15.11 und unveränderten Mindestversionen; Laufzeitcode wie 1.3.1.
+- Version 1.3.2 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Laufzeitanforderung ImapFlow ^2.15.2 bei unverändertem Mailparser ^3.15.11 und unveränderten Mindestversionen; Laufzeitcode wie 1.3.1.
 
 ## package.json-Regeln
 
@@ -316,6 +318,7 @@ Tests müssen insbesondere abdecken:
 - Editor-Dialoge: Wertebereiche und Flag-Regeln stimmen mit der Laufzeit überein; eine Zahl außerhalb des Bereichs erzeugt nur einen Hinweis und macht den Node nicht ungültig; eine Umgebungsvariable in einem Zahlenfeld wird angezeigt, bleibt beim Schließen erhalten und gilt als gültig
 - Wiederzustellungs-Kennzeichen: Zählung über abgelaufene Inflight-Einträge hinweg, begrenzt nach Zeit und Anzahl, Ende mit erfolgreichem ACK, unverändertes ACK-Token
 - Strukturierte Adressen: Aufbau im Parser-Worker, Gruppen, mehrfache und fehlende Header
+- ImapFlow-Untergrenze: Eine übergroße COPYUID-Antwort baut keine UID-Map auf; ACK `copy` und `move` gelingen damit
 - Upgrade bestehender Flows: Nodes, die eine frühere Version gespeichert hat, bleiben im Editor gültig; neue Einstellungen akzeptieren fehlende und leere Werte und verwenden dann ihren Standardwert
 
 Bei Änderungen an Startprüfung, IMAP-Bibliotheksverträgen oder Lifecycle zusätzlich
@@ -363,4 +366,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0 und 1.3.1 erlauben keine weiteren Veröffentlichungen, auch nicht für den Kandidaten 1.3.2.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0 und 1.3.1 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.3.2.

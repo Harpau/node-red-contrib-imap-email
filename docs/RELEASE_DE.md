@@ -171,13 +171,42 @@ mit dem Testpaket `1.3.1-rc.1` sind im Quellrepository dokumentiert:
   tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.3.1` ist abgeschlossen: PR #42 ist gemergt, `v1.3.1` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.1` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.3.1` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom getesteten Testpaket nur in der Versionsnummer; die automatischen
-Pruefungen wurden fuer ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.1`. Die
+Pruefungen wurden fuer ihn wiederholt. Der Node-RED-Katalog zeigte `1.3.1`. Die
 ausdrueckliche menschliche Freigabe galt fuer diesen Release. Spaetere
 Aenderungen dieser Checkliste im Repository sind kein Bestandteil des
 veroeffentlichten Tarballs.
+
+## Release 1.3.2 am 1. Januar 2027
+
+Kompatibles Wartungsrelease: Laufzeitanforderung ImapFlow `^2.15.2` statt
+`^2.9.1`. ImapFlow vor `2.15.2` baut aus einer kurzen Serverantwort, die
+Milliarden Nachrichten nennt, eine UID-Liste auf. Eine solche Antwort auf das
+COPY oder MOVE von `imap email ack` blockierte den Node-RED-Prozess fuer
+Sekunden und belegte Gigabytes Speicher oder beendete ihn; nachgestellt mit
+ImapFlow `2.9.1` und `2.15.0`, mit `2.15.2` nicht mehr. Eine Advisory ist dazu
+nicht veroeffentlicht. Ein Bibliotheksvertragstest fuer die uebergrosse
+COPYUID-Antwort ist neu. Dateien in `lib/` und `nodes/`, Mailparser `^3.15.11`
+und die Mindestversionen Node.js `>=22.0.0` / Node-RED `>=4.0.0` sind
+gegenueber `1.3.1` unveraendert.
+
+Fuer Bestandsnutzer: Das Update ersetzt ein aelteres ImapFlow. Fruehere Updates
+behielten das installierte ImapFlow, solange es zu `^2.9.1` passte; eine
+Installation, die mit `1.1.1` begann, kann deshalb bis zu diesem Update
+ImapFlow `2.9.1` verwenden.
+
+Die lokale Abnahme, die Nachstellung, der Upgrade-Test und der Test des
+Maintainers vom 01.01.2027 mit dem Testpaket `1.3.2-rc.1` sind im
+Quellrepository dokumentiert:
+
+- `.github/maintainer/VALIDATION_1_3_2_RC_DE.md`
+
+Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
+nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
+keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
+gelten dafuer nicht.
 
 ## 1. Stand und Voraussetzungen
 
@@ -364,8 +393,9 @@ des Kandidaten `1.1.1` vom 2026-10-25 ist im RC-Pruefprotokoll 1.1.1
 dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
 `1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0, der mit
-`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0 und der mit
-`1.3.1-rc.1` vom 2026-12-31 im RC-Pruefprotokoll 1.3.1. Fehlt die
+`1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0, der mit
+`1.3.1-rc.1` vom 2026-12-31 im RC-Pruefprotokoll 1.3.1 und der mit
+`1.3.2-rc.1` vom 2027-01-01 im RC-Pruefprotokoll 1.3.2. Fehlt die
 externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 

@@ -35,6 +35,10 @@ die Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) und im
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md).
 
+Stand 01.01.2027: Version `1.3.2` ist vorbereitet, aber nicht getaggt und nicht
+veroeffentlicht (siehe Abschnitt 5). Nachweise stehen im
+[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
+
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -218,6 +222,16 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im
   [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) und im
   [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md).
+
+### Release 1.3.2 (vorbereitet)
+
+- Laufzeitanforderung ImapFlow `^2.15.2` statt `^2.9.1`. Aeltere Versionen
+  bauen aus einer kurzen Serverantwort auf COPY oder MOVE eine UID-Liste mit
+  Milliarden Eintraegen auf; der Node-RED-Prozess blockierte oder endete. Ein
+  Update ersetzt jetzt ein aelteres ImapFlow.
+- Laufzeitcode, Mailparser `^3.15.11` und Mindestversionen wie `1.3.1`.
+- Noch nicht veroeffentlicht; Nachweise und offene Schritte im
+  [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 
