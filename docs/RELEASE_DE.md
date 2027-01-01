@@ -292,7 +292,8 @@ Zusaetzlich in sauberer Testumgebung:
   STORE-/Delete-/SEARCH-Aufruf mindestens ein OK und kein Non-OK-Abschluss,
   einschliesslich von ImapFlow sonst als Erfolg behandelter NO-Sondertexte.
   Der Listener muss bei Erfolg und Fehler entfernt werden; keine Raw-Logs
-  oder gespeicherten Servertexte/Tags hinzufuegen.
+  oder gespeicherten Servertexte/Tags hinzufuegen. Der Grund einer Ablehnung
+  kommt getrennt davon aus `lib/imap-rejection.js` und darf nur am Fehler haengen.
 
 ## 3. Frischen Tarball als Verbraucher installieren
 

@@ -310,6 +310,7 @@ Tests müssen insbesondere abdecken:
 - UID-Range-/Chunking-Logik
 - Selektionslogik für Deleted, Seen, Answered und Flagged
 - Ack-Aktionsplanung
+- Abgelehnte ACK-Befehle (STORE, COPY, MOVE, EXPUNGE) nennen die Antwort des Servers; der dafür genutzte ImapFlow-Logger erhält weder Protokollverkehr noch Anmeldedaten
 - Batch-/Flush-Verhalten von imap email ack
 - Fehlerpfade ohne echte IMAP-Zugangsdaten
 - Startprüfung einschließlich geteilter Probe, Timeout, Close/Redeploy und Statuspriorität

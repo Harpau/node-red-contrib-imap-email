@@ -38,7 +38,8 @@ OK and no non-OK completion must be observed during that operation. This catches
 library exceptions that otherwise turn certain server NO responses into a
 successful method result. The temporary listener is removed in all exit paths;
 it stores only success/failure flags, without enabling raw logs or keeping
-server text, tags or credentials.
+server text, tags or credentials. The server's reason for a rejected command is
+taken separately and only added to the error of that command.
 
 Compared with calling `messageDelete()` alone, this adds two commands per chunk:
 the checked STORE and the UID-constrained SEARCH, which requests no message content.
