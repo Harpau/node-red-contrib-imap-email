@@ -3,16 +3,23 @@
 Stand: 1. Januar 2027. Paket:
 `@compeso/node-red-contrib-imap-email@1.3.2`, Commit `716fab8` auf dem Branch
 `claude/imapflow-min-2.15.2`
-([PR #44](https://github.com/Harpau/node-red-contrib-imap-email/pull/44)). Die
-Version ist ein unveröffentlichter Kandidat ohne Release-Datum, nicht getaggt.
-Eine lesende npm-Abfrage am 31.12.2026 ergab `1.3.1` als neueste Version und
-Dist-Tag `latest`; `1.3.2` war unbenutzt.
+([PR #44](https://github.com/Harpau/node-red-contrib-imap-email/pull/44)). Bei
+diesem Stand war die Version ein unveröffentlichter Kandidat ohne
+Release-Datum, nicht getaggt. Eine lesende npm-Abfrage am 31.12.2026 ergab
+`1.3.1` als neueste Version und Dist-Tag `latest`; `1.3.2` war unbenutzt.
 
 Ergänzt am 1. Januar 2027: PR #44 ist mit Merge-Commit `d63ceff` in `main`. Der
 Release-Commit `e085189` auf dem Branch `claude/release-1.3.2`
 ([PR #45](https://github.com/Harpau/node-red-contrib-imap-email/pull/45)) setzt
 das Release-Datum 01.01.2027; siehe „Release-Stand vom 1. Januar 2027“. Eine
-lesende npm-Abfrage am selben Tag ergab weiter `1.3.1` als `latest`.
+lesende npm-Abfrage am selben Tag ergab vor der Veröffentlichung weiter `1.3.1`
+als `latest`.
+
+Veröffentlicht am 1. Januar 2027: Version `1.3.2` ist mit Tag `v1.3.2` auf
+npm als `latest` verfügbar, der GitHub-Release ist öffentlich, und der Eintrag
+im Node-RED-Katalog zeigt `1.3.2`. Den veröffentlichten Stand ordnet der
+[Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) zu; dieses Protokoll beschreibt
+den Prüfstand davor.
 
 ## Anlass
 
@@ -202,10 +209,15 @@ Wird an einem anderen Tag veröffentlicht, ist das Datum erneut anzupassen; das
    2.16.0. Von den Punkten in Abschnitt 5 der
    [Release-Checkliste](../../docs/RELEASE_DE.md) ist die falsche Anmeldung
    nicht gemeldet.
-3. Release-Commit `e085189` mit Datum 01.01.2027 und dem Abschnitt in
-   `docs/RELEASE_DE.md` liegt in PR #45 vor; offen ist der Merge nach `main`
-   mit grünem Check `Required checks`.
-4. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach
-   Prüfung der Registry-Installation, Katalog-Refresh und Release-Nachweis.
+3. Erledigt: PR #45 mit dem Release-Commit `e085189` ist mit Merge-Commit
+   `782763b` in `main`; die GitHub-Actions-Läufe auf dem PR-Stand `3d31a4f`,
+   auf `main` und für den Tag waren erfolgreich.
+4. Erledigt: Der Maintainer hat Tag `v1.3.2` und GitHub-Release jeweils
+   gesondert freigegeben und die npm-Veröffentlichung selbst ausgeführt. Die
+   Registry-Installation ist geprüft.
+5. Erledigt: Der Eintrag im Node-RED-Katalog zeigte bei der lesenden Kontrolle
+   um 16:50 UTC `1.3.2`; der [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) ist
+   angelegt.
 
-Die Freigaben für frühere Releases gelten nicht für `1.3.2`.
+Die Freigaben für frühere Releases galten nicht für `1.3.2`; die Freigaben für
+`1.3.2` gelten nicht für spätere Releases.

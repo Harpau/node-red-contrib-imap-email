@@ -50,23 +50,25 @@ Testpaket und die Erfolgsmeldung des Maintainers (Umfang nicht genannt).
 
 Stand 31.12.2026: Release `1.3.1` ist abgeschlossen. PR #41 und #42 sind
 gemergt, `v1.3.1` und der oeffentliche GitHub-Release sind vorhanden, npm
-`latest` zeigt `1.3.1` und die Installation aus der Registry ist geprueft. Er
+`latest` zeigte `1.3.1` und die Installation aus der Registry ist geprueft. Er
 behebt einen Datenverlust im Editor: Eine Umgebungsvariable in einem Zahlenfeld
 wurde beim Schliessen des Dialogs ueberschrieben. Der zentrale
 [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) ordnet Commit, Tarball, CI, Tests
-und Veroeffentlichung zu; der Node-RED-Katalog zeigt `1.3.1`. Das
+und Veroeffentlichung zu; der Node-RED-Katalog zeigte `1.3.1`. Das
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt lokale Nachweise,
 Testpaket und die Erfolgsmeldung des Maintainers (Umfang nicht genannt).
 
-Stand 01.01.2027: Version `1.3.2` ist fuer die Veroeffentlichung vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.3.1`. Sie
+Stand 01.01.2027: Release `1.3.2` ist abgeschlossen. PR #44 und #45 sind
+gemergt, `v1.3.2` und der oeffentliche GitHub-Release sind vorhanden, npm
+`latest` zeigt `1.3.2` und die Installation aus der Registry ist geprueft. Er
 hebt die Laufzeitanforderung auf ImapFlow `^2.15.2`: Aeltere Versionen liessen
 sich mit einer kurzen Serverantwort auf ACK `copy` oder `move` blockieren oder
-beenden, und ein Update des Pakets ersetzte sie bisher nicht. Nachstellung,
-Nachweise, Testpaket und der Test des Maintainers vom 01.01.2027 (Upload,
-Anmeldung, Abruf, ACK `flag`, `copy`, `move`, `delete`) stehen im
-[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md). Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+beenden, und ein Update des Pakets ersetzte sie bisher nicht. Der zentrale
+[Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) ordnet Commit, Tarball, CI, Tests
+und Veroeffentlichung zu; der Node-RED-Katalog zeigt `1.3.2`. Das
+[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) enthaelt Nachstellung,
+lokale Nachweise, Testpaket und den Test des Maintainers vom 01.01.2027
+(Upload, Anmeldung, Abruf, ACK `flag`, `copy`, `move`, `delete`).
 
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
@@ -99,9 +101,9 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
-Vorbereitet:   1.3.2, unveroeffentlicht (Nachweise: VALIDATION_1_3_2_RC_DE.md)
-Release:       1.3.1 (Nachweise: RELEASE_1_3_1_DE.md, VALIDATION_1_3_1_RC_DE.md)
-Vorherige:     1.3.0 (Nachweise: RELEASE_1_3_0_DE.md, VALIDATION_1_3_0_RC_DE.md)
+Release:       1.3.2 (Nachweise: RELEASE_1_3_2_DE.md, VALIDATION_1_3_2_RC_DE.md)
+Vorherige:     1.3.1 (Nachweise: RELEASE_1_3_1_DE.md, VALIDATION_1_3_1_RC_DE.md)
+               1.3.0 (Nachweise: RELEASE_1_3_0_DE.md, VALIDATION_1_3_0_RC_DE.md)
                1.2.0 (Nachweise: RELEASE_1_2_0_DE.md, VALIDATION_1_2_0_RC_DE.md)
                1.1.2 (Nachweise: RELEASE_1_1_2_DE.md, VALIDATION_1_1_2_RC_DE.md)
                1.1.1 (Nachweise: RELEASE_1_1_1_DE.md, VALIDATION_1_1_1_RC_DE.md)
@@ -300,10 +302,11 @@ gespeicherter Wert, den der Browser in einem Zahlenfeld nicht anzeigt, erscheint
 in einem Textfeld und bleibt erhalten. Die Laufzeit ist unveraendert. Nachweise
 stehen im [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) und im
 [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md).
-Die vorbereitete Version `1.3.2` aendert nur die Laufzeitanforderung: ImapFlow
+Der Release `1.3.2` vom 01.01.2027 aendert nur die Laufzeitanforderung: ImapFlow
 `^2.15.2` statt `^2.9.1`. Der Laufzeitcode ist unveraendert; neu ist ein
 Bibliotheksvertragstest fuer eine uebergrosse COPYUID-Antwort. Nachweise stehen
-im [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
+im [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) und im
+[Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,
