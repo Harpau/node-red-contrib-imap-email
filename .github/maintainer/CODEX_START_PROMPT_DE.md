@@ -111,6 +111,18 @@ Quelle, der Node-RED-Katalog zeigt `1.3.1`; das
 das Testpaket `1.3.1-rc.1` und die Erfolgsmeldung des Maintainers, der den
 Umfang seines Tests nicht genannt hat.
 
+Stand 01.01.2027: Version `1.3.2` ist fuer die Veroeffentlichung **vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht**; npm `latest` bleibt `1.3.1`.
+Enthalten ist die Laufzeitanforderung ImapFlow `^2.15.2` statt `^2.9.1`
+(PR #44): Aeltere ImapFlow-Versionen liessen sich mit einer kurzen
+Serverantwort auf ACK `copy` oder `move` blockieren oder beenden. Laufzeitcode,
+Mailparser `^3.15.11` und Mindestversionen wie `1.3.1`. Das
+[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) enthaelt die Nachstellung,
+lokale Nachweise, den Upgrade-Test, das Testpaket `1.3.2-rc.1`, den Test des
+Maintainers vom 01.01.2027 und die offenen Release-Voraussetzungen. Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh brauchen eigene
+Freigaben.
+
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und
