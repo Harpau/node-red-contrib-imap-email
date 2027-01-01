@@ -42,7 +42,7 @@ test("stable package metadata is complete", () => {
   assert.equal(pkg["node-red"] && pkg["node-red"].version, ">=4.0.0");
   assert.ok(pkg.keywords.includes("node-red"));
   assert.ok(pkg.keywords.includes("imap-email"));
-  assert.equal(pkg.dependencies.imapflow, "^2.9.1");
+  assert.equal(pkg.dependencies.imapflow, "^2.15.2");
   assert.equal(pkg.dependencies.mailparser, "^3.15.11");
   assert.equal(Object.prototype.hasOwnProperty.call(pkg, "overrides"), false);
   assert.ok(pkg.files.includes("CHANGELOG.md"));

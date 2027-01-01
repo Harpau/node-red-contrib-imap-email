@@ -208,6 +208,34 @@ test("real ImapFlow ACK failure values are rejected by the package action execut
   await client.logout();
 });
 
+test("real ImapFlow answers an oversized COPYUID without building a UID map", { timeout: 5000 }, async (t) => {
+  // One short OK line that names 4,294,967,295 messages. ImapFlow before 2.15.2
+  // expanded it into a UID map: the process stalled for seconds and took
+  // gigabytes of heap, or ran out of memory. The declared range `^2.15.2`
+  // excludes those versions, and ACK copy and move still succeed.
+  const oversized = { status: "OK", text: "[COPYUID 123 1:4294967295 1:4294967295] completed" };
+  const { client } = await fixture(t, { failOperations: { "UID COPY": oversized, "UID MOVE": oversized } });
+  await client.connect();
+  const lock = await client.getMailboxLock("INBOX");
+  try {
+    await client.mailboxCreate("SyntheticTarget");
+    const copied = await client.messageCopy("1", "SyntheticTarget", { uid: true });
+    assert.equal(copied.destination, "SyntheticTarget");
+    assert.equal(copied.uidMap, undefined);
+    const moved = await client.messageMove("1", "SyntheticTarget", { uid: true });
+    assert.equal(moved.destination, "SyntheticTarget");
+    assert.equal(moved.uidMap, undefined);
+    for (const action of ["copy", "move"]) {
+      const result = await executeAckActionRange({
+        client, plan: { action, targetMailbox: "SyntheticTarget", disposition: action, flags: { add: [], remove: [] } },
+        range: "1", mailbox: "INBOX", ensureTargetMailbox: false
+      });
+      assert.equal(result.ok, true);
+    }
+  } finally { lock.release(); }
+  await client.logout();
+});
+
 test("real advertised capabilities prevent unsafe MOVE and delete fallbacks", { timeout: 5000 }, async (t) => {
   const { server, client } = await fixture(t, { capabilities: ["IMAP4rev1", "AUTH=PLAIN", "SASL-IR"] });
   await client.connect();
