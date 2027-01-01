@@ -1,6 +1,6 @@
 # Lokale Abnahme: Version 1.3.2
 
-Stand: 31. Dezember 2026. Paket:
+Stand: 1. Januar 2027. Paket:
 `@compeso/node-red-contrib-imap-email@1.3.2`, Commit `716fab8` auf dem Branch
 `claude/imapflow-min-2.15.2`
 ([PR #44](https://github.com/Harpau/node-red-contrib-imap-email/pull/44)). Die
@@ -98,6 +98,28 @@ die Installation eines Moduls verwendet (`--save --save-prefix=~ --omit=dev
 Nach dem letzten Schritt sind alle 30 installierten Dateien identisch zum
 Testpaket, und der Produktions-Audit ist ohne Befund.
 
+## Test des Maintainers mit dem Testpaket (1. Januar 2027)
+
+Der Maintainer hat das Testpaket über den Paletten-Manager in seine lokale
+Node-RED-Installation unter `~/.node-red` hochgeladen und am 1. Januar 2027 die
+vier Punkte, die ihm zum Testen genannt waren, als erfolgreich gemeldet. Der
+Provider ist hier bewusst nicht genannt. Die Angaben zu Laufzeit, installiertem
+Stand und Abhängigkeiten wurden am selben Tag lesend an der Installation
+festgestellt.
+
+| Punkt | Nachweis |
+| --- | --- |
+| Upload | Meldung des Maintainers: Der Paletten-Manager nimmt das Paket an; nach dem Neustart sind die bestehenden Nodes ohne Änderung gültig |
+| Anmeldung und Abruf | Meldung des Maintainers: Der Account verbindet sich, der Abruf läuft wie bisher |
+| ACK `copy` und `move` | Meldung des Maintainers: erfolgreich |
+| ACK `flag` und `delete` | Meldung des Maintainers: erfolgreich |
+| Laufzeit | Node-RED 5.0.11 (global installiert), Node.js 26.12.1 |
+| Installierter Stand | `1.3.2-rc.1`; die abgelegte Paketdatei hat die Prüfsumme des Testpakets, alle 30 installierten Dateien sind bytegleich zu seinem Inhalt |
+| Aufgelöste Abhängigkeiten | ImapFlow 2.16.0 statt vorher 2.9.1, ohne zweite Kopie; Mailparser 3.15.15 und Nodemailer 11.4.1 |
+
+Eine falsche Anmeldung gehörte nicht zu den genannten Punkten und ist nicht
+gemeldet.
+
 ## Tarballs
 
 Stand aus `716fab8`, nicht abgelegt und mit `npm pack` reproduzierbar; zweimal
@@ -119,23 +141,24 @@ Der Release-Commit setzt das Datum im Changelog und ergänzt
 ## Nicht geprüft
 
 - Node.js 22.0.0, 22.x und 24.x lokal; der Nachweis dafür ist die GitHub-CI.
-- Anmeldung, Empfang und ACK-Aktionen an einem echten Postfach mit ImapFlow
-  2.15.2 oder neuer. Der Test des Maintainers steht aus.
-- Der Upload über den Paletten-Manager einer laufenden Node-RED-Instanz. Das
-  Upgrade ist mit den npm-Argumenten von Node-RED nachgebaut.
-- Der echte Editor; `nodes/` ist gegenüber `1.3.1` unverändert.
+- Eine falsche Anmeldung an einem echten Postfach mit ImapFlow 2.15.2 oder
+  neuer.
+- Der echte Editor über die Meldung des Maintainers hinaus, dass die
+  bestehenden Nodes gültig sind; `nodes/` ist gegenüber `1.3.1` unverändert.
 - Die Änderungen in ImapFlow zwischen 2.9.1 und 2.16.0 im Einzelnen. Nachweis
   sind die Vertragstests mit 2.15.2 und die Integration mit 2.16.0.
 - VANISHED- und ESEARCH-Antworten, siehe Nachstellung.
 
 ## Offene Release-Voraussetzungen
 
-1. Merge von PR #44 nach `main` mit grünem Check `Required checks`.
-2. Test des Maintainers mit `1.3.2-rc.1`. Vorgesehen sind in Abschnitt 5 der
-   [Release-Checkliste](../../docs/RELEASE_DE.md) gültige und falsche Anmeldung,
-   Deploy, Empfang sowie ACK `flag`, `copy`, `move` und `delete`. Zusätzlich für
-   diese Version: Nach dem Upload liegt in der Installation ImapFlow 2.15.2
-   oder neuer.
+1. Merge von PR #44 nach `main` mit grünem Check `Required checks`. Der
+   Maintainer hat den Merge am 1. Januar 2027 freigegeben.
+2. Erledigt: Test des Maintainers mit `1.3.2-rc.1` am 1. Januar 2027, siehe
+   oben: Upload, Anmeldung, Empfang sowie ACK `flag`, `copy`, `move` und
+   `delete` erfolgreich; nach dem Upload liegt in der Installation ImapFlow
+   2.16.0. Von den Punkten in Abschnitt 5 der
+   [Release-Checkliste](../../docs/RELEASE_DE.md) ist die falsche Anmeldung
+   nicht gemeldet.
 3. Release-Commit mit Datum im Changelog und dem Abschnitt in
    `docs/RELEASE_DE.md`.
 4. Gesonderte Freigaben für Tag, npm-Veröffentlichung und GitHub-Release, danach

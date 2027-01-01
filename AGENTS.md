@@ -6,7 +6,7 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Stand 31.12.2026, in Arbeit: Version `1.3.2` ist ein unveröffentlichter
+Stand 01.01.2027, in Arbeit: Version `1.3.2` ist ein unveröffentlichter
 Kandidat (PR #44); npm `latest` bleibt `1.3.1`. Inhalt: Laufzeitanforderung
 ImapFlow `^2.15.2` statt `^2.9.1`. ImapFlow vor 2.15.2 baut aus einer kurzen
 Serverantwort, die Milliarden Nachrichten nennt, eine UID-Liste auf; eine
@@ -16,8 +16,10 @@ Update ersetzt jetzt ein älteres ImapFlow; frühere Updates behielten es.
 `nodes/` und `lib/` wie 1.3.1; Mailparser `^3.15.11` und die Mindestversionen
 bleiben. Paket, Lockfile und CHANGELOG tragen `1.3.2` ohne Release-Datum.
 Nachweise, Tarball-Prüfsummen und das Testpaket `1.3.2-rc.1` stehen im
-[RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md). Der Test
-des Maintainers steht aus. Release-Datum und der Abschnitt in
+[RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md). Der
+Maintainer hat mit dem Testpaket am 01.01.2027 Upload, Anmeldung, Abruf sowie
+ACK `flag`, `copy`, `move` und `delete` erfolgreich geprüft; in seiner
+Installation liegt danach ImapFlow 2.16.0. Release-Datum und der Abschnitt in
 `docs/RELEASE_DE.md` folgen mit dem Release-Commit. Tag, npm-Veröffentlichung,
 GitHub-Release und Katalog-Refresh brauchen eigene Freigaben.
 
@@ -99,8 +101,8 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 Vor neuen Änderungen lesen:
 
 - [RC-Prüfprotokoll 1.3.2](.github/maintainer/VALIDATION_1_3_2_RC_DE.md): Nachweise
-  des unveröffentlichten Kandidaten 1.3.2, Nachstellung, Upgrade-Test und
-  Testpaket `1.3.2-rc.1`.
+  des unveröffentlichten Kandidaten 1.3.2, Nachstellung, Upgrade-Test,
+  Testpaket `1.3.2-rc.1` und Test des Maintainers.
 - [Release-Nachweis 1.3.1](.github/maintainer/RELEASE_1_3_1_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
