@@ -197,16 +197,23 @@ behielten das installierte ImapFlow, solange es zu `^2.9.1` passte; eine
 Installation, die mit `1.1.1` begann, kann deshalb bis zu diesem Update
 ImapFlow `2.9.1` verwenden.
 
-Die lokale Abnahme, die Nachstellung, der Upgrade-Test und der Test des
-Maintainers vom 01.01.2027 mit dem Testpaket `1.3.2-rc.1` sind im
+Die lokale Abnahme, die Nachstellung, der Upgrade-Test, die GitHub-CI und der
+Test des Maintainers vom 01.01.2027 mit dem Testpaket `1.3.2-rc.1` sind im
 Quellrepository dokumentiert:
 
-- `.github/maintainer/VALIDATION_1_3_2_RC_DE.md`
+- `.github/maintainer/VALIDATION_1_3_2_RC_DE.md`: lokale Pruefungen,
+  Nachstellung, Upgrade-Test, Testpaket `1.3.2-rc.1` und Test des Maintainers.
+- `.github/maintainer/RELEASE_1_3_2_DE.md`: finaler Release-Stand, Tarball,
+  CI-Laeufe und tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
-Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
-nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
-keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
-gelten dafuer nicht.
+Release `1.3.2` ist abgeschlossen: PR #45 ist gemergt, `v1.3.2` und der
+GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.2` und die
+Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
+sich vom getesteten Testpaket in der Versionsnummer, der Ueberschrift des
+Changelog-Eintrags und dieser Checkliste; die automatischen Pruefungen wurden
+fuer ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.2`. Die ausdrueckliche
+menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
+Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
 
 ## 1. Stand und Voraussetzungen
 

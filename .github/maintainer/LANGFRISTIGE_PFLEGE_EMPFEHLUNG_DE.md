@@ -84,8 +84,9 @@ weitere Beispiele, neu gegliedertes README) ist abgeschlossen: PR #36
 gemergt, Tag und GitHub-Release oeffentlich, npm `latest` zeigte `1.2.0`,
 Registryinstallation geprueft, der Node-RED-Katalog zeigte `1.2.0`. Nachweise:
 [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) und
-[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Offen ist der
-Dependabot-PR #34 zur ImapFlow-Untergrenze. Die Freigaben gelten nicht fuer
+[RC-Pruefprotokoll 1.2.0](VALIDATION_1_2_0_RC_DE.md). Der damals offene
+Dependabot-PR #34 (Lockfile auf ImapFlow 2.15.2) ist seit dem 31.12.2026
+gemergt; die Untergrenze hebt `1.3.2`. Die Freigaben gelten nicht fuer
 spaetere Veroeffentlichungen.
 
 Stand 31.12.2026: Minor-Release `1.3.0` (Kennzeichen fuer Wiederzustellungen,
@@ -98,16 +99,19 @@ fuer spaetere Veroeffentlichungen.
 
 Stand 31.12.2026: Patch-Release `1.3.1` (Umgebungsvariablen in Zahlenfeldern der
 Editor-Dialoge bleiben erhalten) ist abgeschlossen: PR #41 und #42 gemergt, Tag
-und GitHub-Release oeffentlich, npm `latest` zeigt `1.3.1`,
-Registryinstallation geprueft, der Node-RED-Katalog zeigt `1.3.1`. Nachweise:
+und GitHub-Release oeffentlich, npm `latest` zeigte `1.3.1`,
+Registryinstallation geprueft, der Node-RED-Katalog zeigte `1.3.1`. Nachweise:
 [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) und
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md). Die Freigaben gelten nicht
 fuer spaetere Veroeffentlichungen.
 
 Stand 01.01.2027: Patch-Release `1.3.2` (Laufzeitanforderung ImapFlow `^2.15.2`
 statt `^2.9.1`, damit eine kurze Serverantwort den Prozess nicht blockiert) ist
-vorbereitet, aber nicht getaggt und nicht veroeffentlicht. Nachweise und offene
-Schritte: [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
+abgeschlossen: PR #44 und #45 gemergt, Tag und GitHub-Release oeffentlich, npm
+`latest` zeigt `1.3.2`, Registryinstallation geprueft, der Node-RED-Katalog
+zeigt `1.3.2`. Nachweise: [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) und
+[RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md). Die Freigaben gelten nicht
+fuer spaetere Veroeffentlichungen.
 
 ## 4. Pull-Request-Pruefung
 
@@ -181,8 +185,10 @@ npm-Produktionsabhaengigkeiten vor. Fuer npm gilt eine Wartezeit von sieben
 Tagen nach Veroeffentlichung einer Version (`cooldown`), damit schnelle
 Folgeversionen zuerst zur Ruhe kommen. Minor- und Patch-Versionen von ImapFlow
 kommen als eigener Pull Request ausserhalb der Gruppe `npm-production`:
-Verbraucher installieren ohnehin die neueste ImapFlow-Version innerhalb des
-Bereichs aus `package.json`, das Lockfile bestimmt nur die CI-Installation,
+Neue Installationen loesen ohnehin die neueste ImapFlow-Version innerhalb des
+Bereichs aus `package.json` auf, bestehende behalten bei einem Update ihre
+installierte Version, solange sie zum Bereich passt (siehe Release `1.3.2`);
+das Lockfile bestimmt nur die CI-Installation,
 und erst der Pull Request fuehrt die Bibliotheksvertragstests gegen die neue
 Version aus. Solche Updates vor dem Merge weiterhin manuell pruefen,
 einschliesslich Protokollkompatibilitaet; eine gruene CI ersetzt keine

@@ -31,6 +31,8 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/RELEASE_1_3_0_DE.md`
 - `.github/maintainer/VALIDATION_1_3_1_RC_DE.md`
 - `.github/maintainer/RELEASE_1_3_1_DE.md`
+- `.github/maintainer/VALIDATION_1_3_2_RC_DE.md`
+- `.github/maintainer/RELEASE_1_3_2_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -85,7 +87,8 @@ Der [Release-Nachweis 1.2.0](RELEASE_1_2_0_DE.md) ist die zentrale Quelle; das
 das Testpaket `1.2.0-rc.1` und den Test des Maintainers (Upgrade, Fehlertext,
 ACK `move` in einen vorhandenen Ordner, Beispiele, Hilfe; ACK `copy`, `flag`
 und `delete` mit dieser Version nicht geprueft). Der Node-RED-Katalog zeigte
-`1.2.0`. Offen ist der Dependabot-PR #34 zur ImapFlow-Untergrenze.
+`1.2.0`. Der damals offene Dependabot-PR #34 (Lockfile auf ImapFlow 2.15.2)
+ist seit dem 31.12.2026 gemergt; die Untergrenze hebt `1.3.2`.
 
 Stand 31.12.2026: **Release `1.3.0` ist abgeschlossen und veroeffentlicht**
 (damals npm `latest`, Tag `v1.3.0`, GitHub-Release; Registry-Installation
@@ -102,32 +105,33 @@ das Testpaket `1.3.0-rc.1` und die Erfolgsmeldung des Maintainers, der den
 Umfang seines Tests nicht genannt hat.
 
 Stand 31.12.2026: **Release `1.3.1` ist abgeschlossen und veroeffentlicht**
-(npm `latest`, Tag `v1.3.1`, GitHub-Release; Registry-Installation geprueft).
+(damals npm `latest`, Tag `v1.3.1`, GitHub-Release; Registry-Installation
+geprueft).
 Enthalten ist die Korrektur fuer Umgebungsvariablen in Zahlenfeldern der
 Editor-Dialoge (PR #41); Laufzeit, Laufzeitanforderungen und Mindestversionen
 wie `1.3.0`. Der [Release-Nachweis 1.3.1](RELEASE_1_3_1_DE.md) ist die zentrale
-Quelle, der Node-RED-Katalog zeigt `1.3.1`; das
+Quelle, der Node-RED-Katalog zeigte `1.3.1`; das
 [RC-Pruefprotokoll 1.3.1](VALIDATION_1_3_1_RC_DE.md) enthaelt lokale Nachweise,
 das Testpaket `1.3.1-rc.1` und die Erfolgsmeldung des Maintainers, der den
 Umfang seines Tests nicht genannt hat.
 
-Stand 01.01.2027: Version `1.3.2` ist fuer die Veroeffentlichung **vorbereitet,
-aber nicht getaggt und nicht veroeffentlicht**; npm `latest` bleibt `1.3.1`.
+Stand 01.01.2027: **Release `1.3.2` ist abgeschlossen und veroeffentlicht**
+(npm `latest`, Tag `v1.3.2`, GitHub-Release; Registry-Installation geprueft).
 Enthalten ist die Laufzeitanforderung ImapFlow `^2.15.2` statt `^2.9.1`
 (PR #44): Aeltere ImapFlow-Versionen liessen sich mit einer kurzen
 Serverantwort auf ACK `copy` oder `move` blockieren oder beenden. Laufzeitcode,
-Mailparser `^3.15.11` und Mindestversionen wie `1.3.1`. Das
+Mailparser `^3.15.11` und Mindestversionen wie `1.3.1`. Der
+[Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) ist die zentrale Quelle, der
+Node-RED-Katalog zeigt `1.3.2`; das
 [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) enthaelt die Nachstellung,
-lokale Nachweise, den Upgrade-Test, das Testpaket `1.3.2-rc.1`, den Test des
-Maintainers vom 01.01.2027 und die offenen Release-Voraussetzungen. Tag,
-npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh brauchen eigene
-Freigaben.
+lokale Nachweise, den Upgrade-Test, das Testpaket `1.3.2-rc.1` und den Test des
+Maintainers vom 01.01.2027.
 
 Vor Beginn des neuen Auftrags:
 
 1. `git status --short --branch`, `git log -1 --oneline` und
-   `git rev-parse 'v1.3.1^{}'` lesen. Der Release-Tag zeigt auf
-   `100e869b50edf2a4d456757b98644b43a9b7bf9d`; ein neuerer Arbeitsbaum kann
+   `git rev-parse 'v1.3.2^{}'` lesen. Der Release-Tag zeigt auf
+   `782763b631cf53162694f992f361b02b721991c9`; ein neuerer Arbeitsbaum kann
    zusaetzliche Uebergabedokumentation oder spaetere Aenderungen enthalten.
 2. Die bisherigen RC-, Deploy- und Provider-Protokolle als datierte historische
    Nachweise lesen. Ihre damaligen offenen Freigabe-/CI-/Publish-Punkte sind
@@ -137,8 +141,8 @@ Vor Beginn des neuen Auftrags:
    und Runtime, aber aelterer Dokumentation. Nicht ungeprueft den finalen
    Registry-Tarball als dort installiert annehmen.
 4. Den neuen Nutzerauftrag bestimmen. Die Releases `1.1.0`, `1.1.1`, `1.1.2`,
-   `1.2.0`, `1.3.0` und `1.3.1` sind abgeschlossen und brauchen keine weiteren
-   Schritte. Vor
+   `1.2.0`, `1.3.0`, `1.3.1` und `1.3.2` sind abgeschlossen und brauchen keine
+   weiteren Schritte. Vor
    jedem Release-Schritt einer neuen Version pruefen, ob ihr Tag und ihre
    npm-Version bereits existieren.
    Die dazu erteilten Freigaben gelten nicht pauschal fuer spaetere Releases;
