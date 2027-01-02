@@ -1,13 +1,26 @@
-# Lokale Abnahme: Kandidat 1.3.3
+# Lokale Abnahme: Version 1.3.3
 
 Stand: 1. Januar 2027. Testpaket
 `@compeso/node-red-contrib-imap-email@1.3.3-rc.1`, gebaut aus Commit `97b9221`
 auf dem Branch `claude/ack-server-answer`
 ([PR #48](https://github.com/Harpau/node-red-contrib-imap-email/pull/48), baut
 auf [PR #47](https://github.com/Harpau/node-red-contrib-imap-email/pull/47)
-auf). Beide PRs sind offen. `1.3.3` ist die vorgesehene Nummer: `package.json`
-im Repository steht noch auf `1.3.2`, der Changelog-Eintrag unter „Unreleased“.
-Kein Tag, keine Veröffentlichung.
+auf). Bei diesem Stand waren beide PRs offen, `package.json` im Repository stand
+auf `1.3.2` und der Changelog-Eintrag unter „Unreleased“.
+
+Ergänzt am 2. Januar 2027: PR #47 ist mit Merge-Commit `c7eeb35` und PR #48 mit
+`b028591` in `main`. GitHub hat die Commits von PR #48 nach dem Merge von PR #47
+neu aufgesetzt; der Inhalt ist identisch, nur die Nummern sind anders:
+
+| Hier genannt | In `main` | Inhalt |
+| --- | --- | --- |
+| `97b9221` | `dd42b36` | Korrektur, Stand des Testpakets |
+| `70b34f5` | `8560816` | dieses Protokoll |
+
+Der Release-Commit `c3e0b4a` auf dem Branch `claude/release-1.3.3` setzt Version
+`1.3.3` und das Release-Datum 02.01.2027; siehe „Release-Stand vom 2. Januar
+2027“. Kein Tag, keine Veröffentlichung; eine lesende npm-Abfrage am selben Tag
+ergab `1.3.2` als `latest`.
 
 ## Anlass
 
@@ -100,11 +113,43 @@ in der Versionsnummer in `package.json`. Der unveränderte Stand trägt noch die
 Nummer `1.3.2`, ist aber nicht das veröffentlichte Paket `1.3.2`. Dieses
 Protokoll und `AGENTS.md` werden nicht ausgeliefert.
 
+## Release-Stand vom 2. Januar 2027
+
+Der Maintainer hat am 02.01.2027 die Vorbereitung des Release beauftragt. Der
+Release-Commit `c3e0b4a` setzt die Version in Paket und Lockfile, die Überschrift
+des Changelog-Eintrags auf `1.3.3 - 2027-01-02` und ergänzt in
+`docs/RELEASE_DE.md` den Abschnitt „Release 1.3.3“ sowie einen Verweis in
+Abschnitt 5; im Abschnitt „Release 1.3.2“ steht dort „zeigte“ statt „zeigt“.
+
+Tarball nicht abgelegt und mit `npm pack` reproduzierbar; dreimal gepackt, jedes
+Mal dieselbe Prüfsumme:
+`693898abc793e42ac1420ed7576192ff9a70b278210cf5c4b6544a0689bd7fda`
+
+31 Dateien, 95 520 Bytes komprimiert, 361,4 kB entpackt. Vom getesteten Testpaket
+`1.3.3-rc.1` unterscheidet er sich in drei Dateien: der Versionsnummer in
+`package.json`, der Überschrift in `CHANGELOG.md` und den genannten Ergänzungen
+in `docs/RELEASE_DE.md`. Die übrigen 28 Dateien sind bytegleich, darunter
+`nodes/`, `lib/`, `examples/` und das README.
+
+| Prüfung dieses Stands | Ergebnis |
+| --- | --- |
+| `npm ci --engine-strict` und `npm test` im exportierten Commit | 390/390 Tests bestanden, keine übersprungenen |
+| `npm audit --omit=dev`, Repository-Lockfile | 0 Schwachstellen |
+| `npm run pack:check` | 31 Dateien |
+| Tarball als Verbraucher ohne Repository-Lockfile mit `--engine-strict` | Erfolgreich; Auflösung ImapFlow 2.16.0, Mailparser 3.15.17, Nodemailer 11.4.1; alle 31 Dateien identisch; Produktions-Audit ohne Befund; die drei Node-Dateien laden |
+| Isolierte Node-RED-4.1.18- und -5.0.10-Integration mit diesem Tarball | je 21/21 Tests bestanden, mit ImapFlow 2.16.0 |
+| Editor von Node-RED 4.1.18 und 5.0.10: abgelehntes ACK `move` | `ACK move failed for 1: NO Quota exceeded` |
+| Editor von Node-RED 4.1.18 und 5.0.10: abgelehnte Bereinigung über `Expunge window` | Warnung `IMAP expunge failed for INBOX 2: IMAP delete command was not confirmed for 2: NO Access denied`, Mail bleibt im Postfach; ohne Ablehnung wird sie beim nächsten Abruf entfernt |
+
+Ein echtes Postfach wurde mit dem Release-Stand selbst nicht geprüft; der Test
+des Maintainers lief mit dem Testpaket.
+
+Wird an einem anderen Tag veröffentlicht, ist das Datum im Changelog und in
+`docs/RELEASE_DE.md` anzupassen; das ändert Tarball und Prüfsumme.
+
 ## Nicht geprüft
 
 - Eine abgelehnte ACK-Aktion an einem echten Postfach, siehe Punkt 3 oben.
-- Die Warnung des Input-Nodes bei abgelehnter Bereinigung über `Expunge
-  window`; sie nutzt denselben Löschcode, wurde aber nicht einzeln durchgespielt.
 - Eine falsche Anmeldung an einem echten Postfach; sie gehörte nicht zu den
   genannten Punkten.
 - Verbindungsabbruch während einer ACK-Aktion: Hier bleibt es nach Lage des
@@ -112,11 +157,11 @@ Protokoll und `AGENTS.md` werden nicht ausgeliefert.
 
 ## Offene Release-Voraussetzungen
 
-1. PR #47 und danach PR #48 nach `main` mergen.
+1. Erledigt: PR #47 und PR #48 sind in `main`; die GitHub-Actions-Läufe auf den
+   PRs und auf `main` waren erfolgreich.
 2. Entscheidung des Maintainers, ob der Nachweis am synthetischen Server für die
    Fehlermeldung genügt oder Punkt 3 vor dem Release nachgeholt wird.
-3. Release-Commit: Version `1.3.3` in Paket und Lockfile, Release-Datum im
-   Changelog, `docs/RELEASE_DE.md`; danach Prüfungen und Prüfsumme für diesen
-   Stand ergänzen.
+3. Der Release-Commit `c3e0b4a` ist vorbereitet und lokal geprüft, siehe oben.
+   Offen: PR mit grüner CI nach `main` mergen.
 4. Ausdrückliche Freigabe für Tag, GitHub-Release und npm-Veröffentlichung. Die
    Freigaben für `1.3.2` und frühere Releases gelten nicht für `1.3.3`.

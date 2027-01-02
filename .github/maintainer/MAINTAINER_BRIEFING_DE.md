@@ -70,6 +70,15 @@ und Veroeffentlichung zu; der Node-RED-Katalog zeigt `1.3.2`. Das
 lokale Nachweise, Testpaket und den Test des Maintainers vom 01.01.2027
 (Upload, Anmeldung, Abruf, ACK `flag`, `copy`, `move`, `delete`).
 
+Stand 02.01.2027: Version `1.3.3` ist fuer die Veroeffentlichung vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht; npm `latest` bleibt `1.3.2`. Der
+Fehler einer vom Server abgelehnten ACK-Aktion nennt jetzt dessen Antwort.
+Nachweise, Testpaket und der Test des Maintainers vom 01.01.2027 (bestehende
+Nodes, Anmeldung, Abruf, ACK `flag`, `copy`, `move`, `delete`; eine abgelehnte
+Aktion war nicht pruefbar) stehen im
+[RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md). Tag,
+npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh sind offen.
+
 Dieses Dokument ist ein kompaktes Briefing fuer spaetere Wartung, Bugfixes
 und Erweiterungen des Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -101,6 +110,7 @@ Node.js:        >=22.0.0
 Node-RED:       >=4.0.0
 Lizenz:         MIT
 Startversion:   0.1.0
+Vorbereitet:   1.3.3, unveroeffentlicht (Nachweise: VALIDATION_1_3_3_RC_DE.md)
 Release:       1.3.2 (Nachweise: RELEASE_1_3_2_DE.md, VALIDATION_1_3_2_RC_DE.md)
 Vorherige:     1.3.1 (Nachweise: RELEASE_1_3_1_DE.md, VALIDATION_1_3_1_RC_DE.md)
                1.3.0 (Nachweise: RELEASE_1_3_0_DE.md, VALIDATION_1_3_0_RC_DE.md)
@@ -307,6 +317,11 @@ Der Release `1.3.2` vom 01.01.2027 aendert nur die Laufzeitanforderung: ImapFlow
 Bibliotheksvertragstest fuer eine uebergrosse COPYUID-Antwort. Nachweise stehen
 im [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) und im
 [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md).
+Die vorbereitete Version `1.3.3` haengt an den Fehler einer abgelehnten
+ACK-Aktion die Antwort des Servers an. `lib/imap-rejection.js` uebernimmt sie aus
+dem ImapFlow-Logger, nur waehrend ein solcher Befehl laeuft und ohne
+Protokollverkehr oder Anmeldedaten. Nachweise stehen im
+[RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md).
 
 Verbindlicher Ablauf: [Release-Checkliste](../../docs/RELEASE_DE.md).
 Technischer Abschluss verlangt einen frischen Tarball, echte Bibliotheksvertraege,

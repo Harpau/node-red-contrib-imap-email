@@ -113,6 +113,11 @@ zeigt `1.3.2`. Nachweise: [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) und
 [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md). Die Freigaben gelten nicht
 fuer spaetere Veroeffentlichungen.
 
+Stand 02.01.2027: Patch-Release `1.3.3` (der Fehler einer abgelehnten ACK-Aktion
+nennt die Antwort des Servers) ist vorbereitet, aber nicht getaggt und nicht
+veroeffentlicht. Nachweise und offene Schritte:
+[RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md).
+
 ## 4. Pull-Request-Pruefung
 
 Jeder PR sollte beantworten:
