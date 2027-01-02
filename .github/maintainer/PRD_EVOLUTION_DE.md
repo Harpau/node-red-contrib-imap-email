@@ -41,6 +41,10 @@ die Registryinstallation ist geprueft (siehe Abschnitt 5). Nachweise stehen im
 [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md) und im
 [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md).
 
+Stand 02.01.2027: Version `1.3.3` ist vorbereitet, aber nicht getaggt und nicht
+veroeffentlicht (siehe Abschnitt 5). Nachweise stehen im
+[RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md).
+
 Dieses Dokument beschreibt die Produktpflege und Weiterentwicklung des
 eigenstaendigen Pakets `@compeso/node-red-contrib-imap-email`.
 
@@ -236,6 +240,15 @@ Historische Protokolle werden nicht nachtraeglich auf neue Staende umgedeutet.
   Nachweise im
   [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) und im
   [Release-Nachweis 1.3.2](RELEASE_1_3_2_DE.md).
+
+### Release 1.3.3 (vorbereitet)
+
+- Der Fehler einer vom Server abgelehnten ACK-Aktion (`flag`, `copy`, `move`,
+  `delete`) und die Warnung bei abgelehntem `Expunge window` nennen die Antwort
+  des Servers. Der Anfang der Meldung bleibt gleich.
+- Laufzeitanforderungen und Mindestversionen wie `1.3.2`.
+- Noch nicht veroeffentlicht; Nachweise und offene Schritte im
+  [RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md).
 
 ### Spaetere Ideen ohne Versionszusage
 

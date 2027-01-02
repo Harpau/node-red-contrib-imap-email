@@ -33,6 +33,7 @@ Bitte inspiziere zuerst den aktuellen Stand. Lies mindestens:
 - `.github/maintainer/RELEASE_1_3_1_DE.md`
 - `.github/maintainer/VALIDATION_1_3_2_RC_DE.md`
 - `.github/maintainer/RELEASE_1_3_2_DE.md`
+- `.github/maintainer/VALIDATION_1_3_3_RC_DE.md`
 - alle Dateien in `nodes/`
 - alle Dateien in `lib/`
 - die relevanten Tests in `test/`
@@ -126,6 +127,15 @@ Node-RED-Katalog zeigt `1.3.2`; das
 [RC-Pruefprotokoll 1.3.2](VALIDATION_1_3_2_RC_DE.md) enthaelt die Nachstellung,
 lokale Nachweise, den Upgrade-Test, das Testpaket `1.3.2-rc.1` und den Test des
 Maintainers vom 01.01.2027.
+
+Stand 02.01.2027: Version `1.3.3` ist fuer die Veroeffentlichung **vorbereitet,
+aber nicht getaggt und nicht veroeffentlicht**; npm `latest` bleibt `1.3.2`.
+Enthalten ist die Antwort des Servers im Fehler einer abgelehnten ACK-Aktion
+(PR #48). Laufzeitanforderungen und Mindestversionen wie `1.3.2`. Das
+[RC-Pruefprotokoll 1.3.3](VALIDATION_1_3_3_RC_DE.md) enthaelt lokale Nachweise,
+den Upgrade-Test, das Testpaket `1.3.3-rc.1`, den Test des Maintainers vom
+01.01.2027 und die offenen Release-Voraussetzungen. Tag, npm-Veroeffentlichung,
+GitHub-Release und Katalog-Refresh brauchen eigene Freigaben.
 
 Vor Beginn des neuen Auftrags:
 

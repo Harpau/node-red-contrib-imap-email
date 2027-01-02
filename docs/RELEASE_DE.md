@@ -207,13 +207,40 @@ Quellrepository dokumentiert:
   CI-Laeufe und tatsaechlich ausgefuehrte Veroeffentlichungsschritte.
 
 Release `1.3.2` ist abgeschlossen: PR #45 ist gemergt, `v1.3.2` und der
-GitHub-Release sind oeffentlich, npm `latest` zeigt `1.3.2` und die
+GitHub-Release sind oeffentlich, npm `latest` zeigte `1.3.2` und die
 Installation aus der Registry ist geprueft. Der Release-Tarball unterscheidet
 sich vom getesteten Testpaket in der Versionsnummer, der Ueberschrift des
 Changelog-Eintrags und dieser Checkliste; die automatischen Pruefungen wurden
-fuer ihn wiederholt. Der Node-RED-Katalog zeigt `1.3.2`. Die ausdrueckliche
+fuer ihn wiederholt. Der Node-RED-Katalog zeigte `1.3.2`. Die ausdrueckliche
 menschliche Freigabe galt fuer diesen Release. Spaetere Aenderungen dieser
 Checkliste im Repository sind kein Bestandteil des veroeffentlichten Tarballs.
+
+## Release 1.3.3 am 2. Januar 2027
+
+Kompatible Fehlerbehebung: Lehnt der Server das Aendern von Flags, COPY, MOVE
+oder das Loeschen ab, nennen `msg.imapAck.error`, die Statistiken und die Warnung
+von `imap email ack` seine Antwort, zum Beispiel
+`ACK move failed for 7: NO Quota exceeded` statt `ACK move failed for 7`. Seit
+`1.2.0` hatten sie nur andere abgelehnte Befehle. Dasselbe gilt fuer die Warnung
+von `imap email in`, wenn die Bereinigung ueber `Expunge window` abgelehnt wird.
+ImapFlow `^2.15.2`, Mailparser `^3.15.11` und die Mindestversionen Node.js
+`>=22.0.0` / Node-RED `>=4.0.0` sind gegenueber `1.3.2` unveraendert.
+
+Aenderung fuer Bestandsnutzer: Der Anfang des Fehlertextes bleibt gleich, der
+Text ist aber laenger. Ein Flow, der den ganzen Text vergleicht, muss den Anfang
+pruefen.
+
+Die lokale Abnahme, der Upgrade-Test und der Test des Maintainers vom 01.01.2027
+mit dem Testpaket `1.3.3-rc.1` sind im Quellrepository dokumentiert. Eine
+abgelehnte ACK-Aktion ist nur am synthetischen IMAP-Server belegt; mit einem
+echten Postfach konnte sie nicht geprueft werden:
+
+- `.github/maintainer/VALIDATION_1_3_3_RC_DE.md`
+
+Tag, npm-Veroeffentlichung, GitHub-Release und Katalog-Refresh erfolgen nur
+nach gesonderter menschlicher Freigabe; ein Changelog-Datum allein bestaetigt
+keine erfolgreiche npm-Veroeffentlichung. Die Freigaben frueherer Releases
+gelten dafuer nicht.
 
 ## 1. Stand und Voraussetzungen
 
@@ -402,8 +429,9 @@ dokumentiert. Die Provider-Abnahme fuer `1.1.2` vom 2026-12-28 steht im
 RC-Pruefprotokoll 1.1.2. Der Test des Maintainers mit dem Testpaket
 `1.2.0-rc.1` vom 2026-12-29 steht im RC-Pruefprotokoll 1.2.0, der mit
 `1.3.0-rc.1` vom 2026-12-30 im RC-Pruefprotokoll 1.3.0, der mit
-`1.3.1-rc.1` vom 2026-12-31 im RC-Pruefprotokoll 1.3.1 und der mit
-`1.3.2-rc.1` vom 2027-01-01 im RC-Pruefprotokoll 1.3.2. Fehlt die
+`1.3.1-rc.1` vom 2026-12-31 im RC-Pruefprotokoll 1.3.1, der mit
+`1.3.2-rc.1` vom 2027-01-01 im RC-Pruefprotokoll 1.3.2 und der mit
+`1.3.3-rc.1` vom 2027-01-01 im RC-Pruefprotokoll 1.3.3. Fehlt die
 externe Testumgebung, bleibt der
 Provider-Test als offene Release-Voraussetzung stehen.
 

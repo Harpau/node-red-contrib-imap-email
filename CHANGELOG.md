@@ -2,7 +2,7 @@
 
 All notable changes to `@compeso/node-red-contrib-imap-email` are documented here.
 
-## Unreleased
+## 1.3.3 - 2027-01-02
 
 ### Fixed
 

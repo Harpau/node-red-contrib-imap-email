@@ -6,12 +6,19 @@ Dieses Repository ist ein eigenständiges Node-RED npm-Paket.
 
 ## Aktueller Stand und Einstieg für neue Chats
 
-Kandidat `1.3.3`, Stand 01.01.2027, nicht veröffentlicht: Lehnt der Server eine
-ACK-Aktion ab, nennt `msg.imapAck.error` seinen Grund (PR #48, baut auf dem
-Prüf-Skill aus PR #47 auf). Der Maintainer hat mit dem Testpaket `1.3.3-rc.1`
-bestehende Nodes, Anmeldung, Abruf und die vier ACK-Aktionen erfolgreich
-geprüft; eine abgelehnte Aktion konnte er nicht prüfen (siehe
-[RC-Prüfprotokoll 1.3.3](.github/maintainer/VALIDATION_1_3_3_RC_DE.md)).
+Stand 02.01.2027: Version `1.3.3` ist für die Veröffentlichung vorbereitet,
+aber nicht getaggt und nicht veröffentlicht; npm `latest` bleibt `1.3.2`.
+Inhalt: Lehnt der Server eine ACK-Aktion ab, nennt `msg.imapAck.error` seinen
+Grund (PR #48). Laufzeitanforderungen und Mindestversionen wie 1.3.2. Paket,
+Lockfile und CHANGELOG tragen `1.3.3` mit Datum 02.01.2027. Der Maintainer hat
+mit dem Testpaket `1.3.3-rc.1` am 01.01.2027 bestehende Nodes, Anmeldung, Abruf
+und die vier ACK-Aktionen erfolgreich geprüft; eine abgelehnte Aktion konnte er
+nicht prüfen, sie ist nur am synthetischen Server belegt (siehe
+[RC-Prüfprotokoll 1.3.3](.github/maintainer/VALIDATION_1_3_3_RC_DE.md)). Wird an
+einem anderen Tag veröffentlicht, sind das Datum im CHANGELOG und in
+`docs/RELEASE_DE.md` anzupassen. Tag, npm-Veröffentlichung, GitHub-Release und
+Katalog-Refresh brauchen eigene Freigaben. Seit PR #47 prüft der Projekt-Skill
+`.claude/skills/verify-node-red-imap-email` die Nodes in einem echten Node-RED.
 
 Stand 01.01.2027: Version `1.3.2` ist auf npm als `latest` veröffentlicht,
 Tag `v1.3.2` und GitHub-Release sind öffentlich, die Installation aus der
@@ -109,8 +116,8 @@ npm-README-Anzeigeproblem hat sich laut Nutzer erledigt. Die Freigaben für
 Vor neuen Änderungen lesen:
 
 - [RC-Prüfprotokoll 1.3.3](.github/maintainer/VALIDATION_1_3_3_RC_DE.md): lokale
-  Nachweise, Upgrade-Test, Testpaket `1.3.3-rc.1`, Test des Maintainers und
-  offene Punkte.
+  Nachweise des vorbereiteten Stands 1.3.3, Upgrade-Test, Testpaket
+  `1.3.3-rc.1`, Test des Maintainers und offene Release-Voraussetzungen.
 - [Release-Nachweis 1.3.2](.github/maintainer/RELEASE_1_3_2_DE.md): verbindliche
   Zuordnung von Commit, Tag, CI, Tarball, npm-Veröffentlichung,
   Registry-Installation, GitHub-Release und Katalog.
@@ -276,6 +283,7 @@ Konfigurierbare Flags:
 - Version 1.3.0 (31.12.2026) bringt Wiederzustellungs-Kennzeichen, strukturierte Adressen und gegliederte, prüfende Editor-Dialoge; Laufzeitanforderungen und Mindestversionen wie 1.2.0.
 - Version 1.3.1 (31.12.2026) behält Umgebungsvariablen in Zahlenfeldern beim Schließen eines Dialogs; Laufzeit, Laufzeitanforderungen und Mindestversionen wie 1.3.0.
 - Version 1.3.2 (01.01.2027) hebt die Laufzeitanforderung auf ImapFlow ^2.15.2 bei unverändertem Mailparser ^3.15.11 und unveränderten Mindestversionen; Laufzeitcode wie 1.3.1.
+- Version 1.3.3 ist für die Veröffentlichung vorbereitet, aber noch nicht veröffentlicht: Der Fehler einer vom Server abgelehnten ACK-Aktion nennt dessen Antwort; Laufzeitanforderungen und Mindestversionen wie 1.3.2.
 
 ## package.json-Regeln
 
@@ -379,4 +387,4 @@ npm-Befehl für die Node-RED-Installation des Nutzers als Ersatz angeben.
   - offene Risiken
   - empfohlener nächster Commit
 - Keine neuen produktiven Abhängigkeiten hinzufügen, ohne vorher den Grund zu erklären.
-- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0, 1.3.1 und 1.3.2 erlauben keine weiteren Veröffentlichungen.
+- Keine Veröffentlichung auf npm oder flows.nodered.org ohne ausdrückliche menschliche Freigabe für den konkreten Release durchführen. Die Freigaben für die abgeschlossenen Releases 1.1.0, 1.1.1, 1.1.2, 1.2.0, 1.3.0, 1.3.1 und 1.3.2 erlauben keine weiteren Veröffentlichungen, auch nicht für die vorbereitete Version 1.3.3.
